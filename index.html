@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="sk">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Papi Hair Design | Luxusné Kaderníctvo Košice</title>
+    <meta name="description" content="Objavte Papi Hair Design v Košiciach. Prémiové strihy, farbenie, AI virtuálne vyskúšanie účesu, e-shop s exkluzívnymi produktmi a VIP klub.">
+    <meta name="keywords" content="kaderníctvo Košice, pánsky strih, dámsky strih, farbenie vlasov, Papi Hair Design, virtuálny účes, AI kaderník, luxusný salón">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+      body {
+        font-family: 'Roboto', sans-serif;
+      }
+      h1, h2, h3, h4, h5, h6 {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+      }
+      /* Style for the date/time picker icon in Webkit browsers (Chrome, Safari, Edge) */
+      input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+        filter: invert(0.5);
+      }
+      .dark input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+        filter: invert(1);
+      }
+      
+      /* Staggered Animation Logic */
+      @keyframes slide-up-fade-in {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .stagger-children > * {
+        opacity: 0;
+      }
+      .stagger-children.is-visible > * {
+        animation: slide-up-fade-in 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+      }
+      .stagger-children.is-visible > *:nth-child(1) { animation-delay: 100ms; }
+      .stagger-children.is-visible > *:nth-child(2) { animation-delay: 200ms; }
+      .stagger-children.is-visible > *:nth-child(3) { animation-delay: 300ms; }
+      .stagger-children.is-visible > *:nth-child(4) { animation-delay: 400ms; }
+      .stagger-children.is-visible > *:nth-child(5) { animation-delay: 500ms; }
+      .stagger-children.is-visible > *:nth-child(6) { animation-delay: 600ms; }
+
+      /* Notification Animation */
+      @keyframes slideInFromRight {
+        from {
+          opacity: 0;
+          transform: translateX(100%);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      /* Accessibility Focus Ring */
+      *:focus-visible {
+        outline: 2px solid #000000;
+        outline-offset: 2px;
+        border-radius: 2px;
+      }
+      .dark *:focus-visible {
+        outline-color: #FFFFFF;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+    "@google/genai": "https://esm.sh/@google/genai"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
