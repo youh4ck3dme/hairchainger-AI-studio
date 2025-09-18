@@ -5,6 +5,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { useTheme } from '../context/ThemeContext';
 import { NavigationIntent } from '../App';
 import { siteConfig } from '../config/siteConfig';
+import NotificationBell from './NotificationBell';
 
 interface HeaderProps {
     onNavigate: (intent: NavigationIntent) => void;
@@ -200,6 +201,7 @@ const Header: React.FC<HeaderProps> = ({ onNavigate }) => {
                     <div className="flex items-center gap-4">
                          <LanguageSwitcher />
                          <ThemeSwitcher />
+                         <NotificationBell />
 
                         <div className="md:hidden">
                             <button 

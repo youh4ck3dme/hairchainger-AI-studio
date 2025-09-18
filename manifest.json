@@ -1,0 +1,22 @@
+{
+  "name": "Papi Hair Design",
+  "short_name": "Papi Hair",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#D4AF37",
+  "description": "A high-end, innovative web & mobile platform for the Papi Hair Design salon in Košice.",
+  "icons": [
+    {
+      "src": "https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/papi-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/papi-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "gcm_sender_id": "103953800507"
+}

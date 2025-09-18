@@ -22,6 +22,11 @@ import { ThemeProvider } from './context/ThemeContext';
 import { NotificationProvider } from './context/NotificationContext';
 import { NotificationContainer } from './components/NotificationContainer';
 
+// Import hooks and services for notifications
+import { useNotification } from './hooks/useNotification';
+import { onForegroundMessageListener } from './services/firebaseService';
+
+
 export type NavigationIntent =
     | { view: 'main'; sectionId?: string }
     | { view: 'about' }
@@ -29,9 +34,39 @@ export type NavigationIntent =
     | { view: 'booking' }
     | { view: 'blogPost'; postId: string };
 
-const App: React.FC = () => {
+const AppContent: React.FC = () => {
     const [navigationIntent, setNavigationIntent] = useState<NavigationIntent>({ view: 'main' });
     const [isLoading, setIsLoading] = useState(false); // For page transitions
+    const { addNotification } = useNotification();
+
+    // Register the service worker after the app has mounted.
+    useEffect(() => {
+        if ('serviceWorker' in navigator) {
+            // In a React app, the component's useEffect hook is a reliable point to register the service worker,
+            // as the page is already loaded. The 'window.load' event is unnecessary and can cause timing issues.
+            const swUrl = `${window.location.origin}/firebase-messaging-sw.js`;
+            navigator.serviceWorker.register(swUrl)
+            .then(registration => {
+                console.log('Service Worker registered with scope:', registration.scope);
+            })
+            .catch(error => {
+                console.error('Service Worker registration failed:', error);
+            });
+        }
+    }, []); // Empty dependency array ensures this runs only once.
+
+    // Listen for foreground FCM messages and display them as in-app notifications
+    useEffect(() => {
+        const unsubscribe = onForegroundMessageListener((payload) => {
+            addNotification({
+                type: 'info',
+                title: payload.notification?.title || 'New Notification',
+                message: payload.notification?.body || '',
+            });
+        });
+        return () => unsubscribe();
+    }, [addNotification]);
+
 
     const handleNavigate = (intent: NavigationIntent) => {
         setIsLoading(true);
@@ -92,22 +127,30 @@ const App: React.FC = () => {
     };
 
     return (
+        <div className={`bg-white text-gray-800 dark:bg-black dark:text-gray-200 min-h-screen`}>
+            <ProgressBar isLoading={isLoading} />
+            <Header onNavigate={handleNavigate} />
+            <main className="pt-20"> {/* Add padding for fixed header */}
+                {renderContent()}
+            </main>
+            <Footer onNavigate={handleNavigate} />
+            <NotificationContainer />
+        </div>
+    );
+};
+
+
+const App: React.FC = () => {
+    return (
         <LanguageProvider>
             <ThemeProvider>
                 <NotificationProvider>
-                    <div className={`bg-white text-gray-800 dark:bg-black dark:text-gray-200 min-h-screen`}>
-                        <ProgressBar isLoading={isLoading} />
-                        <Header onNavigate={handleNavigate} />
-                        <main className="pt-20"> {/* Add padding for fixed header */}
-                            {renderContent()}
-                        </main>
-                        <Footer onNavigate={handleNavigate} />
-                        <NotificationContainer />
-                    </div>
+                    <AppContent />
                 </NotificationProvider>
             </ThemeProvider>
         </LanguageProvider>
     );
 };
+
 
 export default App;

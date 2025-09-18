@@ -249,6 +249,17 @@ export const translations = {
     booking_notes_placeholder: "Napr. 'Mám veľmi husté vlasy' alebo 'Chcem zmenu farby'.",
     booking_button_proceed: "Pokračovať na Finálnu Rezerváciu",
     booking_stylist_anyone: "Ktokoľvek",
+
+    // Push Notifications
+    notifications_enable_button: "Povoliť Notifikácie",
+    notifications_enabled_title: "Notifikácie Povolené",
+    notifications_enabled_message: "Budete informovaní o novinkách a akciách.",
+    notifications_blocked_title: "Notifikácie Zablokované",
+    notifications_blocked_message: "Pre povolenie notifikácií, prosím, zmeňte nastavenia vo vašom prehliadači.",
+    notifications_unsupported_title: "Notifikácie Nepodporované",
+    notifications_unsupported_message: "Váš prehliadač nepodporuje push notifikácie.",
+    notifications_new_offer_title: "Nová Ponuka!",
+    notifications_new_offer_body: "Máme pre vás špeciálnu zľavu. Zistite viac!",
   },
   en: {
     // Header
@@ -499,5 +510,16 @@ export const translations = {
     booking_notes_placeholder: "e.g., 'I have very thick hair' or 'I want a color change.'",
     booking_button_proceed: "Proceed to Final Booking",
     booking_stylist_anyone: "Anyone",
+
+    // Push Notifications
+    notifications_enable_button: "Enable Notifications",
+    notifications_enabled_title: "Notifications Enabled",
+    notifications_enabled_message: "You will be informed about news and promotions.",
+    notifications_blocked_title: "Notifications Blocked",
+    notifications_blocked_message: "To enable notifications, please change the settings in your browser.",
+    notifications_unsupported_title: "Notifications Not Supported",
+    notifications_unsupported_message: "Your browser does not support push notifications.",
+    notifications_new_offer_title: "New Offer!",
+    notifications_new_offer_body: "We have a special discount for you. Find out more!",
   }
 };
