@@ -13,25 +13,25 @@ function registerValidSW(swUrl: string) {
 }
 
 /**
- * Registruje service worker s robustnou stratégiou, ktorá zabraňuje chybám "invalid state".
- * Skontroluje, či je dokument už načítaný. Ak áno, zaregistruje SW okamžite.
- * Ak nie, počká na udalosť 'load'.
+ * Registruje service worker. Táto funkcia je navrhnutá tak, aby bola robustná
+ * a predišla chybe "The document is in an invalid state" tým, že zabezpečí
+ * spustenie registrácie až po úplnom načítaní dokumentu.
  */
 export function register(): void {
-  // Kontrola, či prehliadač podporuje service workery
+  // Kontrola, či prehliadač podporuje service workery.
   if ('serviceWorker' in navigator) {
-    // Vytvorenie absolútnej URL k service worker skriptu pre maximálnu kompatibilitu
-    const swUrl = `${window.location.origin}/firebase-messaging-sw.js`;
-
-    // Definitívna oprava: Tento prístup pokrýva všetky scenáre načítavania.
-    // Ak sa skript spustí po úplnom načítaní stránky, registrácia prebehne okamžite.
-    // Inak počká na udalosť 'load'.
-    if (document.readyState === 'complete') {
+    const doRegister = () => {
+      const swUrl = `${window.location.origin}/firebase-messaging-sw.js`;
       registerValidSW(swUrl);
+    };
+
+    // Ak je dokument už úplne načítaný (udalosť 'load' už prebehla),
+    // zaregistrujeme service worker okamžite.
+    if (document.readyState === 'complete') {
+      doRegister();
     } else {
-      window.addEventListener('load', () => {
-        registerValidSW(swUrl);
-      });
+      // Inak počkáme na udalosť 'load'.
+      window.addEventListener('load', doRegister);
     }
   } else {
     console.log('Service Workers nie sú v tomto prehliadači podporované.');

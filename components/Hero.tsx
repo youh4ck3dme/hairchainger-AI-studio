@@ -20,7 +20,7 @@ const Hero: React.FC = () => {
                 ref={ref}
                 className="absolute top-0 left-0 w-full h-[120%] bg-cover bg-center"
                 style={{
-                    backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url(${heroBgImage})`,
+                    backgroundImage: `url(${heroBgImage})`,
                     top: '-10%', // Start slightly higher for parallax
                 }}
             ></div>

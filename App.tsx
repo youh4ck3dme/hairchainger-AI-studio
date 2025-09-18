@@ -26,7 +26,6 @@ import { NotificationContainer } from './components/NotificationContainer';
 // Import hooks and services for notifications
 import { useNotification } from './hooks/useNotification';
 import { onForegroundMessageListener } from './services/firebaseService';
-import { register } from './services/serviceWorkerRegistration';
 
 
 export type NavigationIntent =
@@ -40,18 +39,6 @@ const AppContent: React.FC = () => {
     const [navigationIntent, setNavigationIntent] = useState<NavigationIntent>({ view: 'main' });
     const [isLoading, setIsLoading] = useState(false); // For page transitions
     const { addNotification } = useNotification();
-
-    // Definitívna oprava pre registráciu Service Workera.
-    // Oneskorenie pomocou setTimeout zabezpečí, že registrácia sa spustí
-    // až po dokončení všetkých ostatných úloh v event loop-e prehliadača,
-    // čo by malo definitívne vyriešiť problém "invalid state".
-    useEffect(() => {
-        const timer = setTimeout(() => {
-            register();
-        }, 100); // Malé oneskorenie pre istotu.
-        
-        return () => clearTimeout(timer);
-    }, []);
 
     // Listen for foreground FCM messages and display them as in-app notifications
     useEffect(() => {
