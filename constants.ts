@@ -90,41 +90,49 @@ export const hairstylesData = [
     id: "platinumBlonde",
     prompt: "Change the person's hair to a stylish platinum blonde color.",
     image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/vto-hairstyle-platinum-blonde.jpg',
+    descriptionId: "style_platinumBlonde_desc",
   },
   { 
     id: "fieryRed",
     prompt: "Give the person in the image vibrant, fiery red hair.",
     image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/vto-hairstyle-fiery-red.jpg',
+    descriptionId: "style_fieryRed_desc",
   },
   { 
     id: "modernBob",
     prompt: "Give the person a chic, modern bob haircut.",
     image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/vto-hairstyle-modern-bob.jpg',
+    descriptionId: "style_modernBob_desc",
   },
   { 
     id: "longCurls",
     prompt: "Transform the person's hair into long, flowing curls.",
     image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/vto-hairstyle-long-curls.jpg',
+    descriptionId: "style_longCurls_desc",
   },
   {
     id: "longBeachWaves",
     prompt: "Transform the person's hair into long, flowing beach waves, keeping their original hair color.",
     image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/vto-hairstyle-beach-waves.jpg',
+    descriptionId: "style_longBeachWaves_desc",
   },
   { 
     id: "braids",
     prompt: "Give the person in the image stylish braids.",
     image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/vto-hairstyle-braids.jpg',
+    descriptionId: "style_braids_desc",
   },
   { 
     id: "pastelPink",
     prompt: "Change the person's hair color to a trendy pastel pink.",
     image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/vto-hairstyle-pastel-pink.jpg',
+    descriptionId: "style_pastelPink_desc",
   },
   { 
     id: "silverUndercut",
     prompt: "Give the person a cool, modern silver undercut hairstyle.",
     image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/vto-hairstyle-silver-undercut.jpg',
+    descriptionId: "style_silverUndercut_desc",
   },
 ];
 

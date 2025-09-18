@@ -197,6 +197,103 @@
       .dark .card-subtitle {
         color: #d1d5db; /* gray-300 */
       }
+      
+      /* Hairstyle Card Title Animations */
+      .hairstyle-title {
+        position: relative;
+        font-family: var(--font-serif);
+        text-align: center;
+      }
+
+      /* Platinum Blonde - Shimmer */
+      @keyframes shimmer {
+        0%, 100% { text-shadow: 0 0 4px rgba(255, 255, 255, 0.7), 0 0 6px rgba(212, 175, 55, 0.7); }
+        50% { text-shadow: 0 0 10px rgba(255, 255, 255, 1), 0 0 15px rgba(212, 175, 55, 1); }
+      }
+      .hairstyle-title--platinumBlonde {
+        animation: shimmer 3s ease-in-out infinite;
+        color: #f5f5f5;
+      }
+      .dark .hairstyle-title--platinumBlonde {
+        color: #fff;
+      }
+
+
+      /* Fiery Red - Pulse */
+      @keyframes pulse-red {
+        0%, 100% { text-shadow: 0 0 5px rgba(255, 80, 80, 0.7); color: #ff6347; }
+        50% { text-shadow: 0 0 12px rgba(255, 0, 0, 1); color: #ff4500; }
+      }
+      .hairstyle-title--fieryRed {
+        animation: pulse-red 2.5s ease-in-out infinite;
+      }
+
+      /* Modern Bob - Underline Wipe */
+      @keyframes wipe-underline {
+        0% { transform: scaleX(0); transform-origin: left; }
+        45% { transform: scaleX(1); transform-origin: left; }
+        55% { transform: scaleX(1); transform-origin: right; }
+        100% { transform: scaleX(0); transform-origin: right; }
+      }
+      .hairstyle-title--modernBob::after {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 2px;
+        background: var(--color-accent);
+        bottom: -4px;
+        left: 0;
+        animation: wipe-underline 2.5s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+      }
+
+      /* Long Curls & Beach Waves - Wavy Motion */
+      @keyframes wavy-text {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-5px); }
+      }
+      .hairstyle-title--longCurls,
+      .hairstyle-title--longBeachWaves {
+        color: var(--color-accent);
+        animation: wavy-text 3s ease-in-out infinite;
+      }
+      
+      /* Braids - Interweave */
+      @keyframes interweave {
+        0%, 100% { text-shadow: 1px 1px 0px rgba(212, 175, 55, 0.5), -1px -1px 0px rgba(255, 255, 255, 0.3); }
+        50% { text-shadow: -1px 1px 0px rgba(212, 175, 55, 0.5), 1px -1px 0px rgba(255, 255, 255, 0.3); }
+      }
+       .hairstyle-title--braids {
+        color: var(--color-accent);
+        animation: interweave 4s ease-in-out infinite;
+      }
+
+      /* Pastel Pink - Soft Glow */
+       @keyframes soft-glow {
+        0%, 100% { text-shadow: 0 0 8px rgba(255, 192, 203, 0.7); }
+        50% { text-shadow: 0 0 16px rgba(255, 192, 203, 1); }
+      }
+      .hairstyle-title--pastelPink {
+        animation: soft-glow 3s ease-in-out infinite;
+        color: #ffc0cb;
+      }
+
+      /* Silver Undercut - Gradient Shine */
+      @keyframes shine {
+        from { background-position: 200% center; }
+        to { background-position: -200% center; }
+      }
+      .hairstyle-title--silverUndercut {
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        background-image: linear-gradient(to right, #a0a0a0, #d0d0d0, #a0a0a0);
+        background-size: 200% auto;
+        animation: shine 2s linear infinite;
+      }
+      .dark .hairstyle-title--silverUndercut {
+        background-image: linear-gradient(to right, #b0b0b0, #f0f0f0, #b0b0b0);
+      }
+      
     </style>
   <script type="importmap">
 {

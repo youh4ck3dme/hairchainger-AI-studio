@@ -1,8 +1,10 @@
+
 import React from 'react';
 import { useTranslation } from '../hooks/useTranslation';
 import { useParallax } from '../hooks/useParallax';
 
-const heroBgImage = 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/hero-background.jpg';
+// Final, functional asset versioning for the new background image.
+const heroBgImage = '/assets/hero.webp?v=final-2.0';
 
 const Hero: React.FC = () => {
     const { t } = useTranslation();

@@ -1,4 +1,5 @@
 
+
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { useTranslation } from '../hooks/useTranslation';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
@@ -47,11 +48,15 @@ const HairstyleCard: React.FC<{
     const { t } = useTranslation();
     return (
         <div className="group flex flex-col rounded-lg overflow-hidden border border-gray-200 dark:border-gray-800 bg-white dark:bg-black/30 shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
-            <div className="relative">
-                 <img src={style.image} alt={t(`style_${style.id}_name`)} loading="lazy" className="w-full aspect-square object-cover transition-transform duration-300 group-hover:scale-105" />
+            <div className="relative flex items-center justify-center aspect-square p-4">
+                 <h3 className={`text-3xl lg:text-4xl font-bold hairstyle-title hairstyle-title--${style.id}`}>
+                    {t(`style_${style.id}_name`)}
+                </h3>
             </div>
             <div className="p-4 flex flex-col flex-grow text-center">
-                <p className="text-lg font-serif font-bold text-black dark:text-white flex-grow">{t(`style_${style.id}_name`)}</p>
+                <div className="flex-grow">
+                    <p className="text-sm text-gray-500 dark:text-gray-400 mt-2 px-2">{t(style.descriptionId)}</p>
+                </div>
                 <button
                     onClick={onSelect}
                     disabled={isBusy}

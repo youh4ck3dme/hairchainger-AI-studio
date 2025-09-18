@@ -197,6 +197,16 @@ export const translations = {
     style_pastelPink_name: "Pastelová Ružová",
     style_silverUndercut_name: "Strieborný Strih",
     
+    // Style Descriptions
+    style_platinumBlonde_desc: "Elegantný a odvážny look, ktorý priťahuje pohľady.",
+    style_fieryRed_desc: "Vášnivý a energický odtieň pre sebavedomé ženy.",
+    style_modernBob_desc: "Šik a nadčasový strih, ktorý zvýrazní vaše črty tváre.",
+    style_longCurls_desc: "Romantické a objemné kučery pre neodolateľne ženský vzhľad.",
+    style_longBeachWaves_desc: "Uvoľnené a prirodzené vlny ako od mora, ideálne na každý deň.",
+    style_braids_desc: "Štýlové a praktické copíky, ktoré vyjadrujú vašu osobnosť.",
+    style_pastelPink_desc: "Hravá a trendy farba pre tých, ktorí sa neboja experimentovať.",
+    style_silverUndercut_desc: "Moderný a ostrý strih so strieborným nádychom pre odvážny štýl.",
+
     // Notifications
     notification_newBlogPost_title: "Nový Článok na Blogu!",
     notification_newBlogPost_message: "Prečítajte si náš najnovší článok: '{postTitle}'. Plný tipov a trendov!",
@@ -407,6 +417,16 @@ export const translations = {
     style_braids_name: "Braids",
     style_pastelPink_name: "Pastel Pink",
     style_silverUndercut_name: "Silver Undercut",
+
+    // Style Descriptions
+    style_platinumBlonde_desc: "An elegant and bold look that turns heads.",
+    style_fieryRed_desc: "A passionate and energetic shade for confident women.",
+    style_modernBob_desc: "A chic and timeless cut that highlights your facial features.",
+    style_longCurls_desc: "Romantic and voluminous curls for an irresistibly feminine look.",
+    style_longBeachWaves_desc: "Relaxed and natural waves as if from the sea, perfect for every day.",
+    style_braids_desc: "Stylish and practical braids that express your personality.",
+    style_pastelPink_desc: "A playful and trendy color for those who aren't afraid to experiment.",
+    style_silverUndercut_desc: "A modern and sharp cut with a silver touch for a bold style.",
     
     // Notifications
     notification_newBlogPost_title: "New Blog Post!",
