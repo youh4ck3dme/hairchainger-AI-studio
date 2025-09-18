@@ -29,9 +29,36 @@
       /* Style for the date/time picker icon in Webkit browsers (Chrome, Safari, Edge) */
       input[type="datetime-local"]::-webkit-calendar-picker-indicator {
         filter: invert(0.5);
+        cursor: pointer;
+        transition: filter 0.2s;
+      }
+      input[type="datetime-local"]::-webkit-calendar-picker-indicator:hover {
+        filter: invert(0.7);
       }
       .dark input[type="datetime-local"]::-webkit-calendar-picker-indicator {
         filter: invert(1);
+      }
+      .dark input[type="datetime-local"]::-webkit-calendar-picker-indicator:hover {
+        filter: invert(0.8);
+      }
+
+      /* Base styling for form inputs */
+      .form-input {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 2px solid #e5e7eb; /* gray-200 */
+        border-radius: 0.5rem; /* rounded-lg */
+        background-color: #f9fafb; /* gray-50 */
+        transition: border-color 0.3s, box-shadow 0.3s;
+      }
+      .dark .form-input {
+        border-color: #374151; /* gray-700 */
+        background-color: rgba(255, 255, 255, 0.05);
+      }
+      .form-input:focus {
+        outline: none;
+        border-color: var(--color-accent);
+        box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.3);
       }
       
       /* Staggered Animation Logic */
@@ -294,6 +321,86 @@
         background-image: linear-gradient(to right, #b0b0b0, #f0f0f0, #b0b0b0);
       }
       
+      /* VIP Club Section */
+      .vip-club-section {
+        padding: 6rem 0; /* py-24 */
+        background-color: #111827; /* gray-900 */
+        color: #f9fafb; /* gray-50 */
+        overflow: hidden;
+      }
+      .vip-benefit {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+      .vip-benefit-icon-wrapper {
+        flex-shrink: 0;
+        width: 3rem; /* 48px */
+        height: 3rem; /* 48px */
+        border-radius: 9999px;
+        background-color: rgba(212, 175, 55, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--color-accent);
+      }
+      .vip-benefit-title {
+        font-family: var(--font-serif);
+        font-size: 1.25rem; /* text-xl */
+        font-weight: 700;
+        margin-bottom: 0.25rem;
+        color: #fff;
+      }
+      .vip-benefit-description {
+        font-size: 1rem; /* text-base */
+        color: #d1d5db; /* gray-300 */
+      }
+      .vip-form {
+        background-color: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 2.5rem; /* p-10 */
+        border-radius: 0.5rem; /* rounded-lg */
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem; /* space-y-5 */
+      }
+      .vip-form-input {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        background-color: rgba(0, 0, 0, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 9999px;
+        color: white;
+        transition: border-color 0.3s, box-shadow 0.3s;
+      }
+      .vip-form-input::placeholder {
+        color: #9ca3af; /* gray-400 */
+      }
+      .vip-form-input:focus {
+        outline: none;
+        border-color: var(--color-accent);
+        box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.5);
+      }
+      .vip-form-button {
+        background-color: var(--color-accent);
+        color: black;
+        font-weight: 600;
+        padding: 0.75rem 1rem;
+        border-radius: 9999px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        transition: background-color 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .vip-form-button:hover:not(:disabled) {
+        background-color: var(--color-accent-dark);
+      }
+      .vip-form-button:disabled {
+        opacity: 0.7;
+        cursor: wait;
+      }
     </style>
   <script type="importmap">
 {

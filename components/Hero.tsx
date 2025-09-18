@@ -2,13 +2,14 @@
 import React from 'react';
 import { useTranslation } from '../hooks/useTranslation';
 import { useParallax } from '../hooks/useParallax';
-
-// Final, functional asset versioning for the new background image.
-const heroBgImage = '/assets/hero.webp?v=final-2.0';
+import { siteConfig } from '../config/siteConfig';
 
 const Hero: React.FC = () => {
     const { t } = useTranslation();
     const { ref } = useParallax<HTMLDivElement>();
+
+    // Dynamically construct the background image URL from the central config
+    const heroBgImage = `${siteConfig.hero.backgroundUrl}?${siteConfig.hero.cacheBustVersion}`;
 
     return (
         <section
@@ -25,22 +26,22 @@ const Hero: React.FC = () => {
             ></div>
             <div className="relative z-10 text-center px-4">
                 <h1 className="text-6xl md:text-8xl lg:text-9xl font-bold font-serif mb-6 animate-fade-in-down tracking-wider text-white [text-shadow:2px_2px_8px_rgba(0,0,0,0.7)]">
-                    {t('heroTitle')}
+                    {t(siteConfig.hero.titleId)}
                 </h1>
                 <p
                     className="text-lg md:text-xl max-w-3xl mx-auto text-gray-100 mb-10 animate-fade-in-up font-medium tracking-wide [text-shadow:1px_1px_4px_rgba(0,0,0,0.7)]"
                     style={{ animationDelay: '0.5s' }}
                 >
-                    {t('heroSubtitle')}
+                    {t(siteConfig.hero.subtitleId)}
                 </p>
                 <a
-                    href="https://services.bookio.com/papi-hair-design/widget?lang=sk"
+                    href={siteConfig.hero.button.url}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn-primary animate-fade-in-up inline-block text-base"
                     style={{ animationDelay: '1s' }}
                 >
-                    {t('heroButton')}
+                    {t(siteConfig.hero.button.textId)}
                 </a>
             </div>
         </section>

@@ -8,9 +8,11 @@ import WhatWeDo from './components/WhatWeDo';
 import Services from './components/Services';
 import VirtualTryOn from './components/VirtualTryOn';
 import Blog from './components/Blog';
+import VipClub from './components/VipClub';
 import Footer from './components/Footer';
 import About from './components/About';
 import Team from './components/Team';
+import Booking from './components/Booking';
 import BlogPostDetail from './components/BlogPostDetail';
 import ProgressBar from './components/ProgressBar';
 
@@ -24,6 +26,7 @@ export type NavigationIntent =
     | { view: 'main'; sectionId?: string }
     | { view: 'about' }
     | { view: 'team' }
+    | { view: 'booking' }
     | { view: 'blogPost'; postId: string };
 
 const App: React.FC = () => {
@@ -69,6 +72,8 @@ const App: React.FC = () => {
                 return <About onNavigate={handleNavigate} />;
             case 'team':
                 return <Team onNavigate={handleNavigate} />;
+            case 'booking':
+                return <Booking onNavigate={handleNavigate} />;
             case 'blogPost':
                 return <BlogPostDetail postId={navigationIntent.postId} onNavigate={handleNavigate} />;
             case 'main':
@@ -80,6 +85,7 @@ const App: React.FC = () => {
                         <Services />
                         <VirtualTryOn />
                         <Blog onNavigate={handleNavigate} />
+                        <VipClub />
                     </>
                 );
         }

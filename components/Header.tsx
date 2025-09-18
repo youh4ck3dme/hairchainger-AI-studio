@@ -1,8 +1,10 @@
+
 import React, { useState, useEffect, useRef } from 'react';
 import { useTranslation } from '../hooks/useTranslation';
 import { useLanguage } from '../context/LanguageContext';
 import { useTheme } from '../context/ThemeContext';
 import { NavigationIntent } from '../App';
+import { siteConfig } from '../config/siteConfig';
 
 interface HeaderProps {
     onNavigate: (intent: NavigationIntent) => void;
@@ -144,10 +146,10 @@ const Header: React.FC<HeaderProps> = ({ onNavigate }) => {
 
     const navLinks = [
         { label: t('navServices'), intent: { view: 'main', sectionId: 'services' } as const },
-        { label: t('navEshop'), href: 'http://www.goldhaircare.sk/affiliate/2208' },
+        { label: t('navEshop'), href: siteConfig.links.eshop },
         { label: t('navVirtualTryOn'), intent: { view: 'main', sectionId: 'virtual-try-on' } as const },
         { label: t('navBlog'), intent: { view: 'main', sectionId: 'blog' } as const },
-        { label: t('navBooking'), href: 'https://services.bookio.com/papi-hair-design/widget?lang=sk' },
+        { label: t('navBooking'), intent: { view: 'booking' } as const },
     ];
     
     const handleNavClick = (intent: NavigationIntent) => {

@@ -220,6 +220,35 @@ export const translations = {
     bio_julia: "Júlia je naša expertka na farbenie. Jej kreatívny prístup a cit pre detail zaručujú, že odídete s farbou snov.",
     title_junior_stylist: "Junior Stylist",
     bio_martin: "Martin je vychádzajúca hviezda nášho tímu. S nadšením pre najnovšie trendy prináša svieže nápady a energiu.",
+  
+    // VIP Club
+    vip_title: "Staňte sa Členom VIP Klubu",
+    vip_subtitle: "Získajte prístup k exkluzívnym výhodám, zľavám a prioritným rezerváciám, ktoré sú určené len pre našich verných zákazníkov.",
+    vip_benefit1_title: "Exkluzívne Zľavy",
+    vip_benefit1_desc: "Pravidelné zľavy na služby a produkty, ktoré nikde inde nenájdete.",
+    vip_benefit2_title: "Narodeninový Darček",
+    vip_benefit2_desc: "Váš špeciálny deň oslávime spolu s vami malým prekvapením.",
+    vip_benefit3_title: "Prioritné Rezervácie",
+    vip_benefit3_desc: "Získajte prednostný prístup k voľným termínom a novinkám.",
+    vip_form_title: "Pripojte sa Ešte Dnes",
+    vip_form_placeholder: "Zadajte váš e-mail",
+    vip_form_button: "Pripojiť sa do Klubu",
+    vip_notification_success_title: "Vitajte v Klube!",
+    vip_notification_success_message: "Ďakujeme za registráciu! Sledujte svoj e-mail pre exkluzívne ponuky.",
+    vip_notification_error_title: "Chyba",
+    vip_notification_error_message: "Prosím, zadajte platnú e-mailovú adresu.",
+
+    // Booking Page
+    booking_title: "Rezervujte si Svoj Termín",
+    booking_subtitle: "Zažite prémiovú starostlivosť. Vyberte si službu, stylistu a čas, ktorý vám najviac vyhovuje.",
+    booking_step1_title: "Krok 1: Vyberte Typ Služby",
+    booking_step2_title: "Krok 2: Vyberte si Stylistu",
+    booking_step3_title: "Krok 3: Zvoľte Dátum a Čas",
+    booking_step4_title: "Krok 4: Dokončite Rezerváciu",
+    booking_notes_label: "Poznámky pre stylistu (voliteľné)",
+    booking_notes_placeholder: "Napr. 'Mám veľmi husté vlasy' alebo 'Chcem zmenu farby'.",
+    booking_button_proceed: "Pokračovať na Finálnu Rezerváciu",
+    booking_stylist_anyone: "Ktokoľvek",
   },
   en: {
     // Header
@@ -367,7 +396,7 @@ export const translations = {
     blog_5steps_title: "5 Steps to Perfectly Healthy and Shiny Hair",
     blog_5steps_excerpt: "Professional tips for home care that will transform your hair. From proper washing to choosing the right products for your hair type.",
     blog_colors2025_content: `<p>The year 2025 will bring an explosion of colors that are not afraid to experiment, yet also return to natural basics. Expect shades like 'caramel latte,' which combines warm brown tones with subtle blonde highlights for a natural, sun-kissed look.</p><p>For the more adventurous, 'digital lavender' will be in vogue, a cool purple shade with a hint of silver that looks futuristic and ethereal. Copper shades remain, but they are evolving into a deeper, 'burnt copper' with almost red undertones. The key will be personalization—a custom color that enhances skin tone and personality. At Papi Hair Design, we work with the latest techniques to create a shade for you that is not only trendy but, most importantly, yours.</p>`,
-    blog_classicReimagimed_content: `<p>Fashion is cyclical, and the same is true for hair trends. In 2025, we will witness the return of iconic cuts, but with a more modern interpretation. The 'bixie,' a hybrid between a bob and a pixie, returns with softer, textured layers that give the hairstyle movement and airiness. Forget sharp lines; the modern bixie is all about softness.</p><p>The 'shag' from the 70s is transformed into a 'soft shag' with less drastic transitions and longer bangs that elegantly frame the face. And yes, the 'mullet' is back too, but in a sophisticated form of the 'modern mullet'—shorter in the front, longer in the back, but with smooth transitions that look elegant, not rebellious. These cuts are ideal for those looking for something bold yet wearable.</p>`,
+    blog_classicReimagined_content: `<p>Fashion is cyclical, and the same is true for hair trends. In 2025, we will witness the return of iconic cuts, but with a more modern interpretation. The 'bixie,' a hybrid between a bob and a pixie, returns with softer, textured layers that give the hairstyle movement and airiness. Forget sharp lines; the modern bixie is all about softness.</p><p>The 'shag' from the 70s is transformed into a 'soft shag' with less drastic transitions and longer bangs that elegantly frame the face. And yes, the 'mullet' is back too, but in a sophisticated form of the 'modern mullet'—shorter in the front, longer in the back, but with smooth transitions that look elegant, not rebellious. These cuts are ideal for those looking for something bold yet wearable.</p>`,
     blog_5steps_content: `<p>Achieving healthy, shiny, salon-quality hair requires more than just a good shampoo. It's a ritual that begins with a proper diagnosis.</p><ol><li><strong>Cleansing:</strong> Use a shampoo suitable for your scalp type, not your hair. Massage the scalp with your fingertips to promote circulation.</li><li><strong>Hydration:</strong> Apply conditioner only to the lengths and ends to avoid weighing down the roots. Leave it on for at least 2-3 minutes.</li><li><strong>Deep Nutrition:</strong> Treat your hair to a mask once a week. Choose based on what your hair needs—hydration, protein, or regeneration.</li><li><strong>Protection:</strong> Before any heat styling (blow-dryer, straightener), it is essential to use a heat protection product. This prevents damage and breakage.</li><li><strong>Final Care:</strong> A few drops of quality oil on dry ends will lock in moisture and add shine to your hair.</li></ol><p>By following these steps, you will see a difference in just a few weeks.</p>`,
     blog_backButton: "Back to Blog",
 
@@ -441,5 +470,34 @@ export const translations = {
     bio_julia: "Júlia is our coloring expert. Her creative approach and attention to detail ensure you leave with the color of your dreams.",
     title_junior_stylist: "Junior Stylist",
     bio_martin: "Martin is the rising star of our team. With enthusiasm for the latest trends, he brings fresh ideas and energy.",
+
+    // VIP Club
+    vip_title: "Become a VIP Club Member",
+    vip_subtitle: "Get access to exclusive benefits, discounts, and priority bookings reserved just for our loyal customers.",
+    vip_benefit1_title: "Exclusive Discounts",
+    vip_benefit1_desc: "Regular discounts on services and products you won't find anywhere else.",
+    vip_benefit2_title: "Birthday Gift",
+    vip_benefit2_desc: "We'll celebrate your special day with you with a little surprise.",
+    vip_benefit3_title: "Priority Bookings",
+    vip_benefit3_desc: "Get preferential access to available appointments and news.",
+    vip_form_title: "Join Today",
+    vip_form_placeholder: "Enter your email",
+    vip_form_button: "Join The Club",
+    vip_notification_success_title: "Welcome to the Club!",
+    vip_notification_success_message: "Thank you for registering! Keep an eye on your email for exclusive offers.",
+    vip_notification_error_title: "Error",
+    vip_notification_error_message: "Please enter a valid email address.",
+    
+    // Booking Page
+    booking_title: "Book Your Appointment",
+    booking_subtitle: "Experience premium care. Choose a service, stylist, and time that suits you best.",
+    booking_step1_title: "Step 1: Select Service Type",
+    booking_step2_title: "Step 2: Choose Your Stylist",
+    booking_step3_title: "Step 3: Pick a Date & Time",
+    booking_step4_title: "Step 4: Complete Your Booking",
+    booking_notes_label: "Notes for the stylist (optional)",
+    booking_notes_placeholder: "e.g., 'I have very thick hair' or 'I want a color change.'",
+    booking_button_proceed: "Proceed to Final Booking",
+    booking_stylist_anyone: "Anyone",
   }
 };
