@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 // Import all components
 import Header from './components/Header';
 import Hero from './components/Hero';
+import WhatWeDo from './components/WhatWeDo';
 import Services from './components/Services';
 import VirtualTryOn from './components/VirtualTryOn';
 import Blog from './components/Blog';
@@ -75,6 +76,7 @@ const App: React.FC = () => {
                 return (
                     <>
                         <Hero />
+                        <WhatWeDo />
                         <Services />
                         <VirtualTryOn />
                         <Blog onNavigate={handleNavigate} />
@@ -87,7 +89,7 @@ const App: React.FC = () => {
         <LanguageProvider>
             <ThemeProvider>
                 <NotificationProvider>
-                    <div className={`bg-white text-black dark:bg-black dark:text-white min-h-screen`}>
+                    <div className={`bg-white text-gray-800 dark:bg-black dark:text-gray-200 min-h-screen`}>
                         <ProgressBar isLoading={isLoading} />
                         <Header onNavigate={handleNavigate} />
                         <main className="pt-20"> {/* Add padding for fixed header */}

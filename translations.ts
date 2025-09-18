@@ -12,6 +12,22 @@ export const translations = {
     heroTitle: "PAPI HAIR DESIGN",
     heroSubtitle: "píšeme príbeh krásy už roky – od malého salónu až po značku, ktorú si ľudia spájajú s kvalitou.",
     heroButton: "Rezervovať Termín",
+    
+    // What We Do
+    whatWeDoTitle: "Čím Sme Výnimoční",
+    whatWeDoSubtitle: "Spojenie tradičného remesla s modernými technológiami pre dokonalý zážitok.",
+    card_styling_title: "Personalizovaný Styling",
+    card_styling_subtitle: "Od konzultácie až po finálny look.",
+    card_coloring_title: "Prémiové Farbenie",
+    card_coloring_subtitle: "Žiarivé farby s prvotriednymi produktmi.",
+    card_updos_title: "Umelecké Účesy",
+    card_updos_subtitle: "Tvorba jedinečných účesov na špeciálne príležitosti.",
+    card_analysis_title: "Analýza Vlasov",
+    card_analysis_subtitle: "Odporúčania pre zdravie vašich vlasov.",
+    card_booking_title: "Online Rezervácie",
+    card_booking_subtitle: "Jednoduchý a rýchly rezervačný systém.",
+    card_virtual_try_on_title: "Virtuálne Vyskúšanie",
+    card_virtual_try_on_subtitle: "Inteligentný náhľad účesov s pomocou AI.",
 
     // Services
     servicesTitle: "Naše Služby",
@@ -180,7 +196,6 @@ export const translations = {
     style_braids_name: "Copíky (Braids)",
     style_pastelPink_name: "Pastelová Ružová",
     style_silverUndercut_name: "Strieborný Strih",
-    style_platinumBobSpecial_name: "Platinové Mikádo Špeciál",
     
     // Notifications
     notification_newBlogPost_title: "Nový Článok na Blogu!",
@@ -209,6 +224,22 @@ export const translations = {
     heroTitle: "PAPI HAIR DESIGN",
     heroSubtitle: "We have been writing a story of beauty for years – from a small salon to a brand people associate with quality.",
     heroButton: "Book an Appointment",
+
+    // What We Do
+    whatWeDoTitle: "What Makes Us Special",
+    whatWeDoSubtitle: "Combining traditional craftsmanship with modern technologies for the perfect experience.",
+    card_styling_title: "Personalized Styling",
+    card_styling_subtitle: "From consultation to the final look.",
+    card_coloring_title: "Premium Coloring",
+    card_coloring_subtitle: "Vibrant colors with top-tier products.",
+    card_updos_title: "Artistic Updos",
+    card_updos_subtitle: "Crafting unique styles for special occasions.",
+    card_analysis_title: "Hair Analysis",
+    card_analysis_subtitle: "Data-driven recommendations for your hair's health.",
+    card_booking_title: "Online Booking",
+    card_booking_subtitle: "A simple and fast booking system.",
+    card_virtual_try_on_title: "Virtual Try-On",
+    card_virtual_try_on_subtitle: "Intelligent hairstyle previews with AI.",
 
     // Services
     servicesTitle: "Our Services",
@@ -326,7 +357,7 @@ export const translations = {
     blog_5steps_title: "5 Steps to Perfectly Healthy and Shiny Hair",
     blog_5steps_excerpt: "Professional tips for home care that will transform your hair. From proper washing to choosing the right products for your hair type.",
     blog_colors2025_content: `<p>The year 2025 will bring an explosion of colors that are not afraid to experiment, yet also return to natural basics. Expect shades like 'caramel latte,' which combines warm brown tones with subtle blonde highlights for a natural, sun-kissed look.</p><p>For the more adventurous, 'digital lavender' will be in vogue, a cool purple shade with a hint of silver that looks futuristic and ethereal. Copper shades remain, but they are evolving into a deeper, 'burnt copper' with almost red undertones. The key will be personalization—a custom color that enhances skin tone and personality. At Papi Hair Design, we work with the latest techniques to create a shade for you that is not only trendy but, most importantly, yours.</p>`,
-    blog_classicReimagined_content: `<p>Fashion is cyclical, and the same is true for hair trends. In 2025, we will witness the return of iconic cuts, but with a more modern interpretation. The 'bixie,' a hybrid between a bob and a pixie, returns with softer, textured layers that give the hairstyle movement and airiness. Forget sharp lines; the modern bixie is all about softness.</p><p>The 'shag' from the 70s is transformed into a 'soft shag' with less drastic transitions and longer bangs that elegantly frame the face. And yes, the 'mullet' is back too, but in a sophisticated form of the 'modern mullet'—shorter in the front, longer in the back, but with smooth transitions that look elegant, not rebellious. These cuts are ideal for those looking for something bold yet wearable.</p>`,
+    blog_classicReimagimed_content: `<p>Fashion is cyclical, and the same is true for hair trends. In 2025, we will witness the return of iconic cuts, but with a more modern interpretation. The 'bixie,' a hybrid between a bob and a pixie, returns with softer, textured layers that give the hairstyle movement and airiness. Forget sharp lines; the modern bixie is all about softness.</p><p>The 'shag' from the 70s is transformed into a 'soft shag' with less drastic transitions and longer bangs that elegantly frame the face. And yes, the 'mullet' is back too, but in a sophisticated form of the 'modern mullet'—shorter in the front, longer in the back, but with smooth transitions that look elegant, not rebellious. These cuts are ideal for those looking for something bold yet wearable.</p>`,
     blog_5steps_content: `<p>Achieving healthy, shiny, salon-quality hair requires more than just a good shampoo. It's a ritual that begins with a proper diagnosis.</p><ol><li><strong>Cleansing:</strong> Use a shampoo suitable for your scalp type, not your hair. Massage the scalp with your fingertips to promote circulation.</li><li><strong>Hydration:</strong> Apply conditioner only to the lengths and ends to avoid weighing down the roots. Leave it on for at least 2-3 minutes.</li><li><strong>Deep Nutrition:</strong> Treat your hair to a mask once a week. Choose based on what your hair needs—hydration, protein, or regeneration.</li><li><strong>Protection:</strong> Before any heat styling (blow-dryer, straightener), it is essential to use a heat protection product. This prevents damage and breakage.</li><li><strong>Final Care:</strong> A few drops of quality oil on dry ends will lock in moisture and add shine to your hair.</li></ol><p>By following these steps, you will see a difference in just a few weeks.</p>`,
     blog_backButton: "Back to Blog",
 
@@ -376,7 +407,6 @@ export const translations = {
     style_braids_name: "Braids",
     style_pastelPink_name: "Pastel Pink",
     style_silverUndercut_name: "Silver Undercut",
-    style_platinumBobSpecial_name: "Platinum Bob Special",
     
     // Notifications
     notification_newBlogPost_title: "New Blog Post!",

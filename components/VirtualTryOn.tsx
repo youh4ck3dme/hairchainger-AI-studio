@@ -46,16 +46,16 @@ const HairstyleCard: React.FC<{
 }> = ({ style, onSelect, isBusy, isSelected }) => {
     const { t } = useTranslation();
     return (
-        <div className="group flex flex-col rounded-lg overflow-hidden border border-gray-200 dark:border-gray-800 bg-white dark:bg-black/30 shadow-sm transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
+        <div className="group flex flex-col rounded-lg overflow-hidden border border-gray-200 dark:border-gray-800 bg-white dark:bg-black/30 shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
             <div className="relative">
-                 <img src={style.image} alt={t(`style_${style.id}_name`)} className="w-full aspect-square object-cover" />
+                 <img src={style.image} alt={t(`style_${style.id}_name`)} loading="lazy" className="w-full aspect-square object-cover transition-transform duration-300 group-hover:scale-105" />
             </div>
-            <div className="p-4 flex flex-col flex-grow">
-                <p className="text-base font-medium text-black dark:text-white flex-grow">{t(`style_${style.id}_name`)}</p>
+            <div className="p-4 flex flex-col flex-grow text-center">
+                <p className="text-lg font-serif font-bold text-black dark:text-white flex-grow">{t(`style_${style.id}_name`)}</p>
                 <button
                     onClick={onSelect}
                     disabled={isBusy}
-                    className="w-full mt-3 bg-black dark:bg-white text-white dark:text-black font-bold py-2 px-4 rounded-full hover:opacity-80 transition-opacity disabled:opacity-50"
+                    className="w-full mt-4 bg-black dark:bg-white text-white dark:text-black font-semibold py-2 px-4 rounded-full text-sm uppercase tracking-wider hover:opacity-80 transition-opacity disabled:opacity-50 disabled:cursor-wait"
                 >
                     {isSelected ? (
                         <div className="w-5 h-5 border-2 border-t-transparent border-current rounded-full animate-spin mx-auto"></div>
@@ -258,10 +258,10 @@ const VirtualTryOn: React.FC = () => {
 
     if (!isAiAvailable) {
         return (
-             <section ref={ref} id="virtual-try-on" className={`py-20 sm:py-32 bg-white dark:bg-black/80 transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'}`}>
+             <section ref={ref} id="virtual-try-on" className={`py-24 sm:py-32 bg-white dark:bg-black/80 transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'}`}>
                 <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                    <h2 className="text-4xl md:text-5xl font-serif font-bold text-black dark:text-white">{t('vto_unavailable_title')}</h2>
-                    <p className="text-lg text-gray-700 dark:text-gray-300 mt-4 max-w-2xl mx-auto">{t('vto_unavailable_subtitle')}</p>
+                    <h2 className="text-5xl md:text-6xl font-serif font-bold text-black dark:text-white">{t('vto_unavailable_title')}</h2>
+                    <p className="text-lg text-gray-600 dark:text-gray-400 mt-6 max-w-2xl mx-auto">{t('vto_unavailable_subtitle')}</p>
                 </div>
             </section>
         );
@@ -271,8 +271,8 @@ const VirtualTryOn: React.FC = () => {
         if (isLoading) {
             return (
                 <div className="text-center">
-                    <div className="w-16 h-16 border-4 border-t-transparent border-black dark:border-white rounded-full animate-spin mx-auto"></div>
-                    <p className="mt-4 text-lg text-black dark:text-white">{loadingMessage}</p>
+                    <div className="w-16 h-16 border-4 border-t-transparent border-[var(--color-accent)] rounded-full animate-spin mx-auto"></div>
+                    <p className="mt-6 text-lg text-black dark:text-white">{loadingMessage}</p>
                 </div>
             );
         }
@@ -281,16 +281,16 @@ const VirtualTryOn: React.FC = () => {
             return (
                 <div className="text-center w-full max-w-2xl mx-auto">
                     <div className="relative w-full aspect-video">
-                        <video ref={videoRef} autoPlay playsInline muted className="rounded-lg shadow-lg w-full h-full object-cover transform -scale-x-100"></video>
+                        <video ref={videoRef} autoPlay playsInline muted className="rounded-lg shadow-2xl w-full h-full object-cover transform -scale-x-100"></video>
                         {!isCameraReady && (
                            <div className="absolute inset-0 flex items-center justify-center bg-black/50 rounded-lg">
                                <div className="w-12 h-12 border-4 border-t-transparent border-white rounded-full animate-spin"></div>
                            </div>
                         )}
                     </div>
-                    <div className="flex justify-center gap-4 mt-6">
-                        <button onClick={takeSnapshot} disabled={!isCameraReady} className="flex items-center gap-2 bg-red-600 text-white font-bold py-3 px-8 rounded-full text-lg hover:bg-red-700 transition-colors disabled:bg-red-400 disabled:cursor-not-allowed"><CameraIcon className="w-6 h-6" /> {t('vto_button_takeSnapshot')}</button>
-                        <button onClick={stopCamera} className="bg-gray-200 dark:bg-white/10 text-black dark:text-white font-bold py-3 px-8 rounded-full text-lg hover:bg-gray-300 dark:hover:bg-white/20 transition-colors">{t('vto_button_cancel')}</button>
+                    <div className="flex justify-center gap-4 mt-8">
+                        <button onClick={takeSnapshot} disabled={!isCameraReady} className="btn-primary text-base"><CameraIcon className="w-6 h-6 inline-block mr-2" /> {t('vto_button_takeSnapshot')}</button>
+                        <button onClick={stopCamera} className="bg-gray-200 dark:bg-white/10 text-black dark:text-white font-bold py-3 px-8 rounded-full text-base uppercase tracking-wider hover:bg-gray-300 dark:hover:bg-white/20 transition-colors">{t('vto_button_cancel')}</button>
                     </div>
                 </div>
             );
@@ -299,14 +299,14 @@ const VirtualTryOn: React.FC = () => {
         if (generatedImage && userImage) {
             return (
                  <div className="w-full">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8 mb-8">
-                        <div className="text-center">
-                            <h3 className="text-2xl font-bold mb-2 text-black dark:text-white">{t('vto_before')}</h3>
-                            <img src={userImage} alt="Before" className="rounded-lg shadow-lg mx-auto w-full max-w-sm" />
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 mb-10">
+                        <div className="text-center animate-fade-in-up">
+                            <h3 className="text-3xl font-serif font-bold mb-4 text-black dark:text-white">{t('vto_before')}</h3>
+                            <img src={userImage} alt="Before" className="rounded-lg shadow-2xl mx-auto w-full max-w-md aspect-square object-cover" />
                         </div>
-                        <div className="text-center">
-                            <h3 className="text-2xl font-bold mb-2 text-black dark:text-white">{t('vto_after')}</h3>
-                            <img src={generatedImage} alt="After" className="rounded-lg shadow-lg mx-auto w-full max-w-sm" />
+                        <div className="text-center animate-fade-in-up" style={{animationDelay: '200ms'}}>
+                            <h3 className="text-3xl font-serif font-bold mb-4 text-black dark:text-white">{t('vto_after')}</h3>
+                            <img src={generatedImage} alt="After" className="rounded-lg shadow-2xl mx-auto w-full max-w-md aspect-square object-cover" />
                         </div>
                     </div>
                     <div className="flex flex-wrap justify-center gap-4">
@@ -321,8 +321,8 @@ const VirtualTryOn: React.FC = () => {
         if (userImage) {
              return (
                 <div className="text-center">
-                    <img src={userImage} alt="User snapshot" className="rounded-lg shadow-lg mx-auto w-64 h-auto" />
-                     <button onClick={() => startCamera()} className="mt-4 flex items-center justify-center mx-auto gap-2 text-sm text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors">
+                    <img src={userImage} alt="User snapshot" className="rounded-lg shadow-2xl mx-auto w-72 h-auto" />
+                     <button onClick={() => startCamera()} className="mt-6 flex items-center justify-center mx-auto gap-2 text-sm text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors">
                         <RetakeIcon className="w-4 h-4" /> {t('vto_button_retake')}
                     </button>
                 </div>
@@ -331,8 +331,8 @@ const VirtualTryOn: React.FC = () => {
 
         return (
             <div className="text-center">
-                <p className="text-lg text-gray-700 dark:text-gray-300 mt-4 max-w-2xl mx-auto">{t('vto_activateCameraPrompt')}</p>
-                <button onClick={startCamera} className="mt-8 bg-black dark:bg-white text-white dark:text-black font-bold py-3 px-8 rounded-full text-lg uppercase tracking-wider hover:bg-gray-800 dark:hover:bg-gray-200 transform hover:scale-105 transition-transform duration-300">
+                <p className="text-lg text-gray-600 dark:text-gray-400 mt-4 max-w-2xl mx-auto">{t('vto_activateCameraPrompt')}</p>
+                <button onClick={startCamera} className="mt-8 btn-primary text-base">
                     {t('vto_button_startCamera')}
                 </button>
             </div>
@@ -350,23 +350,23 @@ const VirtualTryOn: React.FC = () => {
     };
 
     return (
-        <section ref={ref} id="virtual-try-on" className={`py-20 sm:py-32 bg-gray-100 dark:bg-black/90 transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'}`}>
+        <section ref={ref} id="virtual-try-on" className={`py-24 sm:py-32 bg-gray-100 dark:bg-black/90 transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'}`}>
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="text-center mb-12">
-                    <h2 className="text-4xl md:text-5xl font-serif font-bold text-black dark:text-white">{t('vto_title')}</h2>
-                    {!userImage && !isCameraOn && <p className="text-lg text-gray-700 dark:text-gray-300 mt-4 max-w-2xl mx-auto">{t('vto_subtitle')}</p>}
+                <div className="text-center mb-16">
+                    <h2 className="text-5xl md:text-6xl font-serif font-bold text-black dark:text-white">{t('vto_title')}</h2>
+                    {!userImage && !isCameraOn && <p className="text-lg text-gray-600 dark:text-gray-400 mt-6 max-w-2xl mx-auto">{t('vto_subtitle')}</p>}
                 </div>
 
-                <div className="flex items-center justify-center min-h-[300px]">
+                <div className="flex items-center justify-center min-h-[400px]">
                     {renderInteractiveArea()}
                 </div>
 
                 { !isCameraOn && !isLoading && (
-                    <div className="mt-16 w-full">
-                        <div className="text-center mb-8">
-                            <h3 className="text-3xl font-serif font-bold text-black dark:text-white">{renderCatalogTitle()}</h3>
+                    <div className="mt-20 w-full">
+                        <div className="text-center mb-12">
+                            <h3 className="text-4xl font-serif font-bold text-black dark:text-white">{renderCatalogTitle()}</h3>
                         </div>
-                        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+                        <div className={`grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6 lg:gap-8 max-w-7xl mx-auto stagger-children ${isVisible ? 'is-visible' : ''}`}>
                            {hairstylesData.map(style => (
                                 <HairstyleCard
                                     key={style.id}

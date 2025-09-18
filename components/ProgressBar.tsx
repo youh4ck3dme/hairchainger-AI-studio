@@ -12,7 +12,7 @@ const ProgressBar: React.FC<ProgressBarProps> = ({ isLoading }) => {
       }`}
     >
       <div
-        className={`h-full bg-black dark:bg-white shadow-lg transition-transform origin-left duration-1000 ease-out ${
+        className={`h-full bg-[var(--color-accent)] shadow-lg transition-transform origin-left duration-1000 ease-out ${
             isLoading ? 'scale-x-100' : 'scale-x-0'
         }`}
         style={{

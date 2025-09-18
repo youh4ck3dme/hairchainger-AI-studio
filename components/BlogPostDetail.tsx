@@ -28,19 +28,19 @@ const BlogPostDetail: React.FC<BlogPostDetailProps> = ({ postId, onNavigate }) =
     const content = t(`blog_${post.id}_content`);
 
     return (
-        <div className="animate-fade-in-up py-32 px-4 sm:px-6 lg:px-8">
+        <div className="animate-fade-in-up py-32 px-4 sm:px-6 lg:px-8 bg-white dark:bg-black">
             <div className="max-w-3xl mx-auto">
-                <button onClick={() => onNavigate({ view: 'main', sectionId: 'blog' })} className="inline-flex items-center text-black dark:text-white hover:opacity-70 transition-colors mb-8 group font-bold">
+                <button onClick={() => onNavigate({ view: 'main', sectionId: 'blog' })} className="inline-flex items-center text-black dark:text-white hover:text-[var(--color-accent)] transition-colors mb-10 group font-bold">
                      <span className="inline-block transition-transform duration-300 group-hover:-translate-x-1 mr-2">&larr;</span>
                     {t('blog_backButton')}
                 </button>
                 
                 <article>
-                    <p className="text-base font-semibold text-gray-600 dark:text-gray-400 uppercase tracking-wider mb-2">{category}</p>
-                    <h1 className="text-4xl md:text-5xl font-serif font-bold text-black dark:text-white mb-6">{title}</h1>
+                    <p className="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-widest mb-3">{category}</p>
+                    <h1 className="text-4xl md:text-6xl font-serif font-bold text-black dark:text-white mb-8 leading-tight">{title}</h1>
                     
                     <div 
-                        className="prose prose-lg dark:prose-invert text-gray-800 dark:text-gray-300 max-w-none"
+                        className="prose prose-lg dark:prose-invert text-gray-800 dark:text-gray-300 max-w-none prose-p:leading-relaxed prose-headings:font-serif"
                         dangerouslySetInnerHTML={{ __html: content }}
                     >
                     </div>
