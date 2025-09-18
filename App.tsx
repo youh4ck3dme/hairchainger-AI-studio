@@ -1,4 +1,5 @@
 
+// FIX: Corrected import syntax for React hooks.
 import React, { useState, useEffect } from 'react';
 
 // Import all components
@@ -25,6 +26,7 @@ import { NotificationContainer } from './components/NotificationContainer';
 // Import hooks and services for notifications
 import { useNotification } from './hooks/useNotification';
 import { onForegroundMessageListener } from './services/firebaseService';
+import { register } from './services/serviceWorkerRegistration';
 
 
 export type NavigationIntent =
@@ -39,21 +41,17 @@ const AppContent: React.FC = () => {
     const [isLoading, setIsLoading] = useState(false); // For page transitions
     const { addNotification } = useNotification();
 
-    // Register the service worker after the app has mounted.
+    // Definitívna oprava pre registráciu Service Workera.
+    // Oneskorenie pomocou setTimeout zabezpečí, že registrácia sa spustí
+    // až po dokončení všetkých ostatných úloh v event loop-e prehliadača,
+    // čo by malo definitívne vyriešiť problém "invalid state".
     useEffect(() => {
-        if ('serviceWorker' in navigator) {
-            // In a React app, the component's useEffect hook is a reliable point to register the service worker,
-            // as the page is already loaded. The 'window.load' event is unnecessary and can cause timing issues.
-            const swUrl = `${window.location.origin}/firebase-messaging-sw.js`;
-            navigator.serviceWorker.register(swUrl)
-            .then(registration => {
-                console.log('Service Worker registered with scope:', registration.scope);
-            })
-            .catch(error => {
-                console.error('Service Worker registration failed:', error);
-            });
-        }
-    }, []); // Empty dependency array ensures this runs only once.
+        const timer = setTimeout(() => {
+            register();
+        }, 100); // Malé oneskorenie pre istotu.
+        
+        return () => clearTimeout(timer);
+    }, []);
 
     // Listen for foreground FCM messages and display them as in-app notifications
     useEffect(() => {

@@ -43,7 +43,7 @@ const MoonIcon: React.FC<{ className?: string }> = ({ className }) => (
 
 
 const Logo: React.FC = () => (
-    <div className="font-serif text-2xl font-bold tracking-widest text-black dark:text-white" aria-label="Papi Hair Design">
+    <div className="font-serif text-[21px] font-normal tracking-widest text-black dark:text-white" aria-label="Papi Hair Design">
       PAPI HAIR DESIGN
     </div>
 );
