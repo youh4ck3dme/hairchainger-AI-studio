@@ -7,8 +7,8 @@ export const siteConfig = {
     fontSans: "'Inter', sans-serif",
   },
   hero: {
-    backgroundUrl: '/assets/nove-pozadie.webp', // Aktualizované na nové pozadie
-    cacheBustVersion: 'v=final-4.0', // Aktualizovaná verzia pre cache busting
+    backgroundUrl: '/assets/hero.webp', // Opravené na správny, finálny obrázok
+    cacheBustVersion: 'v=final-3.0', // Aktualizovaná verzia pre cache busting
     titleId: 'heroTitle',
     subtitleId: 'heroSubtitle',
     button: {
