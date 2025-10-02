@@ -1,12 +1,29 @@
+
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
-import { register } from './services/serviceWorkerRegistration';
 
-// Registrácia service workera je presunutá sem, do hlavného vstupného bodu aplikácie.
-// Funkcia `register()` teraz vnútorne čaká na udalosť 'load', čo je spoľahlivý spôsob,
-// ako predísť chybe "invalid state" pri registrácii.
-register();
+// PWA Service Worker Registration
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/service-worker.js')
+      .then(registration => {
+        console.log('ServiceWorker registration successful with scope: ', registration.scope);
+      })
+      .catch(err => {
+        console.log('ServiceWorker registration failed: ', err);
+      });
+  });
+}
+
+// Hide preloader once the app is ready
+window.addEventListener('load', () => {
+    const preloader = document.getElementById('preloader');
+    if (preloader) {
+        preloader.classList.add('hidden');
+    }
+});
+
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {

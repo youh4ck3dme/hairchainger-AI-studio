@@ -3,6 +3,7 @@ import { useTranslation } from '../hooks/useTranslation';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import { blogPosts as staticBlogPosts } from '../constants';
 import { NavigationIntent } from '../App';
+import SectionHeader from './SectionHeader';
 
 interface BlogProps {
     onNavigate: (intent: NavigationIntent) => void;
@@ -10,19 +11,23 @@ interface BlogProps {
 
 interface BlogPostCardProps {
     id: string;
+    image: string;
     onNavigate: (intent: NavigationIntent) => void;
 }
 
-const BlogPostCard: React.FC<BlogPostCardProps> = ({ id, onNavigate }) => {
+const BlogPostCard: React.FC<BlogPostCardProps> = ({ id, image, onNavigate }) => {
     const { t } = useTranslation();
     const title = t(`blog_${id}_title`);
     return (
-        <div className="group relative flex flex-col rounded-lg overflow-hidden border border-gray-200 dark:border-gray-800 bg-white dark:bg-black/30 shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-2">
+        <div className="group relative flex flex-col rounded-lg overflow-hidden border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-2">
+            <div className="aspect-[16/9] overflow-hidden">
+                <img src={image} alt={title} className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+            </div>
             <div className="p-8 flex flex-col flex-grow">
-                <p className="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-widest mb-3">{t(`blog_${id}_category`)}</p>
-                <h3 className="text-2xl font-serif font-bold text-black dark:text-white mb-4 flex-grow">{title}</h3>
-                <p className="text-gray-600 dark:text-gray-400 text-base mb-6 h-24 overflow-hidden">{t(`blog_${id}_excerpt`)}</p>
-                <button onClick={() => onNavigate({ view: 'blogPost', postId: id })} className="inline-block mt-auto text-black dark:text-white font-bold group-hover:text-[var(--color-accent)] transition-colors text-left self-start">
+                <p className="text-sm font-semibold text-gray-500 uppercase tracking-widest mb-3">{t(`blog_${id}_category`)}</p>
+                <h3 className="text-2xl font-serif font-bold text-black mb-4 flex-grow">{title}</h3>
+                <p className="text-gray-600 text-base mb-6 h-24 overflow-hidden">{t(`blog_${id}_excerpt`)}</p>
+                <button onClick={() => onNavigate({ view: 'blogPost', postId: id })} className="inline-block mt-auto text-black font-bold group-hover:text-[var(--color-accent)] transition-colors text-left self-start">
                     {t('blogReadMore')}
                     <span className="inline-block transition-transform duration-300 group-hover:translate-x-1 ml-1">&rarr;</span>
                 </button>
@@ -33,19 +38,20 @@ const BlogPostCard: React.FC<BlogPostCardProps> = ({ id, onNavigate }) => {
 
 const SkeletonBlogPostCard: React.FC = () => {
     return (
-        <div className="flex flex-col rounded-lg overflow-hidden border border-gray-200 dark:border-gray-800 bg-white dark:bg-black/30 animate-pulse">
+        <div className="flex flex-col rounded-lg overflow-hidden border border-gray-200 bg-white animate-pulse">
+            <div className="aspect-[16/9] bg-gray-200"></div>
             <div className="p-8 flex flex-col flex-grow">
-                <div className="h-4 bg-gray-200 dark:bg-white/5 rounded w-1/3 mb-3"></div>
+                <div className="h-4 bg-gray-200 rounded w-1/3 mb-3"></div>
                 <div className="space-y-3 mb-4 flex-grow">
-                    <div className="h-6 bg-gray-200 dark:bg-white/5 rounded w-full"></div>
-                    <div className="h-6 bg-gray-200 dark:bg-white/5 rounded w-3/4"></div>
+                    <div className="h-6 bg-gray-200 rounded w-full"></div>
+                    <div className="h-6 bg-gray-200 rounded w-3/4"></div>
                 </div>
                 <div className="space-y-2 mb-6 h-24">
-                    <div className="h-4 bg-gray-200 dark:bg-white/5 rounded"></div>
-                    <div className="h-4 bg-gray-200 dark:bg-white/5 rounded"></div>
-                    <div className="h-4 bg-gray-200 dark:bg-white/5 rounded w-5/6"></div>
+                    <div className="h-4 bg-gray-200 rounded"></div>
+                    <div className="h-4 bg-gray-200 rounded"></div>
+                    <div className="h-4 bg-gray-200 rounded w-5/6"></div>
                 </div>
-                <div className="mt-auto h-5 bg-gray-200 dark:bg-white/5 rounded w-1/4 self-start"></div>
+                <div className="mt-auto h-5 bg-gray-200 rounded w-1/4 self-start"></div>
             </div>
         </div>
     );
@@ -54,9 +60,9 @@ const SkeletonBlogPostCard: React.FC = () => {
 
 const Blog: React.FC<BlogProps> = ({ onNavigate }) => {
     const { t } = useTranslation();
-    const { ref, isVisible } = useScrollAnimation<HTMLElement>();
+    const { ref, isVisible } = useScrollAnimation<HTMLDivElement>();
     const [isLoading, setIsLoading] = useState(true);
-    const [posts, setPosts] = useState<typeof staticBlogPosts>([]);
+    const [posts, setPosts] = useState<(typeof staticBlogPosts)>([]);
 
     useEffect(() => {
         // Simulate an API call to fetch posts
@@ -69,16 +75,12 @@ const Blog: React.FC<BlogProps> = ({ onNavigate }) => {
 
     return (
         <section 
-            ref={ref} 
             id="blog" 
-            className={`py-24 sm:py-32 bg-gray-50 dark:bg-black transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'}`}
+            className="py-24 sm:py-32"
         >
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="text-center mb-16">
-                    <h2 className="text-5xl md:text-6xl font-serif font-bold text-black dark:text-white">{t('blogTitle')}</h2>
-                    <p className="text-lg text-gray-600 dark:text-gray-400 mt-6 max-w-2xl mx-auto">{t('blogSubtitle')}</p>
-                </div>
-                <div className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 stagger-children ${isVisible ? 'is-visible' : ''}`}>
+                <SectionHeader title={t('blogTitle')} subtitle={t('blogSubtitle')} />
+                <div ref={ref} className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 stagger-children ${isVisible ? 'is-visible' : ''}`}>
                     {isLoading ? (
                          Array.from({ length: 3 }).map((_, index) => <SkeletonBlogPostCard key={index} />)
                     ) : (

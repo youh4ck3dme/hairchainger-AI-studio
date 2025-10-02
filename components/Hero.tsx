@@ -1,48 +1,57 @@
-
 import React from 'react';
 import { useTranslation } from '../hooks/useTranslation';
 import { useParallax } from '../hooks/useParallax';
 import { siteConfig } from '../config/siteConfig';
+import { NavigationIntent } from '../App';
 
-const Hero: React.FC = () => {
+interface HeroProps {
+    onNavigate: (intent: NavigationIntent) => void;
+}
+
+const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
     const { t } = useTranslation();
     const { ref } = useParallax<HTMLDivElement>();
-
-    // Dynamically construct the background image URL from the central config
-    const heroBgImage = `${siteConfig.hero.backgroundUrl}?${siteConfig.hero.cacheBustVersion}`;
 
     return (
         <section
             id="home"
-            className="relative flex items-center justify-center h-screen overflow-hidden"
+            className="relative bg-white pt-20"
         >
-            <div
-                ref={ref}
-                className="absolute top-0 left-0 w-full h-[120%] bg-cover bg-center"
-                style={{
-                    backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url(${heroBgImage})`,
-                    top: '-10%', // Start slightly higher for parallax
-                }}
-            ></div>
-            <div className="relative z-10 text-center px-4">
-                <h1 className="text-6xl md:text-8xl lg:text-9xl font-bold font-serif mb-6 animate-fade-in-down tracking-wider text-white [text-shadow:2px_2px_8px_rgba(0,0,0,0.7)]">
-                    {t(siteConfig.hero.titleId)}
-                </h1>
-                <p
-                    className="text-lg md:text-xl max-w-3xl mx-auto text-gray-100 mb-10 animate-fade-in-up font-medium tracking-wide [text-shadow:1px_1px_4px_rgba(0,0,0,0.7)]"
-                    style={{ animationDelay: '0.5s' }}
-                >
-                    {t(siteConfig.hero.subtitleId)}
-                </p>
-                <a
-                    href={siteConfig.hero.button.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-primary animate-fade-in-up inline-block text-base"
-                    style={{ animationDelay: '1s' }}
-                >
-                    {t(siteConfig.hero.button.textId)}
-                </a>
+            <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-32">
+                <div className="grid md:grid-cols-2 gap-12 items-center">
+                    <div className="text-center md:text-left animate-fade-in-up">
+                        <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold font-serif mb-4 text-black tracking-tight">
+                            {t('heroTitle')}
+                        </h1>
+                        <h2 className="text-xl md:text-2xl font-serif text-[var(--color-accent)] mb-8">
+                            {t('heroSubtitle')}
+                        </h2>
+                        <p className="text-base text-gray-600 mb-6 leading-relaxed">
+                            {t('heroMainText')}
+                        </p>
+                         <p className="text-base text-gray-600 mb-10 leading-relaxed">
+                            {t('heroSecondaryText')}
+                        </p>
+                        <div className="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4">
+                            <button
+                                onClick={() => onNavigate({ view: 'booking' })}
+                                className="btn-primary text-base w-full sm:w-auto"
+                            >
+                                {t('heroButton')}
+                            </button>
+                            <button
+                                onClick={() => onNavigate({ view: 'shop' })}
+                                className="btn-secondary text-base w-full sm:w-auto"
+                            >
+                                {t('heroButtonSecondary')}
+                            </button>
+                        </div>
+                    </div>
+                    <div ref={ref} className="relative h-96 md:h-auto md:aspect-[4/5] animate-fade-in-up" style={{ animationDelay: '300ms' }}>
+                        <div className="absolute inset-0 bg-cover bg-center rounded-lg shadow-2xl" style={{ backgroundImage: `url(${siteConfig.hero.backgroundUrl}?${siteConfig.hero.cacheBustVersion})`}}>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
     );

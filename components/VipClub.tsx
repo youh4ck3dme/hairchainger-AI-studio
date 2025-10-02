@@ -3,7 +3,8 @@ import { useTranslation } from '../hooks/useTranslation';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import { useNotification } from '../hooks/useNotification';
 
-const VipBenefit: React.FC<{ icon: JSX.Element; title: string; description: string }> = ({ icon, title, description }) => (
+// FIX: Replaced JSX.Element with React.ReactNode to resolve namespace error.
+const VipBenefit: React.FC<{ icon: React.ReactNode; title: string; description: string }> = ({ icon, title, description }) => (
     <div className="vip-benefit">
         <div className="vip-benefit-icon-wrapper">
             {icon}
@@ -72,10 +73,10 @@ const VipClub: React.FC = () => {
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="grid md:grid-cols-2 gap-12 md:gap-20 items-center">
                     <div className={`stagger-children ${isVisible ? 'is-visible' : ''}`}>
-                        <h2 className="text-5xl md:text-6xl font-serif font-bold text-white mb-6">
+                        <h2 className="text-5xl md:text-6xl font-serif font-bold text-black mb-6">
                             {t('vip_title')}
                         </h2>
-                        <p className="text-lg text-gray-300 mb-10">
+                        <p className="text-lg text-gray-700 mb-10">
                             {t('vip_subtitle')}
                         </p>
                         <div className="space-y-8">
@@ -84,7 +85,7 @@ const VipClub: React.FC = () => {
                     </div>
                     <div className={`stagger-children ${isVisible ? 'is-visible' : ''}`} style={{animationDelay: '300ms'}}>
                         <form onSubmit={handleSubmit} className="vip-form" noValidate>
-                           <h3 className="text-2xl font-serif font-bold text-white mb-6 text-center">
+                           <h3 className="text-2xl font-serif font-bold text-black mb-6 text-center">
                                {t('vip_form_title')}
                            </h3>
                             <input

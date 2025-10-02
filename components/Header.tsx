@@ -2,13 +2,14 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useTranslation } from '../hooks/useTranslation';
 import { useLanguage } from '../context/LanguageContext';
-import { useTheme } from '../context/ThemeContext';
 import { NavigationIntent } from '../App';
 import { siteConfig } from '../config/siteConfig';
-import NotificationBell from './NotificationBell';
+import { useCart } from '../context/CartContext';
 
 interface HeaderProps {
     onNavigate: (intent: NavigationIntent) => void;
+    isMenuOpen: boolean;
+    setIsMenuOpen: (isOpen: boolean) => void;
 }
 
 const MenuIcon: React.FC<{ className?: string }> = ({ className }) => (
@@ -29,23 +30,15 @@ const GlobeIcon: React.FC<{ className?: string }> = ({ className }) => (
     </svg>
 );
 
-const SunIcon: React.FC<{ className?: string }> = ({ className }) => (
+const CartIcon: React.FC<{ className?: string }> = ({ className }) => (
     <svg xmlns="http://www.w3.org/2000/svg" className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-    </svg>
-);
-
-const MoonIcon: React.FC<{ className?: string }> = ({ className }) => (
-    <svg xmlns="http://www.w3.org/2000/svg" className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+      <path strokeLinecap="round" strokeLinejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
     </svg>
 );
 
 
 const Logo: React.FC = () => (
-    <div className="font-serif text-[21px] font-normal tracking-widest text-black dark:text-white" aria-label="Papi Hair Design">
-      PAPI HAIR DESIGN
-    </div>
+    <img src="/assets/logo.webp" alt="Papi Hair Design Logo" className="h-12 w-auto" aria-label="Papi Hair Design" />
 );
 
 const LanguageSwitcher: React.FC = () => {
@@ -59,7 +52,7 @@ const LanguageSwitcher: React.FC = () => {
     return (
         <button
             onClick={toggleLanguage}
-            className="flex items-center gap-2 text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors"
+            className="flex items-center gap-2 text-gray-500 hover:text-black transition-colors"
             aria-label="Change language"
         >
             <GlobeIcon className="w-5 h-5" />
@@ -68,24 +61,9 @@ const LanguageSwitcher: React.FC = () => {
     );
 };
 
-const ThemeSwitcher: React.FC = () => {
-    const { theme, toggleTheme } = useTheme();
-
-    return (
-        <button
-            onClick={toggleTheme}
-            className="text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors"
-            aria-label="Toggle light/dark theme"
-        >
-            {theme === 'light' ? <MoonIcon className="w-5 h-5"/> : <SunIcon className="w-5 h-5"/>}
-        </button>
-    );
-}
-
-
-const Header: React.FC<HeaderProps> = ({ onNavigate }) => {
+const Header: React.FC<HeaderProps> = ({ onNavigate, isMenuOpen, setIsMenuOpen }) => {
     const { t } = useTranslation();
-    const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const { cartCount, setIsCartOpen } = useCart();
     const [scrolled, setScrolled] = useState(false);
     const menuButtonRef = useRef<HTMLButtonElement>(null);
     const prevIsMenuOpenRef = useRef(isMenuOpen);
@@ -147,7 +125,7 @@ const Header: React.FC<HeaderProps> = ({ onNavigate }) => {
 
     const navLinks = [
         { label: t('navServices'), intent: { view: 'main', sectionId: 'services' } as const },
-        { label: t('navEshop'), href: siteConfig.links.eshop },
+        { label: t('navEshop'), intent: { view: 'shop' } as const },
         { label: t('navVirtualTryOn'), intent: { view: 'main', sectionId: 'virtual-try-on' } as const },
         { label: t('navBlog'), intent: { view: 'main', sectionId: 'blog' } as const },
         { label: t('navBooking'), intent: { view: 'booking' } as const },
@@ -159,7 +137,7 @@ const Header: React.FC<HeaderProps> = ({ onNavigate }) => {
     };
 
     return (
-        <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 backdrop-blur-lg border-b ${scrolled ? 'bg-white/80 dark:bg-black/80 border-gray-200 dark:border-white/10 shadow-md' : 'bg-transparent border-transparent'}`} aria-label="Main navigation">
+        <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 backdrop-blur-lg border-b ${scrolled ? 'bg-white/80 border-gray-200 shadow-md' : 'bg-transparent border-transparent'}`} aria-label="Main navigation">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex items-center justify-between h-20">
                     <div className="flex-shrink-0">
@@ -174,40 +152,34 @@ const Header: React.FC<HeaderProps> = ({ onNavigate }) => {
 
                     <nav className="hidden md:flex md:items-center md:space-x-10" aria-label="Desktop menu">
                         {navLinks.map((link) => (
-                            link.href ? (
-                                <a
-                                    key={link.label}
-                                    href={link.href}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="text-gray-700 dark:text-gray-300 hover:text-black dark:hover:text-white transition-colors duration-300 relative group text-sm font-medium uppercase tracking-wider"
-                                >
-                                    {link.label}
-                                    <span className="absolute bottom-[-4px] left-0 w-0 h-0.5 bg-[var(--color-accent)] transition-all duration-300 group-hover:w-full"></span>
-                                </a>
-                            ) : (
-                                <button
-                                    key={link.label}
-                                    onClick={() => handleNavClick(link.intent!)}
-                                    className="text-gray-700 dark:text-gray-300 hover:text-black dark:hover:text-white transition-colors duration-300 relative group text-sm font-medium uppercase tracking-wider"
-                                >
-                                    {link.label}
-                                    <span className="absolute bottom-[-4px] left-0 w-0 h-0.5 bg-[var(--color-accent)] transition-all duration-300 group-hover:w-full"></span>
-                                </button>
-                            )
+                            <button
+                                key={link.label}
+                                onClick={() => handleNavClick(link.intent!)}
+                                className="text-gray-700 hover:text-black transition-colors duration-300 relative group text-sm font-medium uppercase tracking-wider"
+                            >
+                                {link.label}
+                                <span className="absolute bottom-[-4px] left-0 w-0 h-0.5 bg-[var(--color-accent)] transition-all duration-300 group-hover:w-full"></span>
+                            </button>
                         ))}
                     </nav>
 
                     <div className="flex items-center gap-4">
                          <LanguageSwitcher />
-                         <ThemeSwitcher />
-                         <NotificationBell />
+
+                         <button onClick={() => setIsCartOpen(true)} className="relative text-gray-500 hover:text-black transition-colors" aria-label="Open shopping cart">
+                             <CartIcon className="w-6 h-6" />
+                             {cartCount > 0 && (
+                                 <span className="absolute -top-2 -right-2 w-5 h-5 bg-[var(--color-accent)] text-black text-xs font-bold rounded-full flex items-center justify-center">
+                                     {cartCount}
+                                 </span>
+                             )}
+                         </button>
 
                         <div className="md:hidden">
                             <button 
                                 ref={menuButtonRef}
                                 onClick={() => setIsMenuOpen(!isMenuOpen)} 
-                                className="text-black dark:text-white hover:opacity-75" 
+                                className="text-black hover:opacity-75" 
                                 aria-expanded={isMenuOpen} 
                                 aria-controls="mobile-menu" 
                                 aria-label="Toggle mobile menu"
@@ -225,30 +197,17 @@ const Header: React.FC<HeaderProps> = ({ onNavigate }) => {
             >
                 <div 
                      id="mobile-menu-content"
-                     className={`bg-white/95 dark:bg-black/95 backdrop-blur-xl border-t border-gray-200 dark:border-white/10`}
+                     className={`bg-white/95 backdrop-blur-xl border-t border-gray-200`}
                 >
                     <nav className="flex flex-col items-center p-4 space-y-4" aria-label="Mobile menu">
                         {navLinks.map((link) => (
-                             link.href ? (
-                                <a
-                                    key={link.label}
-                                    href={link.href}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="text-lg font-semibold text-black dark:text-white hover:text-[var(--color-accent)] dark:hover:text-[var(--color-accent)] transition-colors duration-300 w-full text-center py-2"
-                                    onClick={() => setIsMenuOpen(false)}
-                                >
-                                    {link.label}
-                                </a>
-                             ) : (
-                                <button
-                                    key={link.label}
-                                    onClick={() => handleNavClick(link.intent!)}
-                                    className="text-lg font-semibold text-black dark:text-white hover:text-[var(--color-accent)] dark:hover:text-[var(--color-accent)] transition-colors duration-300 w-full text-center py-2"
-                                >
-                                    {link.label}
-                                </button>
-                            )
+                            <button
+                                key={link.label}
+                                onClick={() => handleNavClick(link.intent!)}
+                                className="text-lg font-semibold text-black hover:text-[var(--color-accent)] transition-colors duration-300 w-full text-center py-2"
+                            >
+                                {link.label}
+                            </button>
                         ))}
                     </nav>
                 </div>

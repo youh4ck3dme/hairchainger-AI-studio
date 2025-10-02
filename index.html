@@ -2,36 +2,80 @@
 <html lang="sk">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/papi-icon-192.png" />
-    <link rel="apple-touch-icon" href="https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/papi-icon-192.png" />
+    <link rel="icon" type="image/webp" href="/assets/logo.webp" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Papi Hair Design | Luxusné Kaderníctvo Košice</title>
+
+    <!-- PWA & SEO Meta Tags -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#ffffff">
+
+    <!-- Primary Meta Tags -->
     <meta name="description" content="Objavte Papi Hair Design v Košiciach. Prémiové strihy, farbenie, AI virtuálne vyskúšanie účesu, e-shop s exkluzívnymi produktmi a VIP klub.">
     <meta name="keywords" content="kaderníctvo Košice, pánsky strih, dámsky strih, farbenie vlasov, Papi Hair Design, virtuálny účes, AI kaderník, luxusný salón">
-    <link rel="manifest" href="/manifest.json" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://papi-hair-design.sk/">
+    <meta property="og:title" content="Papi Hair Design | Luxusné Kaderníctvo Košice">
+    <meta property="og:description" content="Objavte Papi Hair Design v Košiciach. Prémiové strihy, farbenie, AI virtuálne vyskúšanie účesu, e-shop s exkluzívnymi produktmi a VIP klub.">
+    <meta property="og:image" content="https://papi-hair-design.sk/assets/og-image.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://papi-hair-design.sk/">
+    <meta property="twitter:title" content="Papi Hair Design | Luxusné Kaderníctvo Košice">
+    <meta property="twitter:description" content="Objavte Papi Hair Design v Košiciach. Prémiové strihy, farbenie, AI virtuálne vyskúšanie účesu, e-shop s exkluzívnymi produktmi a VIP klub.">
+    <meta property="twitter:image" content="https://papi-hair-design.sk/assets/og-image.jpg">
+    
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400&family=Courier+Prime&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
       :root {
-        --font-serif: 'Oswald', sans-serif;
-        --font-sans: 'Courier Prime', monospace;
+        --font-serif: 'Cormorant Garamond', serif;
+        --font-sans: 'Inter', sans-serif;
         --color-accent: #D4AF37; /* Muted Gold */
         --color-accent-dark: #b89b31;
       }
+      html {
+        /* Enable kerning and standard ligatures for better typography */
+        font-feature-settings: "kern" on, "liga" on, "clig" on;
+      }
       body {
         font-family: var(--font-sans);
-        font-size: 17px;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
+        /* Prioritize legibility, enabling kerning and ligatures */
+        text-rendering: optimizeLegibility;
+        /* Prevent browsers from creating synthetic bold/italic styles */
+        font-synthesis: none;
+        background-color: #fff;
+        color: #111827; /* gray-900 */
       }
+      
+      /* Cyber Digital Background */
+      body::before {
+        content: '';
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background-image: linear-gradient(rgba(230,230,230,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(230,230,230,0.5) 1px, transparent 1px);
+        background-size: 2rem 2rem;
+        animation: bg-pan 120s linear infinite;
+        z-index: -1;
+        opacity: 0.5;
+      }
+      
+      @keyframes bg-pan {
+        from { background-position: 0 0; }
+        to { background-position: -200% 0; }
+      }
+
       h1, h2, h3, h4, h5, h6 {
         font-family: var(--font-serif);
-      }
-      h1, h2, h3 {
-        font-size: 21px;
-        font-weight: 400;
+        /* Apply more aggressive kerning for display fonts */
+        text-rendering: optimizeLegibility;
       }
       /* Style for the date/time picker icon in Webkit browsers (Chrome, Safari, Edge) */
       input[type="datetime-local"]::-webkit-calendar-picker-indicator {
@@ -42,13 +86,7 @@
       input[type="datetime-local"]::-webkit-calendar-picker-indicator:hover {
         filter: invert(0.7);
       }
-      .dark input[type="datetime-local"]::-webkit-calendar-picker-indicator {
-        filter: invert(1);
-      }
-      .dark input[type="datetime-local"]::-webkit-calendar-picker-indicator:hover {
-        filter: invert(0.8);
-      }
-
+      
       /* Base styling for form inputs */
       .form-input {
         width: 100%;
@@ -58,10 +96,7 @@
         background-color: #f9fafb; /* gray-50 */
         transition: border-color 0.3s, box-shadow 0.3s;
       }
-      .dark .form-input {
-        border-color: #374151; /* gray-700 */
-        background-color: rgba(255, 255, 255, 0.05);
-      }
+      
       .form-input:focus {
         outline: none;
         border-color: var(--color-accent);
@@ -110,11 +145,8 @@
         outline-offset: 2px;
         border-radius: 2px;
       }
-      .dark *:focus-visible {
-        outline-color: var(--color-accent);
-      }
-
-      /* Premium Button Styles */
+      
+      /* Premium Button Styles with Cyber Gloss */
       .btn-primary {
         background-color: var(--color-accent);
         color: black;
@@ -125,13 +157,49 @@
         letter-spacing: 0.05em;
         transition: all 0.3s ease-in-out;
         box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        position: relative;
+        overflow: hidden;
       }
-      .btn-primary:hover {
+      .btn-primary:hover:not(:disabled) {
         background-color: var(--color-accent-dark);
         transform: scale(1.05);
         box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1);
       }
+       .btn-primary:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+      .btn-primary::after {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background-image: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+        transform: translateX(-100%) rotate(30deg);
+        transition: transform 0.6s ease-in-out;
+      }
+      .btn-primary:hover::after {
+        transform: translateX(100%) rotate(30deg);
+      }
 
+      .btn-secondary {
+        background-color: transparent;
+        color: var(--color-accent);
+        font-weight: 600;
+        padding: 0.75rem 2rem;
+        border-radius: 9999px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        transition: all 0.3s ease-in-out;
+        border: 2px solid var(--color-accent);
+      }
+      .btn-secondary:hover:not(:disabled) {
+        background-color: var(--color-accent);
+        color: black;
+        transform: scale(1.05);
+      }
 
       /* What We Do Cards Section */
       .card-container {
@@ -149,20 +217,12 @@
         background-color: #ffffff;
         border: 1px solid #e5e7eb; /* gray-200 */
       }
-
-      .dark .card {
-        background-color: rgba(255, 255, 255, 0.03); /* white/3 */
-        border: 1px solid rgba(255, 255, 255, 0.1); /* white/10 */
-      }
-
+      
       .card:hover {
         transform: translateY(-8px);
         box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
       }
-      .dark .card:hover {
-        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
-      }
-
+      
       .card-glow {
         position: absolute;
         top: 0;
@@ -179,14 +239,7 @@
         );
         pointer-events: none;
       }
-      .dark .card-glow {
-        background: radial-gradient(
-          circle at var(--mouse-x, 0) var(--mouse-y, 0),
-          rgba(255, 255, 255, 0.08) 0%,
-          rgba(255, 255, 255, 0) 40%
-        );
-      }
-
+      
       .card:hover .card-glow {
         opacity: 1;
       }
@@ -204,10 +257,7 @@
         height: 3rem; /* 48px */
         color: var(--color-accent);
       }
-      .dark .card-icon {
-        color: var(--color-accent);
-      }
-
+      
       .card-icon svg {
         width: 100%;
         height: 100%;
@@ -220,16 +270,10 @@
         font-weight: 700;
         color: #000;
       }
-      .dark .card-title {
-        color: #fff;
-      }
-
+      
       .card-subtitle {
         font-size: 1rem; /* text-base */
         color: #4b5563; /* gray-600 */
-      }
-      .dark .card-subtitle {
-        color: #d1d5db; /* gray-300 */
       }
       
       /* Hairstyle Card Title Animations */
@@ -239,100 +283,12 @@
         text-align: center;
       }
 
-      /* Platinum Blonde - Shimmer */
-      @keyframes shimmer {
-        0%, 100% { text-shadow: 0 0 4px rgba(255, 255, 255, 0.7), 0 0 6px rgba(212, 175, 55, 0.7); }
-        50% { text-shadow: 0 0 10px rgba(255, 255, 255, 1), 0 0 15px rgba(212, 175, 55, 1); }
-      }
-      .hairstyle-title--platinumBlonde {
-        animation: shimmer 3s ease-in-out infinite;
-        color: #f5f5f5;
-      }
-      .dark .hairstyle-title--platinumBlonde {
-        color: #fff;
-      }
-
-
-      /* Fiery Red - Pulse */
-      @keyframes pulse-red {
-        0%, 100% { text-shadow: 0 0 5px rgba(255, 80, 80, 0.7); color: #ff6347; }
-        50% { text-shadow: 0 0 12px rgba(255, 0, 0, 1); color: #ff4500; }
-      }
-      .hairstyle-title--fieryRed {
-        animation: pulse-red 2.5s ease-in-out infinite;
-      }
-
-      /* Modern Bob - Underline Wipe */
-      @keyframes wipe-underline {
-        0% { transform: scaleX(0); transform-origin: left; }
-        45% { transform: scaleX(1); transform-origin: left; }
-        55% { transform: scaleX(1); transform-origin: right; }
-        100% { transform: scaleX(0); transform-origin: right; }
-      }
-      .hairstyle-title--modernBob::after {
-        content: '';
-        position: absolute;
-        width: 100%;
-        height: 2px;
-        background: var(--color-accent);
-        bottom: -4px;
-        left: 0;
-        animation: wipe-underline 2.5s cubic-bezier(0.23, 1, 0.32, 1) infinite;
-      }
-
-      /* Long Curls & Beach Waves - Wavy Motion */
-      @keyframes wavy-text {
-        0%, 100% { transform: translateY(0); }
-        50% { transform: translateY(-5px); }
-      }
-      .hairstyle-title--longCurls,
-      .hairstyle-title--longBeachWaves {
-        color: var(--color-accent);
-        animation: wavy-text 3s ease-in-out infinite;
-      }
-      
-      /* Braids - Interweave */
-      @keyframes interweave {
-        0%, 100% { text-shadow: 1px 1px 0px rgba(212, 175, 55, 0.5), -1px -1px 0px rgba(255, 255, 255, 0.3); }
-        50% { text-shadow: -1px 1px 0px rgba(212, 175, 55, 0.5), 1px -1px 0px rgba(255, 255, 255, 0.3); }
-      }
-       .hairstyle-title--braids {
-        color: var(--color-accent);
-        animation: interweave 4s ease-in-out infinite;
-      }
-
-      /* Pastel Pink - Soft Glow */
-       @keyframes soft-glow {
-        0%, 100% { text-shadow: 0 0 8px rgba(255, 192, 203, 0.7); }
-        50% { text-shadow: 0 0 16px rgba(255, 192, 203, 1); }
-      }
-      .hairstyle-title--pastelPink {
-        animation: soft-glow 3s ease-in-out infinite;
-        color: #ffc0cb;
-      }
-
-      /* Silver Undercut - Gradient Shine */
-      @keyframes shine {
-        from { background-position: 200% center; }
-        to { background-position: -200% center; }
-      }
-      .hairstyle-title--silverUndercut {
-        background-clip: text;
-        -webkit-background-clip: text;
-        color: transparent;
-        background-image: linear-gradient(to right, #a0a0a0, #d0d0d0, #a0a0a0);
-        background-size: 200% auto;
-        animation: shine 2s linear infinite;
-      }
-      .dark .hairstyle-title--silverUndercut {
-        background-image: linear-gradient(to right, #b0b0b0, #f0f0f0, #b0b0b0);
-      }
+      /* Hairstyle Card Animations Removed in favor of images */
       
       /* VIP Club Section */
       .vip-club-section {
         padding: 6rem 0; /* py-24 */
-        background-color: #111827; /* gray-900 */
-        color: #f9fafb; /* gray-50 */
+        color: #1f2937; /* gray-800 */
         overflow: hidden;
       }
       .vip-benefit {
@@ -356,15 +312,15 @@
         font-size: 1.25rem; /* text-xl */
         font-weight: 700;
         margin-bottom: 0.25rem;
-        color: #fff;
+        color: #000;
       }
       .vip-benefit-description {
         font-size: 1rem; /* text-base */
-        color: #d1d5db; /* gray-300 */
+        color: #4b5563; /* gray-600 */
       }
       .vip-form {
-        background-color: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(255, 255, 255, 0.1);
+        background-color: #f9fafb; /* gray-50 */
+        border: 1px solid #e5e7eb; /* gray-200 */
         padding: 2.5rem; /* p-10 */
         border-radius: 0.5rem; /* rounded-lg */
         display: flex;
@@ -374,10 +330,10 @@
       .vip-form-input {
         width: 100%;
         padding: 0.75rem 1rem;
-        background-color: rgba(0, 0, 0, 0.2);
-        border: 1px solid rgba(255, 255, 255, 0.2);
+        background-color: #fff;
+        border: 1px solid #d1d5db; /* gray-300 */
         border-radius: 9999px;
-        color: white;
+        color: black;
         transition: border-color 0.3s, box-shadow 0.3s;
       }
       .vip-form-input::placeholder {
@@ -408,6 +364,148 @@
         opacity: 0.7;
         cursor: wait;
       }
+
+      /* Instagram Feed */
+      .instagram-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+      }
+      @media (min-width: 640px) {
+        .instagram-grid {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+      .instagram-post {
+        position: relative;
+        overflow: hidden;
+        aspect-ratio: 1/1;
+        border-radius: 0.5rem;
+      }
+      .instagram-post img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s ease-out;
+      }
+      .instagram-post:hover img {
+        transform: scale(1.1);
+      }
+      .instagram-post-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0,0,0,0.6);
+        opacity: 0;
+        transition: opacity 0.4s ease-out;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+      }
+       .instagram-post:hover .instagram-post-overlay {
+        opacity: 1;
+      }
+
+      /* Mobile Menu Blur Effect */
+      .menu-open #page-content {
+        filter: blur(4px) brightness(0.7);
+        transition: filter 0.3s ease-in-out;
+        pointer-events: none;
+        user-select: none;
+      }
+       #page-content {
+        transition: filter 0.3s ease-in-out;
+      }
+
+      /* E-shop Styles */
+      .product-card {
+        border: 1px solid #e5e7eb; /* gray-200 */
+        border-radius: 0.5rem; /* rounded-lg */
+        overflow: hidden;
+        background-color: #fff;
+        display: flex;
+        flex-direction: column;
+        transition: all 0.3s ease-in-out;
+      }
+      .product-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+      }
+      .product-image-wrapper {
+        aspect-ratio: 1/1;
+        overflow: hidden;
+      }
+      .product-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s ease-out;
+      }
+      .product-card:hover .product-image {
+        transform: scale(1.05);
+      }
+      .add-to-cart-button {
+        background-color: black;
+        color: white;
+        font-weight: 600;
+        padding: 0.5rem 1rem;
+        border-radius: 9999px;
+        text-transform: uppercase;
+        font-size: 0.75rem; /* text-xs */
+        letter-spacing: 0.05em;
+        transition: background-color 0.3s;
+      }
+      .add-to-cart-button:hover {
+        background-color: #374151; /* gray-700 */
+      }
+      
+      /* Cart Styles */
+      .cart-overlay {
+        position: fixed;
+        inset: 0;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 55;
+        transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+      }
+      .cart-panel {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        max-width: 400px;
+        background-color: #fff;
+        z-index: 60;
+        display: flex;
+        flex-direction: column;
+        box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+        transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      }
+      
+      /* Preloader */
+      .preloader {
+        position: fixed;
+        inset: 0;
+        background-color: #fff;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
+      }
+      .preloader.hidden {
+        opacity: 0;
+        visibility: hidden;
+      }
+      @keyframes pulse {
+        0%, 100% { transform: scale(1); opacity: 1; }
+        50% { transform: scale(1.1); opacity: 0.8; }
+      }
+      .preloader img {
+        width: 100px;
+        height: auto;
+        animation: pulse 2s infinite ease-in-out;
+      }
     </style>
   <script type="importmap">
 {
@@ -415,15 +513,53 @@
     "react/": "https://aistudiocdn.com/react@^19.1.1/",
     "react": "https://aistudiocdn.com/react@^19.1.1",
     "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
-    "@google/genai": "https://esm.sh/@google/genai",
-    "firebase/app": "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js",
-    "firebase/messaging": "https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js",
-    "firebase/": "https://aistudiocdn.com/firebase@^12.2.1/"
+    "@google/genai": "https://esm.sh/@google/genai"
   }
 }
 </script>
+<!-- Structured Data for SEO -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HairSalon",
+  "name": "Papi Hair Design",
+  "image": "https://papi-hair-design.sk/assets/logo.webp",
+  "@id": "",
+  "url": "https://papi-hair-design.sk",
+  "telephone": "+421949459624",
+  "priceRange": "€€",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Trieda SNP 61",
+    "addressLocality": "Kosice",
+    "postalCode": "040 11",
+    "addressCountry": "SK"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 48.7118,
+    "longitude": 21.2389
+  },
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday"
+    ],
+    "opens": "09:00",
+    "closes": "18:00"
+  },
+  "sameAs": "https://www.instagram.com/papi_hair_design/" 
+}
+</script>
 </head>
-  <body class="bg-white text-black dark:bg-black dark:text-white">
+  <body>
+    <div id="preloader" class="preloader">
+      <img src="/assets/logo.webp" alt="Loading Papi Hair Design..." />
+    </div>
     <div id="root"></div>
     <script type="module" src="/index.tsx"></script>
   </body>

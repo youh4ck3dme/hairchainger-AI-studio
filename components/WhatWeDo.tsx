@@ -7,6 +7,7 @@ import React, { useRef } from 'react';
 import { useTranslation } from '../hooks/useTranslation';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import { whatWeDoCards } from '../constants';
+import SectionHeader from './SectionHeader';
 
 interface CardProps {
     data: typeof whatWeDoCards[0];
@@ -47,20 +48,16 @@ const Card: React.FC<CardProps> = ({ data }) => {
 
 const WhatWeDo: React.FC = () => {
     const { t } = useTranslation();
-    const { ref, isVisible } = useScrollAnimation<HTMLElement>();
+    const { ref: cardsRef, isVisible: cardsAreVisible } = useScrollAnimation<HTMLDivElement>();
 
     return (
         <section 
-            ref={ref}
             id="what-we-do" 
-            className={`py-24 sm:py-32 bg-white dark:bg-black/95 transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'}`}
+            className="py-24 sm:py-32"
         >
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="text-center mb-16">
-                    <h2 className="text-5xl md:text-6xl font-serif font-bold text-black dark:text-white">{t('whatWeDoTitle')}</h2>
-                    <p className="text-lg text-gray-600 dark:text-gray-400 mt-6 max-w-2xl mx-auto">{t('whatWeDoSubtitle')}</p>
-                </div>
-                <div className={`card-container stagger-children ${isVisible ? 'is-visible' : ''}`}>
+                <SectionHeader title={t('whatWeDoTitle')} subtitle={t('whatWeDoSubtitle')} />
+                <div ref={cardsRef} className={`card-container stagger-children ${cardsAreVisible ? 'is-visible' : ''}`}>
                     {whatWeDoCards.map((card) => (
                         <Card key={card.id} data={card} />
                     ))}

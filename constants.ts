@@ -85,66 +85,120 @@ export const mensServices = [
 ];
 
 
-export const hairstylesData = [
+export const inspirationPromptsData = [
   { 
-    id: "platinumBlonde",
-    prompt: "Change the person's hair to a stylish platinum blonde color.",
-    image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/vto-hairstyle-platinum-blonde.jpg',
-    descriptionId: "style_platinumBlonde_desc",
+    id: "gatsbyGlamour",
+    titleId: "inspiration_gatsby_title",
+    descriptionId: "inspiration_gatsby_desc",
+    promptId: "inspiration_gatsby_prompt",
+    image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/papi-time-machine-gatsby.jpg',
   },
   { 
-    id: "fieryRed",
-    prompt: "Give the person in the image vibrant, fiery red hair.",
-    image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/vto-hairstyle-fiery-red.jpg',
-    descriptionId: "style_fieryRed_desc",
+    id: "vikingWarrior",
+    titleId: "inspiration_viking_title",
+    descriptionId: "inspiration_viking_desc",
+    promptId: "inspiration_viking_prompt",
+    image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/papi-time-machine-viking.jpg',
   },
   { 
-    id: "modernBob",
-    prompt: "Give the person a chic, modern bob haircut.",
-    image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/vto-hairstyle-modern-bob.jpg',
-    descriptionId: "style_modernBob_desc",
+    id: "cyberpunkNeon",
+    titleId: "inspiration_cyberpunk_title",
+    descriptionId: "inspiration_cyberpunk_desc",
+    promptId: "inspiration_cyberpunk_prompt",
+    image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/papi-time-machine-cyberpunk.jpg',
   },
   { 
-    id: "longCurls",
-    prompt: "Transform the person's hair into long, flowing curls.",
-    image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/vto-hairstyle-long-curls.jpg',
-    descriptionId: "style_longCurls_desc",
-  },
-  {
-    id: "longBeachWaves",
-    prompt: "Transform the person's hair into long, flowing beach waves, keeping their original hair color.",
-    image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/vto-hairstyle-beach-waves.jpg',
-    descriptionId: "style_longBeachWaves_desc",
-  },
-  { 
-    id: "braids",
-    prompt: "Give the person in the image stylish braids.",
-    image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/vto-hairstyle-braids.jpg',
-    descriptionId: "style_braids_desc",
-  },
-  { 
-    id: "pastelPink",
-    prompt: "Change the person's hair color to a trendy pastel pink.",
-    image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/vto-hairstyle-pastel-pink.jpg',
-    descriptionId: "style_pastelPink_desc",
-  },
-  { 
-    id: "silverUndercut",
-    prompt: "Give the person a cool, modern silver undercut hairstyle.",
-    image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/vto-hairstyle-silver-undercut.jpg',
-    descriptionId: "style_silverUndercut_desc",
+    id: "rockstarRebel",
+    titleId: "inspiration_rockstar_title",
+    descriptionId: "inspiration_rockstar_desc",
+    promptId: "inspiration_rockstar_prompt",
+    image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/papi-time-machine-rockstar.jpg',
   },
 ];
+
+export const alterEgoPromptsData = [
+  { 
+    id: "secretAgent",
+    titleId: "inspiration_agent_title",
+    descriptionId: "inspiration_agent_desc",
+    promptId: "inspiration_agent_prompt",
+    image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/papi-alter-ego-agent.jpg',
+  },
+  { 
+    id: "popDiva",
+    titleId: "inspiration_popdiva_title",
+    descriptionId: "inspiration_popdiva_desc",
+    promptId: "inspiration_popdiva_prompt",
+    image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/papi-alter-ego-popdiva.jpg',
+  },
+  { 
+    id: "romanticHeroine",
+    titleId: "inspiration_romantic_title",
+    descriptionId: "inspiration_romantic_desc",
+    promptId: "inspiration_romantic_prompt",
+    image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/papi-alter-ego-romantic.jpg',
+  },
+  { 
+    id: "fantasyElf",
+    titleId: "inspiration_elf_title",
+    descriptionId: "inspiration_elf_desc",
+    promptId: "inspiration_elf_prompt",
+    image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/papi-alter-ego-elf.jpg',
+  },
+];
+
+export const sosScenariosData = [
+    {
+        id: "frizzy",
+        icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.898 20.562L16.25 22.5l-.648-1.938a3.375 3.375 0 00-2.684-2.684L11.25 18l1.938-.648a3.375 3.375 0 002.684-2.684L16.25 13.5l.648 1.938a3.375 3.375 0 002.684 2.684L21.75 18l-1.938.648a3.375 3.375 0 00-2.684 2.684z" /></svg>`,
+        titleId: "vto_sos_frizzy_title",
+        descriptionId: "vto_sos_frizzy_desc",
+        promptId: "vto_sos_frizzy_prompt",
+        relatedProductIds: ["prod_001"],
+    },
+    {
+        id: "lifeless",
+        icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" /></svg>`,
+        titleId: "vto_sos_lifeless_title",
+        descriptionId: "vto_sos_lifeless_desc",
+        promptId: "vto_sos_lifeless_prompt",
+        relatedProductIds: ["prod_002", "prod_003"],
+    },
+    {
+        id: "badcut",
+        icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" /></svg>`,
+        titleId: "vto_sos_badcut_title",
+        descriptionId: "vto_sos_badcut_desc",
+        promptId: "vto_sos_badcut_prompt",
+        relatedProductIds: [],
+    },
+    {
+        id: "damaged",
+        icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" /></svg>`,
+        titleId: "vto_sos_damaged_title",
+        descriptionId: "vto_sos_damaged_desc",
+        promptId: "vto_sos_damaged_prompt",
+        relatedProductIds: ["prod_004"],
+    },
+];
+
 
 export const blogPosts = [
     {
         id: "colors2025",
+        image: "https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/blog-colors-2025.jpg",
     },
     {
         id: "classicReimagined",
+        image: "https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/blog-classic-reimagined.jpg",
     },
     {
         id: "5steps",
+        image: "https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/blog-5-steps.jpg",
+    },
+    {
+        id: "goldHaircare",
+        image: "https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/blog-gold-haircare.jpg",
     }
 ];
 
@@ -169,6 +223,37 @@ export const teamMembers = [
         titleId: 'title_junior_stylist',
         bioId: 'bio_martin',
         image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/team-member-martin.jpg',
+    },
+];
+
+export const products = [
+    {
+        id: "prod_001",
+        nameId: "product_serum_name",
+        descriptionId: "product_serum_desc",
+        price: 28.50,
+        image: "https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/product-serum.jpg",
+    },
+    {
+        id: "prod_002",
+        nameId: "product_shampoo_name",
+        descriptionId: "product_shampoo_desc",
+        price: 22.00,
+        image: "https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/product-shampoo.jpg",
+    },
+     {
+        id: "prod_003",
+        nameId: "product_mousse_name",
+        descriptionId: "product_mousse_desc",
+        price: 19.90,
+        image: "https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/product-mousse.jpg",
+    },
+    {
+        id: "prod_004",
+        nameId: "product_conditioner_name",
+        descriptionId: "product_conditioner_desc",
+        price: 23.00,
+        image: "https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/product-conditioner.jpg",
     },
 ];
 
@@ -246,4 +331,46 @@ export const whatWeDoCards = [
     titleId: 'card_virtual_try_on_title',
     subtitleId: 'card_virtual_try_on_subtitle',
   },
+];
+
+// New data for the PAPI HAIRCHANGER mode
+export const hairchangerStyles = [
+  // Women
+  { id: 'w_long_straight', name: 'Long Straight', category: 'women', image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/hairchanger/Long_Straight.jpg' },
+  { id: 'w_bobcut', name: 'Bobcut', category: 'women', image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/hairchanger/Bobcut.jpg' },
+  { id: 'w_curtain_wavy', name: 'Curtain Wavy', category: 'women', image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/hairchanger/Curtain_Wavy.jpg' },
+  { id: 'w_messy_bun', name: 'Messy Bun', category: 'women', image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/hairchanger/Messy_Bun.jpg' },
+  { id: 'w_two_braids', name: 'Two Braids', category: 'women', image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/hairchanger/Two_Braids.jpg' },
+  { id: 'w_loose_waves', name: 'Loose Waves', category: 'women', image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/hairchanger/Loose_Waves.jpg' },
+  { id: 'w_side_bob', name: 'Side Bob', category: 'women', image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/hairchanger/Side_Bob.jpg' },
+  { id: 'w_short_bob', name: 'Short Bob', category: 'women', image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/hairchanger/Short_Bob.jpg' },
+  { id: 'w_top_bun', name: 'Top Bun', category: 'women', image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/hairchanger/Top_Bun.jpg' },
+  { id: 'w_space_buns', name: 'Space Buns', category: 'women', image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/hairchanger/Space_Buns.jpg' },
+  { id: 'w_wolf_cut_long', name: 'Wolf Cut Long', category: 'women', image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/hairchanger/Wolf_Cut_Long.jpg' },
+  { id: 'w_beachy', name: 'Beachy', category: 'women', image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/hairchanger/Beachy.jpg' },
+  { id: 'w_bobcut_wavy', name: 'Bobcut Wavy', category: 'women', image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/hairchanger/Bobcut_Wavy.jpg' },
+  { id: 'w_medium_straight', name: 'Medium Straight', category: 'women', image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/hairchanger/Medium_Straight.jpg' },
+  { id: 'w_afro', name: 'Afro', category: 'women', image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/hairchanger/Afro.jpg' },
+  { id: 'w_bobcut_curly', name: 'Bobcut Curly', category: 'women', image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/hairchanger/Bobcut_Curly.jpg' },
+  { id: 'w_gentle_waves', name: 'Gentle Waves', category: 'women', image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/hairchanger/Gentle_Waves.jpg' },
+  { id: 'w_combover_female', name: 'Combover', category: 'women', image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/hairchanger/Combover.jpg' },
+  { id: 'w_curly_bob', name: 'Curly Bob', category: 'women', image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/hairchanger/Curly_Bob.jpg' },
+  { id: 'w_long_wavy', name: 'Long Wavy', category: 'women', image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/hairchanger/Long_Wavy_Female.jpg' },
+  { id: 'w_pixie', name: 'Pixie', category: 'women', image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/hairchanger/Pixie.jpg' },
+  // Men
+  { id: 'm_wave_brunette', name: 'Wave Brunette', category: 'men', image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/hairchanger/Wave_Brunette.jpg' },
+  { id: 'm_dark_wooly_curls', name: 'Dark Wooly Curls', category: 'men', image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/hairchanger/Dark_Wooly_Curls.jpg' },
+  { id: 'm_blended_blonde_hair', name: 'Blended Blonde Hair', category: 'men', image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/hairchanger/Blended_Blonde_Hair.jpg' },
+  { id: 'm_crewcut_purple', name: 'Crewcut Purple', category: 'men', image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/hairchanger/Crewcut_Purple.jpg' },
+  { id: 'm_long_wavy_blonde', name: 'Long Wavy Blonde', category: 'men', image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/hairchanger/Long_Wavy_Blonde.jpg' },
+  { id: 'm_long_straight_black', name: 'Long Straight Black', category: 'men', image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/hairchanger/Long_Straight_Black.jpg' },
+  { id: 'm_parted_bangs', name: 'Parted Bangs', category: 'men', image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/hairchanger/Parted_Bangs.jpg' },
+  { id: 'm_pixie_pink', name: 'Pixie Pink', category: 'men', image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/hairchanger/Pixie_Pink.jpg' },
+  { id: 'm_bald', name: 'Bald', category: 'men', image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/hairchanger/Bald.jpg' },
+  { id: 'm_buzzcut', name: 'Buzzcut', category: 'men', image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/hairchanger/Buzzcut.jpg' },
+  { id: 'm_bowlcut', name: 'Bowlcut', category: 'men', image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/hairchanger/Bowlcut.jpg' },
+  { id: 'm_short_curly', name: 'Short Curly', category: 'men', image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/hairchanger/Short_Curly.jpg' },
+  { id: 'm_curtain', name: 'Curtain', category: 'men', image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/hairchanger/Curtain.jpg' },
+  { id: 'm_crewcut', name: 'Crewcut', category: 'men', image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/hairchanger/Crewcut.jpg' },
+  { id: 'm_long_wavy', name: 'Long Wavy', category: 'men', image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/hairchanger/Long_Wavy_Male.jpg' },
 ];

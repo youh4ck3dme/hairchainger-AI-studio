@@ -7,13 +7,12 @@ export const siteConfig = {
     fontSans: "'Inter', sans-serif",
   },
   hero: {
-    backgroundUrl: '/assets/hero.webp', // Opravené na správny, finálny obrázok
-    cacheBustVersion: 'v=final-3.0', // Aktualizovaná verzia pre cache busting
+    backgroundUrl: '/assets/hero.webp', // Obnovené osvedčené pozadie
+    cacheBustVersion: 'v=final-3.0', // Nová verzia pre cache busting
     titleId: 'heroTitle',
     subtitleId: 'heroSubtitle',
     button: {
       textId: 'heroButton',
-      url: 'https://services.bookio.com/papi-hair-design/widget?lang=sk',
     }
   },
   company: {

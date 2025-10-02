@@ -8,7 +8,8 @@ const WarningIcon: React.FC = () => <svg xmlns="http://www.w3.org/2000/svg" clas
 const ErrorIcon: React.FC = () => <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>;
 const CloseIcon: React.FC = () => <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>;
 
-const notificationConfig: Record<NotificationType, { icon: JSX.Element, base: string, iconColor: string }> = {
+// FIX: Replaced JSX.Element with React.ReactNode to resolve namespace error.
+const notificationConfig: Record<NotificationType, { icon: React.ReactNode, base: string, iconColor: string }> = {
     info: { icon: <InfoIcon />, base: 'bg-white dark:bg-gray-800 border-blue-500', iconColor: 'text-blue-500' },
     success: { icon: <SuccessIcon />, base: 'bg-white dark:bg-gray-800 border-green-500', iconColor: 'text-green-500' },
     warning: { icon: <WarningIcon />, base: 'bg-white dark:bg-gray-800 border-yellow-500', iconColor: 'text-yellow-500' },
