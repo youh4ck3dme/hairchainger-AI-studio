@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { useTranslation } from '../hooks/useTranslation';
 import { Product } from '../types';
@@ -25,10 +24,10 @@ export const ProductCard: React.FC<{ product: Product }> = ({ product }) => {
                 <img src={product.image} alt={t(product.nameId)} className="product-image" />
             </div>
             <div className="p-6 flex flex-col flex-grow">
-                <h3 className="text-xl font-serif font-bold text-black mb-2 flex-grow">{t(product.nameId)}</h3>
-                <p className="text-sm text-gray-600 mb-4">{t(product.descriptionId)}</p>
+                <h3 className="text-xl font-serif font-bold text-white mb-2 flex-grow">{t(product.nameId)}</h3>
+                <p className="text-sm text-gray-400 mb-4">{t(product.descriptionId)}</p>
                 <div className="flex justify-between items-center mt-auto">
-                    <p className="text-2xl font-bold text-black">{product.price.toFixed(2)} €</p>
+                    <p className="text-2xl font-bold text-white">{product.price.toFixed(2)} €</p>
                     <button onClick={handleAddToCart} className="add-to-cart-button">
                         {t('shop_addToCart')}
                     </button>

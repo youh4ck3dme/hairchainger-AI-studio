@@ -150,7 +150,7 @@ export const alterEgoPromptsData = [
 export const sosScenariosData = [
     {
         id: "frizzy",
-        icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.898 20.562L16.25 22.5l-.648-1.938a3.375 3.375 0 00-2.684-2.684L11.25 18l1.938-.648a3.375 3.375 0 002.684-2.684L16.25 13.5l.648 1.938a3.375 3.375 0 002.684 2.684L21.75 18l-1.938.648a3.375 3.375 0 00-2.684 2.684z" /></svg>`,
+        iconId: "sparkles",
         titleId: "vto_sos_frizzy_title",
         descriptionId: "vto_sos_frizzy_desc",
         promptId: "vto_sos_frizzy_prompt",
@@ -158,7 +158,7 @@ export const sosScenariosData = [
     },
     {
         id: "lifeless",
-        icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" /></svg>`,
+        iconId: "sun",
         titleId: "vto_sos_lifeless_title",
         descriptionId: "vto_sos_lifeless_desc",
         promptId: "vto_sos_lifeless_prompt",
@@ -166,7 +166,7 @@ export const sosScenariosData = [
     },
     {
         id: "badcut",
-        icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" /></svg>`,
+        iconId: "scissors",
         titleId: "vto_sos_badcut_title",
         descriptionId: "vto_sos_badcut_desc",
         promptId: "vto_sos_badcut_prompt",
@@ -174,7 +174,7 @@ export const sosScenariosData = [
     },
     {
         id: "damaged",
-        icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" /></svg>`,
+        iconId: "heart",
         titleId: "vto_sos_damaged_title",
         descriptionId: "vto_sos_damaged_desc",
         promptId: "vto_sos_damaged_prompt",
@@ -266,68 +266,37 @@ export const products = [
 export const whatWeDoCards = [
   {
     id: 1,
-    icon: `
-      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-        <path d="M17.4776 16.0124C19.4001 14.3624 20.45 12.0624 20.45 9.75C20.45 5.5625 16.9125 2.05 12.65 2.05C10.9 2.05 9.2875 2.6125 7.975 3.5625C7.975 3.5625 7.975 3.5625 7.9625 3.575C7.975 3.575 7.975 3.575 7.975 3.575C7.975 3.575 9.175 4.3875 9.925 5.375C10.6625 6.35 10.95 7.375 10.95 8.1625C10.95 8.875 10.7125 9.4875 10.35 10.025C10.275 10.1375 10.1875 10.25 10.1 10.35C9.52503 11.1375 8.71253 11.6 7.97503 11.75C7.30003 11.8875 6.66253 11.7625 6.13753 11.45C5.40003 11.025 4.90003 10.2875 4.80003 9.425C4.78753 9.325 4.78753 9.225 4.78753 9.125C4.78753 9.025 4.78753 8.925 4.78753 8.825C5.16253 6.95 6.38753 5.4125 8.01253 4.5C9.28753 3.8 10.9125 3.425 12.65 3.425C16.125 3.425 19.0625 6.275 19.0625 9.75C19.0625 11.575 18.275 13.25 17.0125 14.4125L10.375 21.05C10.375 21.05 10.375 21.05 10.3625 21.05C10.3625 21.05 10.3625 21.05 10.3625 21.05C11.5375 21.875 13.525 21.9625 15.0125 20.475L17.4776 16.0124Z"/>
-        <path d="M10.3625 21.05C8.875 22.5375 6.8875 22.625 5.7125 21.8C4.5375 20.975 4.45 18.9875 5.9375 17.5L12.575 10.8625C12.575 10.8625 12.575 10.8625 12.5875 10.8625C12.5875 10.8625 12.5875 10.8625 12.5875 10.8625L10.3625 21.05Z"/>
-      </svg>
-    `,
+    iconId: "scissors",
     titleId: 'card_styling_title',
     subtitleId: 'card_styling_subtitle',
   },
   {
     id: 2,
-    icon: `
-      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-        <path d="M19.333 2H4.667C3.194 2 2 3.194 2 4.667V19.333C2 20.806 3.194 22 4.667 22H19.333C20.806 22 22 20.806 22 19.333V4.667C22 3.194 20.806 2 19.333 2ZM8.281 16.994H5.219V7H8.281V16.994ZM12.923 16.994H9.861V7H12.923C15.115 7 16.51 8.358 16.51 10.497C16.51 12.636 15.115 14.006 12.923 14.006V16.994ZM12.923 12.449H11.418V8.551H12.923C14.085 8.551 14.802 9.244 14.802 10.497C14.802 11.75 14.085 12.449 12.923 12.449Z"/>
-      </svg>
-    `,
+    iconId: "palette",
     titleId: 'card_coloring_title',
     subtitleId: 'card_coloring_subtitle',
   },
   {
     id: 3,
-    icon: `
-      <svg viewBox="0 0 16 24" xmlns="http://www.w3.org/2000/svg">
-        <path d="M8 12C8 14.2091 6.20914 16 4 16V8C6.20914 8 8 9.79086 8 12Z"/>
-        <path d="M8 4C8 6.20914 6.20914 8 4 8V0C6.20914 0 8 1.79086 8 4Z" />
-        <path d="M4 16C1.79086 16 0 17.7909 0 20C0 22.2091 1.79086 24 4 24V16Z" />
-        <path d="M12 8C14.2091 8 16 9.79086 16 12C16 14.2091 14.2091 16 12 16V8Z" />
-        <path d="M8 12C8 9.79086 9.79086 8 12 8V16C9.79086 16 8 14.2091 8 12Z"/>
-      </svg>
-    `,
+    iconId: "swirl",
     titleId: 'card_updos_title',
     subtitleId: 'card_updos_subtitle',
   },
   {
     id: 4,
-    icon: `
-      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-        <path d="M21 21H3V3h18v18zM5 19h14V5H5v14z"/>
-        <path d="M15.988 8.012H18v7.977h-2.012V8.012zM12 11h2.012v4.988H12V11zM8.012 13H10v2.988H8.012V13z"/>
-      </svg>
-    `,
+    iconId: "bar-chart",
     titleId: 'card_analysis_title',
     subtitleId: 'card_analysis_subtitle',
   },
   {
     id: 5,
-    icon: `
-      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-        <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4C9.11 4 6.6 5.64 5.35 8.04C2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/>
-      </svg>
-    `,
+    iconId: "calendar",
     titleId: 'card_booking_title',
     subtitleId: 'card_booking_subtitle',
   },
   {
     id: 6,
-    icon: `
-      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-        <path d="M12 2a10 10 0 0 0-9.95 9h-2.05v2h2.05a10 10 0 0 0 19.9 0h2.05v-2h-2.05A10 10 0 0 0 12 2zm0 18a8 8 0 0 1-8-8h16a8 8 0 0 1-8 8z"/>
-        <path d="M12 12a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/>
-      </svg>
-    `,
+    iconId: "wand",
     titleId: 'card_virtual_try_on_title',
     subtitleId: 'card_virtual_try_on_subtitle',
   },

@@ -8,7 +8,7 @@
 
     <!-- PWA & SEO Meta Tags -->
     <link rel="manifest" href="/manifest.json">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#0B0B10">
 
     <!-- Primary Meta Tags -->
     <meta name="description" content="Objavte Papi Hair Design v Košiciach. Prémiové strihy, farbenie, AI virtuálne vyskúšanie účesu, e-shop s exkluzívnymi produktmi a VIP klub.">
@@ -40,60 +40,65 @@
         --color-accent-dark: #b89b31;
       }
       html {
-        /* Enable kerning and standard ligatures for better typography */
         font-feature-settings: "kern" on, "liga" on, "clig" on;
+        font-optical-sizing: auto;
       }
       body {
         font-family: var(--font-sans);
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
-        /* Prioritize legibility, enabling kerning and ligatures */
         text-rendering: optimizeLegibility;
-        /* Prevent browsers from creating synthetic bold/italic styles */
         font-synthesis: none;
-        background-color: #fff;
-        color: #111827; /* gray-900 */
+        background-color: #0B0B10; /* Dark Background */
+        color: #e5e7eb; /* gray-200 */
+        overflow-x: hidden;
       }
       
-      /* Cyber Digital Background */
-      body::before {
-        content: '';
-        position: fixed;
-        top: 0; left: 0; right: 0; bottom: 0;
-        background-image: linear-gradient(rgba(230,230,230,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(230,230,230,0.5) 1px, transparent 1px);
-        background-size: 2rem 2rem;
-        animation: bg-pan 120s linear infinite;
+      /* Animated Starry Sky Background */
+      @keyframes move-twink-back {
+          from {background-position:0 0;}
+          to {background-position:-10000px 5000px;}
+      }
+      .stars, .twinkling {
+        position:fixed;
+        top:0;
+        left:0;
+        right:0;
+        bottom:0;
+        width:100%;
+        height:100%;
+        display:block;
         z-index: -1;
-        opacity: 0.5;
       }
-      
-      @keyframes bg-pan {
-        from { background-position: 0 0; }
-        to { background-position: -200% 0; }
+      .stars {
+        background:#0B0B10 url(https://www.script-tutorials.com/demos/360/images/stars.png) repeat top center;
+      }
+      .twinkling{
+        background:transparent url(https://www.script-tutorials.com/demos/360/images/twinkling.png) repeat top center;
+        animation:move-twink-back 200s linear infinite;
       }
 
       h1, h2, h3, h4, h5, h6 {
         font-family: var(--font-serif);
-        /* Apply more aggressive kerning for display fonts */
         text-rendering: optimizeLegibility;
       }
-      /* Style for the date/time picker icon in Webkit browsers (Chrome, Safari, Edge) */
       input[type="datetime-local"]::-webkit-calendar-picker-indicator {
-        filter: invert(0.5);
+        filter: invert(1);
         cursor: pointer;
         transition: filter 0.2s;
       }
       input[type="datetime-local"]::-webkit-calendar-picker-indicator:hover {
-        filter: invert(0.7);
+        filter: invert(0.8);
       }
       
       /* Base styling for form inputs */
       .form-input {
         width: 100%;
         padding: 0.75rem 1rem;
-        border: 2px solid #e5e7eb; /* gray-200 */
+        border: 2px solid #374151; /* gray-700 */
         border-radius: 0.5rem; /* rounded-lg */
-        background-color: #f9fafb; /* gray-50 */
+        background-color: #1f2937; /* gray-800 */
+        color: #e5e7eb; /* gray-200 */
         transition: border-color 0.3s, box-shadow 0.3s;
       }
       
@@ -103,23 +108,12 @@
         box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.3);
       }
       
-      /* Staggered Animation Logic */
       @keyframes slide-up-fade-in {
-        from {
-          opacity: 0;
-          transform: translateY(20px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
       }
-      .stagger-children > * {
-        opacity: 0;
-      }
-      .stagger-children.is-visible > * {
-        animation: slide-up-fade-in 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
-      }
+      .stagger-children > * { opacity: 0; }
+      .stagger-children.is-visible > * { animation: slide-up-fade-in 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; }
       .stagger-children.is-visible > *:nth-child(1) { animation-delay: 100ms; }
       .stagger-children.is-visible > *:nth-child(2) { animation-delay: 200ms; }
       .stagger-children.is-visible > *:nth-child(3) { animation-delay: 300ms; }
@@ -127,26 +121,17 @@
       .stagger-children.is-visible > *:nth-child(5) { animation-delay: 500ms; }
       .stagger-children.is-visible > *:nth-child(6) { animation-delay: 600ms; }
 
-      /* Notification Animation */
       @keyframes slideInFromRight {
-        from {
-          opacity: 0;
-          transform: translateX(100%);
-        }
-        to {
-          opacity: 1;
-          transform: translateX(0);
-        }
+        from { opacity: 0; transform: translateX(100%); }
+        to { opacity: 1; transform: translateX(0); }
       }
 
-      /* Accessibility Focus Ring */
       *:focus-visible {
         outline: 2px solid var(--color-accent);
         outline-offset: 2px;
         border-radius: 2px;
       }
       
-      /* Premium Button Styles with Cyber Gloss */
       .btn-primary {
         background-color: var(--color-accent);
         color: black;
@@ -156,33 +141,26 @@
         text-transform: uppercase;
         letter-spacing: 0.05em;
         transition: all 0.3s ease-in-out;
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
         position: relative;
         overflow: hidden;
       }
       .btn-primary:hover:not(:disabled) {
         background-color: var(--color-accent-dark);
         transform: scale(1.05);
-        box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1);
+        box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
       }
-       .btn-primary:disabled {
-        opacity: 0.6;
-        cursor: not-allowed;
-      }
+      .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
       .btn-primary::after {
         content: '';
         position: absolute;
-        top: -50%;
-        left: -50%;
-        width: 200%;
-        height: 200%;
+        top: -50%; left: -50%;
+        width: 200%; height: 200%;
         background-image: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
         transform: translateX(-100%) rotate(30deg);
         transition: transform 0.6s ease-in-out;
       }
-      .btn-primary:hover::after {
-        transform: translateX(100%) rotate(30deg);
-      }
+      .btn-primary:hover::after { transform: translateX(100%) rotate(30deg); }
 
       .btn-secondary {
         background-color: transparent;
@@ -200,8 +178,18 @@
         color: black;
         transform: scale(1.05);
       }
+      
+      /* Liquid Glass Effect Content Panes */
+      .content-pane {
+         background-color: rgba(17, 24, 39, 0.6); /* gray-900 with alpha */
+         backdrop-filter: blur(16px);
+         -webkit-backdrop-filter: blur(16px);
+         border: 1px solid rgba(255, 255, 255, 0.1);
+         border-radius: 1rem;
+         padding: 4rem 2rem;
+         margin-bottom: 4rem;
+      }
 
-      /* What We Do Cards Section */
       .card-container {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -214,296 +202,133 @@
         padding: 2rem;
         overflow: hidden;
         transition: transform 0.3s ease, box-shadow 0.3s ease;
-        background-color: #ffffff;
-        border: 1px solid #e5e7eb; /* gray-200 */
+        background-color: rgba(31, 41, 55, 0.5); /* gray-800 with alpha */
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
       }
-      
       .card:hover {
         transform: translateY(-8px);
-        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 8px 10px -6px rgba(0, 0, 0, 0.2);
       }
-      
       .card-glow {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
+        position: absolute; top: 0; left: 0;
+        width: 100%; height: 100%;
         border-radius: inherit;
         opacity: 0;
         transition: opacity 0.3s ease;
-        background: radial-gradient(
-          circle at var(--mouse-x, 0) var(--mouse-y, 0),
-          rgba(0, 0, 0, 0.05) 0%,
-          rgba(0, 0, 0, 0) 40%
-        );
+        background: radial-gradient(circle at var(--mouse-x, 0) var(--mouse-y, 0), rgba(212, 175, 55, 0.15) 0%, rgba(212, 175, 55, 0) 50%);
         pointer-events: none;
       }
-      
-      .card:hover .card-glow {
-        opacity: 1;
-      }
-
+      .card:hover .card-glow { opacity: 1; }
       .card-content {
-        position: relative;
-        z-index: 1;
-        display: flex;
-        flex-direction: column;
+        position: relative; z-index: 1;
+        display: flex; flex-direction: column;
         gap: 1.5rem;
       }
-
-      .card-icon {
-        width: 3rem; /* 48px */
-        height: 3rem; /* 48px */
-        color: var(--color-accent);
-      }
+      .card-icon { width: 3rem; height: 3rem; color: var(--color-accent); }
+      .card-icon svg { width: 100%; height: 100%; }
+      .card-title { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700; color: #fff; }
+      .card-subtitle { font-size: 1rem; color: #d1d5db; } /* gray-300 */
       
-      .card-icon svg {
-        width: 100%;
-        height: 100%;
-        fill: currentColor;
-      }
-
-      .card-title {
-        font-family: var(--font-serif);
-        font-size: 1.5rem; /* text-2xl */
-        font-weight: 700;
-        color: #000;
-      }
+      .hairstyle-title { position: relative; font-family: var(--font-serif); text-align: center; }
       
-      .card-subtitle {
-        font-size: 1rem; /* text-base */
-        color: #4b5563; /* gray-600 */
-      }
-      
-      /* Hairstyle Card Title Animations */
-      .hairstyle-title {
-        position: relative;
-        font-family: var(--font-serif);
-        text-align: center;
-      }
-
-      /* Hairstyle Card Animations Removed in favor of images */
-      
-      /* VIP Club Section */
-      .vip-club-section {
-        padding: 6rem 0; /* py-24 */
-        color: #1f2937; /* gray-800 */
-        overflow: hidden;
-      }
-      .vip-benefit {
-        display: flex;
-        align-items: flex-start;
-        gap: 1rem;
-      }
-      .vip-benefit-icon-wrapper {
-        flex-shrink: 0;
-        width: 3rem; /* 48px */
-        height: 3rem; /* 48px */
-        border-radius: 9999px;
-        background-color: rgba(212, 175, 55, 0.1);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: var(--color-accent);
-      }
-      .vip-benefit-title {
-        font-family: var(--font-serif);
-        font-size: 1.25rem; /* text-xl */
-        font-weight: 700;
-        margin-bottom: 0.25rem;
-        color: #000;
-      }
-      .vip-benefit-description {
-        font-size: 1rem; /* text-base */
-        color: #4b5563; /* gray-600 */
-      }
+      .vip-club-section { padding: 6rem 0; color: #d1d5db; overflow: hidden; } /* gray-300 */
+      .vip-benefit { display: flex; align-items: flex-start; gap: 1rem; }
+      .vip-benefit-icon-wrapper { flex-shrink: 0; width: 3rem; height: 3rem; border-radius: 9999px; background-color: rgba(212, 175, 55, 0.1); display: flex; align-items: center; justify-content: center; color: var(--color-accent); }
+      .vip-benefit-title { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 700; margin-bottom: 0.25rem; color: #fff; }
+      .vip-benefit-description { font-size: 1rem; color: #d1d5db; } /* gray-300 */
       .vip-form {
-        background-color: #f9fafb; /* gray-50 */
-        border: 1px solid #e5e7eb; /* gray-200 */
-        padding: 2.5rem; /* p-10 */
-        border-radius: 0.5rem; /* rounded-lg */
-        display: flex;
-        flex-direction: column;
-        gap: 1.25rem; /* space-y-5 */
+        background-color: rgba(31, 41, 55, 0.5); /* gray-800 with alpha */
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        padding: 2.5rem;
+        border-radius: 0.5rem;
+        display: flex; flex-direction: column;
+        gap: 1.25rem;
       }
       .vip-form-input {
-        width: 100%;
-        padding: 0.75rem 1rem;
-        background-color: #fff;
-        border: 1px solid #d1d5db; /* gray-300 */
+        width: 100%; padding: 0.75rem 1rem;
+        background-color: #1f2937; /* gray-800 */
+        border: 1px solid #4b5563; /* gray-600 */
         border-radius: 9999px;
-        color: black;
+        color: #fff;
         transition: border-color 0.3s, box-shadow 0.3s;
       }
-      .vip-form-input::placeholder {
-        color: #9ca3af; /* gray-400 */
-      }
-      .vip-form-input:focus {
-        outline: none;
-        border-color: var(--color-accent);
-        box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.5);
-      }
-      .vip-form-button {
-        background-color: var(--color-accent);
-        color: black;
-        font-weight: 600;
-        padding: 0.75rem 1rem;
-        border-radius: 9999px;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        transition: background-color 0.3s;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-      .vip-form-button:hover:not(:disabled) {
-        background-color: var(--color-accent-dark);
-      }
-      .vip-form-button:disabled {
-        opacity: 0.7;
-        cursor: wait;
-      }
+      .vip-form-input::placeholder { color: #6b7280; } /* gray-500 */
+      .vip-form-input:focus { outline: none; border-color: var(--color-accent); box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.5); }
+      .vip-form-button { background-color: var(--color-accent); color: black; font-weight: 600; padding: 0.75rem 1rem; border-radius: 9999px; text-transform: uppercase; letter-spacing: 0.05em; transition: background-color 0.3s; display: flex; align-items: center; justify-content: center; }
+      .vip-form-button:hover:not(:disabled) { background-color: var(--color-accent-dark); }
+      .vip-form-button:disabled { opacity: 0.7; cursor: wait; }
 
-      /* Instagram Feed */
-      .instagram-grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 1rem;
-      }
-      @media (min-width: 640px) {
-        .instagram-grid {
-          grid-template-columns: repeat(4, 1fr);
-        }
-      }
-      .instagram-post {
-        position: relative;
-        overflow: hidden;
-        aspect-ratio: 1/1;
-        border-radius: 0.5rem;
-      }
-      .instagram-post img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        transition: transform 0.4s ease-out;
-      }
-      .instagram-post:hover img {
-        transform: scale(1.1);
-      }
-      .instagram-post-overlay {
-        position: absolute;
-        inset: 0;
-        background: rgba(0,0,0,0.6);
-        opacity: 0;
-        transition: opacity 0.4s ease-out;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: white;
-      }
-       .instagram-post:hover .instagram-post-overlay {
-        opacity: 1;
-      }
+      .instagram-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+      @media (min-width: 640px) { .instagram-grid { grid-template-columns: repeat(4, 1fr); } }
+      .instagram-post { position: relative; overflow: hidden; aspect-ratio: 1/1; border-radius: 0.5rem; }
+      .instagram-post img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease-out; }
+      .instagram-post:hover img { transform: scale(1.1); }
+      .instagram-post-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.6); opacity: 0; transition: opacity 0.4s ease-out; display: flex; align-items: center; justify-content: center; color: white; }
+      .instagram-post:hover .instagram-post-overlay { opacity: 1; }
 
-      /* Mobile Menu Blur Effect */
-      .menu-open #page-content {
-        filter: blur(4px) brightness(0.7);
-        transition: filter 0.3s ease-in-out;
-        pointer-events: none;
-        user-select: none;
-      }
-       #page-content {
-        transition: filter 0.3s ease-in-out;
-      }
+      .menu-open #page-content { filter: blur(4px) brightness(0.7); transition: filter 0.3s ease-in-out; pointer-events: none; user-select: none; }
+      #page-content { transition: filter 0.3s ease-in-out; }
 
-      /* E-shop Styles */
       .product-card {
-        border: 1px solid #e5e7eb; /* gray-200 */
-        border-radius: 0.5rem; /* rounded-lg */
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 0.5rem;
         overflow: hidden;
-        background-color: #fff;
-        display: flex;
-        flex-direction: column;
+        background-color: rgba(31, 41, 55, 0.5); /* gray-800 with alpha */
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        display: flex; flex-direction: column;
         transition: all 0.3s ease-in-out;
       }
-      .product-card:hover {
-        transform: translateY(-8px);
-        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
-      }
-      .product-image-wrapper {
-        aspect-ratio: 1/1;
-        overflow: hidden;
-      }
-      .product-image {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        transition: transform 0.4s ease-out;
-      }
-      .product-card:hover .product-image {
-        transform: scale(1.05);
-      }
+      .product-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 8px 10px -6px rgba(0, 0, 0, 0.2); }
+      .product-image-wrapper { aspect-ratio: 1/1; overflow: hidden; }
+      .product-image { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease-out; }
+      .product-card:hover .product-image { transform: scale(1.05); }
       .add-to-cart-button {
-        background-color: black;
-        color: white;
-        font-weight: 600;
-        padding: 0.5rem 1rem;
-        border-radius: 9999px;
-        text-transform: uppercase;
-        font-size: 0.75rem; /* text-xs */
-        letter-spacing: 0.05em;
-        transition: background-color 0.3s;
+        background-color: #fff;
+        color: #000;
+        font-weight: 600; padding: 0.5rem 1rem; border-radius: 9999px;
+        text-transform: uppercase; font-size: 0.75rem;
+        letter-spacing: 0.05em; transition: background-color 0.3s;
       }
-      .add-to-cart-button:hover {
-        background-color: #374151; /* gray-700 */
-      }
+      .add-to-cart-button:hover { background-color: #e5e7eb; } /* gray-200 */
       
-      /* Cart Styles */
       .cart-overlay {
-        position: fixed;
-        inset: 0;
-        background-color: rgba(0, 0, 0, 0.5);
+        position: fixed; inset: 0;
+        background-color: rgba(0, 0, 0, 0.7);
         z-index: 55;
         transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
       }
       .cart-panel {
-        position: fixed;
-        top: 0;
-        right: 0;
-        bottom: 0;
-        width: 100%;
-        max-width: 400px;
-        background-color: #fff;
+        position: fixed; top: 0; right: 0; bottom: 0;
+        width: 100%; max-width: 400px;
+        background-color: rgba(17, 24, 39, 0.8); /* gray-900 with alpha */
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-left: 1px solid rgba(255, 255, 255, 0.1);
         z-index: 60;
-        display: flex;
-        flex-direction: column;
-        box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+        display: flex; flex-direction: column;
+        box-shadow: -10px 0 30px rgba(0,0,0,0.2);
         transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
       }
       
-      /* Preloader */
       .preloader {
-        position: fixed;
-        inset: 0;
-        background-color: #fff;
+        position: fixed; inset: 0;
+        background-color: #0B0B10;
         z-index: 9999;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        display: flex; align-items: center; justify-content: center;
         transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
       }
-      .preloader.hidden {
-        opacity: 0;
-        visibility: hidden;
-      }
+      .preloader.hidden { opacity: 0; visibility: hidden; }
       @keyframes pulse {
         0%, 100% { transform: scale(1); opacity: 1; }
         50% { transform: scale(1.1); opacity: 0.8; }
       }
       .preloader img {
-        width: 100px;
-        height: auto;
+        width: 100px; height: auto;
         animation: pulse 2s infinite ease-in-out;
       }
     </style>
@@ -557,6 +382,10 @@
 </script>
 </head>
   <body>
+    <!-- Starry Sky Background -->
+    <div class="stars"></div>
+    <div class="twinkling"></div>
+
     <div id="preloader" class="preloader">
       <img src="/assets/logo.webp" alt="Loading Papi Hair Design..." />
     </div>

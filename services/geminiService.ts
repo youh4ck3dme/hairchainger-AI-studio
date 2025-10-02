@@ -25,7 +25,7 @@ export const editImageWithSofia = async (base64ImageData: string, prompt: string
     }
     try {
         const response = await ai!.models.generateContent({
-            model: 'gemini-2.5-flash-image-preview',
+            model: 'gemini-2.5-flash-image',
             contents: { // For this model, `contents` is a single Content object
                 parts: [
                     {

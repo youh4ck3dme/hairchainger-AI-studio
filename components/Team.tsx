@@ -14,11 +14,11 @@ const TeamMemberCard: React.FC<{ member: TeamMember }> = ({ member }) => {
     return (
         <div className="group flex flex-col items-center text-center">
             <div className="relative w-full aspect-[4/5] rounded-lg overflow-hidden mb-6 shadow-lg group-hover:shadow-2xl transition-shadow duration-300">
-                <img src={member.image} alt={member.name} loading="lazy" className="w-full h-full object-cover bg-gray-200 transition-transform duration-300 group-hover:scale-105" />
+                <img src={member.image} alt={member.name} loading="lazy" className="w-full h-full object-cover bg-gray-700 transition-transform duration-300 group-hover:scale-105" />
             </div>
-            <h3 className="text-3xl font-serif font-bold text-black">{member.name}</h3>
+            <h3 className="text-3xl font-serif font-bold text-white">{member.name}</h3>
             <p className="text-sm font-semibold text-[var(--color-accent)] uppercase tracking-widest my-2">{t(member.titleId)}</p>
-            <p className="text-gray-600 text-base leading-relaxed">{t(member.bioId)}</p>
+            <p className="text-gray-400 text-base leading-relaxed">{t(member.bioId)}</p>
         </div>
     );
 };

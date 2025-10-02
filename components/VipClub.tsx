@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 import { useTranslation } from '../hooks/useTranslation';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import { useNotification } from '../hooks/useNotification';
+import { Icon } from './Icons';
 
-// FIX: Replaced JSX.Element with React.ReactNode to resolve namespace error.
 const VipBenefit: React.FC<{ icon: React.ReactNode; title: string; description: string }> = ({ icon, title, description }) => (
     <div className="vip-benefit">
         <div className="vip-benefit-icon-wrapper">
@@ -25,17 +25,17 @@ const VipClub: React.FC = () => {
 
     const benefits = [
         {
-            icon: <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" /></svg>,
+            icon: <Icon id="credit-card" className="w-8 h-8" />,
             title: t('vip_benefit1_title'),
             description: t('vip_benefit1_desc')
         },
         {
-            icon: <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 15.546c-.523 0-1.046.151-1.5.454a2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0c-.454-.303-.977-.454-1.5-.454V8.546c.523 0 1.046-.151 1.5-.454a2.704 2.704 0 013 0 2.704 2.704 0 003 0 2.704 2.704 0 013 0 2.704 2.704 0 003 0c.454.303.977.454 1.5.454v7z" /></svg>,
+            icon: <Icon id="gift" className="w-8 h-8" />,
             title: t('vip_benefit2_title'),
             description: t('vip_benefit2_desc')
         },
         {
-            icon: <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>,
+            icon: <Icon id="calendar-check" className="w-8 h-8" />,
             title: t('vip_benefit3_title'),
             description: t('vip_benefit3_desc')
         }
@@ -73,10 +73,10 @@ const VipClub: React.FC = () => {
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="grid md:grid-cols-2 gap-12 md:gap-20 items-center">
                     <div className={`stagger-children ${isVisible ? 'is-visible' : ''}`}>
-                        <h2 className="text-5xl md:text-6xl font-serif font-bold text-black mb-6">
+                        <h2 className="text-5xl md:text-6xl font-serif font-bold text-white mb-6">
                             {t('vip_title')}
                         </h2>
-                        <p className="text-lg text-gray-700 mb-10">
+                        <p className="text-lg text-gray-300 mb-10">
                             {t('vip_subtitle')}
                         </p>
                         <div className="space-y-8">
@@ -85,7 +85,7 @@ const VipClub: React.FC = () => {
                     </div>
                     <div className={`stagger-children ${isVisible ? 'is-visible' : ''}`} style={{animationDelay: '300ms'}}>
                         <form onSubmit={handleSubmit} className="vip-form" noValidate>
-                           <h3 className="text-2xl font-serif font-bold text-black mb-6 text-center">
+                           <h3 className="text-2xl font-serif font-bold text-white mb-6 text-center">
                                {t('vip_form_title')}
                            </h3>
                             <input

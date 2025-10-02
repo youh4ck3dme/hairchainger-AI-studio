@@ -8,6 +8,7 @@ import { useTranslation } from '../hooks/useTranslation';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import { whatWeDoCards } from '../constants';
 import SectionHeader from './SectionHeader';
+import { Icon } from './Icons';
 
 interface CardProps {
     data: typeof whatWeDoCards[0];
@@ -36,7 +37,9 @@ const Card: React.FC<CardProps> = ({ data }) => {
         >
             <div className="card-glow" aria-hidden="true"></div>
             <div className="card-content">
-                <div className="card-icon" dangerouslySetInnerHTML={{ __html: data.icon }} aria-hidden="true"></div>
+                <div className="card-icon" aria-hidden="true">
+                    <Icon id={data.iconId} />
+                </div>
                 <div>
                     <h3 className="card-title">{t(data.titleId)}</h3>
                     <p className="card-subtitle">{t(data.subtitleId)}</p>

@@ -14,9 +14,8 @@ const Services: React.FC = () => {
     
     const handleTabChange = (tabName: 'womens' | 'mens') => {
         setActiveTab(tabName);
-        // Scroll to top of section for better UX on tab change
         if (sectionRef.current) {
-             const headerOffset = 80; // h-20 = 5rem = 80px
+             const headerOffset = 80;
              const elementPosition = sectionRef.current.getBoundingClientRect().top;
              const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
              window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
@@ -29,8 +28,8 @@ const Services: React.FC = () => {
             className={`
                 relative px-4 py-2 text-xl font-serif font-bold transition-colors duration-300
                 ${activeTab === tabName 
-                    ? 'text-black' 
-                    : 'text-gray-400 hover:text-black'
+                    ? 'text-white' 
+                    : 'text-gray-500 hover:text-white'
                 }
             `}
         >
@@ -65,14 +64,14 @@ const Services: React.FC = () => {
                 <div className={`max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-12 stagger-children ${isVisible ? 'is-visible' : ''}`}>
                     {servicesToDisplay.map((category) => (
                         <div key={category.categoryId}>
-                            <h3 className="text-3xl font-serif font-semibold text-black mb-8 border-b border-gray-300 pb-4">
+                            <h3 className="text-3xl font-serif font-semibold text-white mb-8 border-b border-gray-700 pb-4">
                                 {t(`services_${category.categoryId}_title`)}
                             </h3>
                             <ul className="space-y-5">
                                 {category.services.map((service) => (
-                                    <li key={service.id} className="flex justify-between items-baseline text-gray-800">
+                                    <li key={service.id} className="flex justify-between items-baseline text-gray-300">
                                         <span className="text-base font-medium">{t(`service_${service.id}_name`)}</span>
-                                        <span className="text-lg font-bold text-black">{service.price.toFixed(2)} €</span>
+                                        <span className="text-lg font-bold text-white">{service.price.toFixed(2)} €</span>
                                     </li>
                                 ))}
                             </ul>

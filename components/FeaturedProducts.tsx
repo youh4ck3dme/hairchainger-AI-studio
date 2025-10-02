@@ -17,7 +17,7 @@ const FeaturedProducts: React.FC<FeaturedProductsProps> = ({ onNavigate }) => {
     return (
         <section
             id="featured-products"
-            className="py-24 sm:py-32 bg-gray-50"
+            className="py-24 sm:py-32"
         >
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                 <SectionHeader title={t('featuredProducts_title')} subtitle={t('featuredProducts_subtitle')} />
