@@ -68,7 +68,7 @@ const VipClub: React.FC = () => {
         <section
             ref={ref}
             id="vip-club"
-            className={`vip-club-section transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'}`}
+            className={`min-h-screen flex flex-col items-center justify-center py-20 text-gray-300 overflow-hidden transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'}`}
         >
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="grid md:grid-cols-2 gap-12 md:gap-20 items-center">

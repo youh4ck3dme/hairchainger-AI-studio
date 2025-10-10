@@ -39,7 +39,7 @@ const InstagramFeed: React.FC = () => {
     return (
         <section 
             id="instagram-feed" 
-            className="py-24 sm:py-32"
+            className="min-h-screen flex flex-col items-center justify-center py-20"
         >
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                 <SectionHeader title={t('instagram_title')} />

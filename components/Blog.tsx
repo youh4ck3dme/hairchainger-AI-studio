@@ -76,7 +76,7 @@ const Blog: React.FC<BlogProps> = ({ onNavigate }) => {
     return (
         <section 
             id="blog" 
-            className="py-24 sm:py-32"
+            className="min-h-screen flex flex-col items-center justify-center py-20"
         >
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                 <SectionHeader title={t('blogTitle')} subtitle={t('blogSubtitle')} />

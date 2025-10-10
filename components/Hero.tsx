@@ -21,7 +21,7 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
     return (
         <section
             id="home"
-            className="relative h-screen flex items-center justify-center pt-96"
+            className="relative h-screen flex flex-col items-center justify-center"
         >
             <div 
                 className="absolute top-0 left-0 w-full h-full z-0 opacity-40"
