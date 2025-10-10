@@ -1,4 +1,5 @@
 
+
 export interface TeamMember {
   id: string;
   name: string;
@@ -17,4 +18,44 @@ export interface Product {
 
 export interface CartItem extends Product {
   quantity: number;
+}
+
+export interface Visit {
+  id: string;
+  date: string;
+  stylistId: string;
+  serviceIds: string[];
+}
+
+export interface Purchase {
+  orderId: string;
+  date: string;
+  items: {
+    productId: string;
+    quantity: number;
+    price: number;
+  }[];
+  total: number;
+}
+
+export interface ChatAction {
+  label: string;
+  type: 'try-style' | 'book-appointment';
+  payload?: any;
+}
+
+export interface ChatMessage {
+  id: string;
+  sender: 'user' | 'ai';
+  text?: string;
+  imageUrl?: string;
+  actions?: ChatAction[];
+  isLoading?: boolean;
+}
+
+export interface AdminSettings {
+  geminiApiKey: string | null;
+  openaiApiKey: string | null;
+  virtualTryOnProvider: 'gemini' | 'openai';
+  chatProvider: 'gemini' | 'openai';
 }

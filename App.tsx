@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 
 // Import all components
@@ -20,6 +19,10 @@ import ProgressBar from './components/ProgressBar';
 import Shop from './components/Shop';
 import Cart from './components/Cart';
 import FeaturedProducts from './components/FeaturedProducts';
+import Profile from './components/Profile';
+import ChatAssistant from './components/ChatAssistant';
+import AdminLogin from './components/AdminLogin';
+import AdminPanel from './components/AdminPanel';
 
 
 // Import contexts
@@ -27,6 +30,10 @@ import { LanguageProvider } from './context/LanguageContext';
 import { NotificationProvider } from './context/NotificationContext';
 import { NotificationContainer } from './components/NotificationContainer';
 import { CartProvider } from './context/CartContext';
+import { AuthProvider, useAuth } from './context/AuthContext';
+import { SavedLooksProvider } from './context/SavedLooksContext';
+import { ChatProvider } from './context/ChatContext';
+import { AdminSettingsProvider } from './context/AdminSettingsContext';
 
 export type NavigationIntent =
     | { view: 'main'; sectionId?: string }
@@ -34,19 +41,58 @@ export type NavigationIntent =
     | { view: 'team' }
     | { view: 'booking' }
     | { view: 'shop' }
-    | { view: 'blogPost'; postId: string };
+    | { view: 'profile' }
+    | { view: 'blogPost'; postId: string }
+    | { view: 'admin' };
 
-const App: React.FC = () => {
-    const [navigationIntent, setNavigationIntent] = useState<NavigationIntent>({ view: 'main' });
+const AppContent: React.FC = () => {
+    const { isAdmin } = useAuth();
+
+    // Helper to get the current view from the URL hash
+    const getIntentFromHash = (): NavigationIntent => {
+        const hash = window.location.hash.slice(1); // Remove '#'
+        switch (hash) {
+            case 'about': return { view: 'about' };
+            case 'team': return { view: 'team' };
+            case 'booking': return { view: 'booking' };
+            case 'shop': return { view: 'shop' };
+            case 'profile': return { view: 'profile' };
+            case 'admin': return { view: 'admin' };
+            default: return { view: 'main' };
+        }
+    };
+
+    const [navigationIntent, setNavigationIntent] = useState<NavigationIntent>(getIntentFromHash());
     const [isLoading, setIsLoading] = useState(false);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    
+    useEffect(() => {
+        const handleHashChange = () => {
+            setNavigationIntent(getIntentFromHash());
+        };
+
+        window.addEventListener('hashchange', handleHashChange);
+        // Initial check
+        handleHashChange(); 
+
+        return () => window.removeEventListener('hashchange', handleHashChange);
+    }, []);
 
     const handleNavigate = (intent: NavigationIntent) => {
         setIsLoading(true);
-        // Wait for progress bar animation before changing content
+        
+        let newHash = '';
+        if (intent.view !== 'main' && intent.view !== 'blogPost') {
+            newHash = intent.view;
+        }
+        
+        // This is safe and will trigger the hashchange listener
+        window.location.hash = newHash;
+        
         setTimeout(() => {
+            // The listener updates the view, but we set it here too
+            // to pass complex state like sectionId or postId
             setNavigationIntent(intent);
-            // Scroll to top on view change, but not for section links on the main page
             if (intent.view !== 'main' || !intent.sectionId) {
                 window.scrollTo(0, 0);
             }
@@ -54,38 +100,42 @@ const App: React.FC = () => {
         }, 500);
     };
 
-    // Scroll to section on main view
     useEffect(() => {
         if (navigationIntent.view === 'main' && navigationIntent.sectionId) {
-            // A short delay to allow the page to render before scrolling
             setTimeout(() => {
                 const section = document.getElementById(navigationIntent.sectionId);
                 if (section) {
-                    const headerOffset = 80; // from Header component h-20
+                    const headerOffset = 80;
                     const elementPosition = section.getBoundingClientRect().top;
                     const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-    
-                    window.scrollTo({
-                        top: offsetPosition,
-                        behavior: 'smooth'
-                    });
+                    window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
                 }
             }, 100);
         }
     }, [navigationIntent]);
 
+    const renderMainApp = () => (
+        <div className={`min-h-screen ${isMenuOpen ? 'menu-open' : ''}`}>
+            <ProgressBar isLoading={isLoading} />
+            <Header onNavigate={handleNavigate} isMenuOpen={isMenuOpen} setIsMenuOpen={setIsMenuOpen} />
+            <main className="pt-20">
+                {renderContent()}
+            </main>
+            <Footer onNavigate={handleNavigate} />
+            <Cart />
+            <NotificationContainer />
+            <ChatAssistant onNavigate={handleNavigate} />
+        </div>
+    );
+
     const renderContent = () => {
         switch (navigationIntent.view) {
-            case 'about':
-                return <About onNavigate={handleNavigate} />;
-            case 'team':
-                return <Team onNavigate={handleNavigate} />;
-            case 'booking':
-                return <Booking onNavigate={handleNavigate} />;
-            case 'shop':
-                return <Shop />;
-            case 'blogPost':
-                return <BlogPostDetail postId={navigationIntent.postId} onNavigate={handleNavigate} />;
+            case 'about': return <About onNavigate={handleNavigate} />;
+            case 'team': return <Team onNavigate={handleNavigate} />;
+            case 'booking': return <Booking onNavigate={handleNavigate} />;
+            case 'shop': return <Shop />;
+            case 'profile': return <Profile onNavigate={handleNavigate} />;
+            case 'blogPost': return <BlogPostDetail postId={navigationIntent.postId} onNavigate={handleNavigate} />;
             case 'main':
             default:
                 return (
@@ -104,22 +154,34 @@ const App: React.FC = () => {
         }
     };
 
+    if (navigationIntent.view === 'admin') {
+        return (
+            <div className="min-h-screen">
+                <ProgressBar isLoading={isLoading} />
+                {isAdmin ? <AdminPanel /> : <AdminLogin />}
+                <NotificationContainer />
+            </div>
+        );
+    }
+
+    return renderMainApp();
+};
+
+
+const App: React.FC = () => {
     return (
         <LanguageProvider>
             <NotificationProvider>
                 <CartProvider>
-                    <div className={`min-h-screen ${isMenuOpen ? 'menu-open' : ''}`}>
-                        <ProgressBar isLoading={isLoading} />
-                        <Header onNavigate={handleNavigate} isMenuOpen={isMenuOpen} setIsMenuOpen={setIsMenuOpen} />
-                        <div id="page-content">
-                            <main className="pt-20"> {/* Add padding for fixed header */}
-                                {renderContent()}
-                            </main>
-                            <Footer onNavigate={handleNavigate} />
-                        </div>
-                        <NotificationContainer />
-                        <Cart />
-                    </div>
+                    <AuthProvider>
+                        <AdminSettingsProvider>
+                            <SavedLooksProvider>
+                                <ChatProvider>
+                                    <AppContent />
+                                </ChatProvider>
+                            </SavedLooksProvider>
+                        </AdminSettingsProvider>
+                    </AuthProvider>
                 </CartProvider>
             </NotificationProvider>
         </LanguageProvider>

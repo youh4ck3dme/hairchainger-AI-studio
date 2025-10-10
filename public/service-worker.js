@@ -1,5 +1,5 @@
 
-const CACHE_NAME = 'papi-hair-design-v1';
+const CACHE_NAME = 'papi-hair-design-v2';
 // This list should be expanded with all critical assets for the app shell.
 // In a real build process, this list would be auto-generated.
 const urlsToCache = [
@@ -7,8 +7,7 @@ const urlsToCache = [
   '/index.html',
   '/index.tsx',
   '/assets/logo.webp',
-  '/assets/hero.webp',
-  'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Inter:wght@400;500;600;700&display=swap'
+  '/assets/hero.webp'
 ];
 
 // Install the service worker and cache the app shell

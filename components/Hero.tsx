@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useTranslation } from '../hooks/useTranslation';
-import { useParallax } from '../hooks/useParallax';
+import ThreeDBackground from './ThreeDBackground';
 import { siteConfig } from '../config/siteConfig';
 import { NavigationIntent } from '../App';
 
@@ -10,17 +10,30 @@ interface HeroProps {
 
 const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
     const { t } = useTranslation();
-    const { ref } = useParallax<HTMLDivElement>();
+    const [isVisible, setIsVisible] = useState(false);
+
+    useEffect(() => {
+        // Trigger animation shortly after component mounts to ensure it's visible
+        const timer = setTimeout(() => setIsVisible(true), 100);
+        return () => clearTimeout(timer);
+    }, []);
 
     return (
         <section
             id="home"
-            className="relative pt-20"
+            className="relative h-screen flex items-center justify-center pt-96"
         >
-            <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-32">
-                <div className="grid md:grid-cols-2 gap-12 items-center">
-                    <div className="text-center md:text-left animate-fade-in-up">
-                        <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold font-serif mb-4 text-white tracking-tight">
+            <div 
+                className="absolute top-0 left-0 w-full h-full z-0 opacity-40"
+                aria-hidden="true"
+            >
+                <ThreeDBackground particleCount={8000} />
+            </div>
+
+            <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="max-w-4xl mx-auto">
+                    <div className={`text-center stagger-children ${isVisible ? 'is-visible' : ''}`}>
+                        <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold font-serif mb-4 text-white tracking-tight text-3d">
                             {t('heroTitle')}
                         </h1>
                         <h2 className="text-xl md:text-2xl font-serif text-[var(--color-accent)] mb-8">
@@ -32,23 +45,19 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
                          <p className="text-base text-gray-300 mb-10 leading-relaxed">
                             {t('heroSecondaryText')}
                          </p>
-                        <div className="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4">
+                        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                             <button
-                                onClick={() => onNavigate({ view: 'booking' })}
+                                onClick={() => window.open(siteConfig.links.booking, '_blank')}
                                 className="btn-primary text-base w-full sm:w-auto"
                             >
                                 {t('heroButton')}
                             </button>
                             <button
-                                onClick={() => onNavigate({ view: 'shop' })}
+                                onClick={() => window.open(siteConfig.links.eshop, '_blank')}
                                 className="btn-secondary text-base w-full sm:w-auto"
                             >
                                 {t('heroButtonSecondary')}
                             </button>
-                        </div>
-                    </div>
-                    <div ref={ref} className="relative h-96 md:h-auto md:aspect-[4/5] animate-fade-in-up" style={{ animationDelay: '300ms' }}>
-                        <div className="absolute inset-0 bg-cover bg-center rounded-lg shadow-2xl" style={{ backgroundImage: `url(${siteConfig.hero.backgroundUrl}?${siteConfig.hero.cacheBustVersion})`}}>
                         </div>
                     </div>
                 </div>

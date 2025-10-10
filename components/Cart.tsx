@@ -1,5 +1,5 @@
 
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useCart } from '../context/CartContext';
 import { useTranslation } from '../hooks/useTranslation';
 import { CartItem } from '../types';
@@ -8,6 +8,67 @@ import { Icon } from './Icons';
 const Cart: React.FC = () => {
     const { isCartOpen, setIsCartOpen, cartItems, removeFromCart, updateQuantity, cartTotal } = useCart();
     const { t } = useTranslation();
+
+    const closeButtonRef = useRef<HTMLButtonElement>(null);
+    const cartPanelRef = useRef<HTMLDivElement>(null);
+    const [lastFocusedElement, setLastFocusedElement] = useState<HTMLElement | null>(null);
+
+    useEffect(() => {
+        if (isCartOpen) {
+            setLastFocusedElement(document.activeElement as HTMLElement);
+            // Timeout to allow panel to transition in before focusing
+            setTimeout(() => {
+                closeButtonRef.current?.focus();
+            }, 100);
+
+            const handleKeyDown = (e: KeyboardEvent) => {
+                if (e.key !== 'Tab' || !cartPanelRef.current) return;
+                
+                const focusableElements = Array.from(
+                    cartPanelRef.current.querySelectorAll<HTMLElement>(
+                        'a[href]:not([disabled]), button:not([disabled]), textarea:not([disabled]), input[type="text"]:not([disabled]), input[type="radio"]:not([disabled]), input[type="checkbox"]:not([disabled]), input[type="number"]:not([disabled]), select:not([disabled])'
+                    )
+                );
+
+                if (focusableElements.length === 0) return;
+
+                const firstElement = focusableElements[0];
+                const lastElement = focusableElements[focusableElements.length - 1];
+
+                if (e.shiftKey) {
+                    if (document.activeElement === firstElement) {
+                        // FIX: Cast to HTMLElement to ensure .focus() is available, resolving a TypeScript error where the element's type was inferred as 'unknown'.
+                        (lastElement as HTMLElement).focus();
+                        e.preventDefault();
+                    }
+                } else {
+                    if (document.activeElement === lastElement) {
+                        // FIX: Cast to HTMLElement to ensure .focus() is available, resolving a TypeScript error where the element's type was inferred as 'unknown'.
+                        (firstElement as HTMLElement).focus();
+                        e.preventDefault();
+                    }
+                }
+            };
+            
+            const handleEscapeKey = (e: KeyboardEvent) => {
+                if (e.key === 'Escape') {
+                    setIsCartOpen(false);
+                }
+            };
+
+            document.addEventListener('keydown', handleKeyDown);
+            document.addEventListener('keydown', handleEscapeKey);
+
+            return () => {
+                document.removeEventListener('keydown', handleKeyDown);
+                document.removeEventListener('keydown', handleEscapeKey);
+            };
+
+        } else if (lastFocusedElement) {
+            lastFocusedElement.focus();
+        }
+    }, [isCartOpen, lastFocusedElement, setIsCartOpen]);
+
 
     const handleQuantityChange = (id: string, newQuantity: string) => {
         const quantity = parseInt(newQuantity, 10);
@@ -21,11 +82,19 @@ const Cart: React.FC = () => {
             <div 
                 className={`cart-overlay ${isCartOpen ? 'opacity-100 visible' : 'opacity-0 invisible'}`} 
                 onClick={() => setIsCartOpen(false)}
+                aria-hidden={!isCartOpen}
             />
-            <aside className={`cart-panel ${isCartOpen ? 'translate-x-0' : 'translate-x-full'}`}>
+            <aside 
+                ref={cartPanelRef}
+                className={`cart-panel ${isCartOpen ? 'translate-x-0' : 'translate-x-full'}`}
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="cart-title"
+                hidden={!isCartOpen}
+            >
                 <div className="flex justify-between items-center p-6 border-b border-gray-700">
-                    <h2 className="text-2xl font-serif font-bold text-white">{t('cart_title')}</h2>
-                    <button onClick={() => setIsCartOpen(false)} className="text-gray-400 hover:text-white transition-colors" aria-label="Close cart">
+                    <h2 id="cart-title" className="text-2xl font-serif font-bold text-white">{t('cart_title')}</h2>
+                    <button ref={closeButtonRef} onClick={() => setIsCartOpen(false)} className="text-gray-400 hover:text-white transition-colors" aria-label="Close cart">
                         <Icon id="close" className="w-6 h-6" />
                     </button>
                 </div>
@@ -37,7 +106,7 @@ const Cart: React.FC = () => {
                         <ul className="space-y-6">
                             {cartItems.map(item => (
                                 <li key={item.id} className="flex gap-4">
-                                    <img src={item.image} alt={t(item.nameId)} className="w-20 h-20 object-cover rounded-md" />
+                                    <img src={item.image} alt={t(item.nameId)} loading="lazy" className="w-20 h-20 object-cover rounded-md" />
                                     <div className="flex-grow">
                                         <h3 className="font-bold text-white">{t(item.nameId)}</h3>
                                         <p className="text-sm text-gray-400">{(item.price * item.quantity).toFixed(2)} €</p>

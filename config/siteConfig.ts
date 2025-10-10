@@ -3,7 +3,6 @@
 export const siteConfig = {
   theme: {
     accentColor: '#D4AF37', // Tlmená zlatá
-    fontSerif: "'Cormorant Garamond', serif",
     fontSans: "'Inter', sans-serif",
   },
   hero: {

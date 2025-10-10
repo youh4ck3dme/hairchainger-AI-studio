@@ -20,6 +20,14 @@ const AboutPapiGold: React.FC = () => {
                     <p className="text-base text-gray-300 leading-relaxed">
                         {t('papiGoldText')}
                     </p>
+                    <div className="mt-16">
+                        <img 
+                            src="https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/robert-papacun-portrait.jpg" 
+                            alt="Róbert Papcun, zakladateľ Papi Hair Design" 
+                            className="rounded-lg shadow-2xl mx-auto w-full max-w-sm border-4 border-gray-800"
+                            loading="lazy"
+                        />
+                    </div>
                 </div>
             </div>
         </section>

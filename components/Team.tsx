@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useTranslation } from '../hooks/useTranslation';
 import { NavigationIntent } from '../App';
 import { teamMembers } from '../constants';
@@ -8,6 +8,19 @@ import SectionHeader from './SectionHeader';
 interface TeamProps {
     onNavigate: (intent: NavigationIntent) => void;
 }
+
+const SkeletonTeamMemberCard: React.FC = () => (
+    <div className="flex flex-col items-center text-center">
+        <div className="relative w-full aspect-[4/5] rounded-lg skeleton-shimmer mb-6"></div>
+        <div className="h-8 skeleton-shimmer rounded w-3/4 mb-2"></div>
+        <div className="h-4 skeleton-shimmer rounded w-1/2 mb-4"></div>
+        <div className="space-y-2 w-full">
+            <div className="h-4 skeleton-shimmer rounded"></div>
+            <div className="h-4 skeleton-shimmer rounded"></div>
+            <div className="h-4 skeleton-shimmer rounded w-5/6 mx-auto"></div>
+        </div>
+    </div>
+);
 
 const TeamMemberCard: React.FC<{ member: TeamMember }> = ({ member }) => {
     const { t } = useTranslation();
@@ -26,18 +39,28 @@ const TeamMemberCard: React.FC<{ member: TeamMember }> = ({ member }) => {
 
 const Team: React.FC<TeamProps> = ({ onNavigate }) => {
     const { t } = useTranslation();
+    const [isLoading, setIsLoading] = useState(true);
+    
+    useEffect(() => {
+        const timer = setTimeout(() => setIsLoading(false), 1000);
+        return () => clearTimeout(timer);
+    }, []);
 
     return (
         <div className="min-h-screen py-32 px-4 sm:px-6 lg:px-8">
             <div className="max-w-6xl mx-auto animate-fade-in-up">
                 <SectionHeader title={t('team_title')} subtitle={t('team_subtitle')} />
                 
-                <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-16 stagger-children is-visible`}>
-                    {teamMembers.map((member, index) => (
-                        <div key={member.id} style={{ animationDelay: `${index * 150}ms`}}>
-                             <TeamMemberCard member={member} />
-                        </div>
-                    ))}
+                <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-16 ${!isLoading ? 'stagger-children is-visible' : ''}`}>
+                    {isLoading ? (
+                        Array.from({ length: 3 }).map((_, index) => <SkeletonTeamMemberCard key={index} />)
+                    ) : (
+                        teamMembers.map((member, index) => (
+                            <div key={member.id} style={{ animationDelay: `${index * 150}ms`}}>
+                                 <TeamMemberCard member={member} />
+                            </div>
+                        ))
+                    )}
                 </div>
 
             </div>

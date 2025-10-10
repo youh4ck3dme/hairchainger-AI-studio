@@ -1,16 +1,32 @@
 import { useCallback } from 'react';
 import { useLanguage } from '../context/LanguageContext';
-import { translations } from '../translations';
+import { translations, TranslationKeys } from '../translations';
 
-type TranslationKey = keyof typeof translations.sk & keyof typeof translations.en;
+type TranslationKey = keyof TranslationKeys;
 
 export const useTranslation = () => {
     const { language } = useLanguage();
 
     const t = useCallback((key: string): string => {
-        // This type assertion is safe because we ensure all keys exist in both languages.
-        return translations[language][key as TranslationKey] || key;
+        const value = translations[language][key as TranslationKey] || key;
+        if (typeof value === 'string') {
+            return value;
+        }
+        // Fallback for structured content requested via `t`
+        return key;
     }, [language]);
 
-    return { t, language };
+    const tStructured = useCallback((key: string): any[] => {
+        const value = translations[language][key as TranslationKey];
+        if (Array.isArray(value)) {
+            return value;
+        }
+        // Fallback for simple string requested via `tStructured`
+        if (typeof value === 'string') {
+            return [{ type: 'p', content: value }];
+        }
+        return [{ type: 'p', content: key }];
+    }, [language]);
+
+    return { t, language, tStructured };
 };

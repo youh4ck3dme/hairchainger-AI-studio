@@ -11,7 +11,8 @@ import SectionHeader from './SectionHeader';
 import { Icon } from './Icons';
 
 interface CardProps {
-    data: typeof whatWeDoCards[0];
+    // FIX: Use `[number]` to correctly infer the union type of all items in `whatWeDoCards`, not just the first one.
+    data: (typeof whatWeDoCards)[number];
 }
 
 const Card: React.FC<CardProps> = ({ data }) => {

@@ -1,21 +1,31 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useTranslation } from '../hooks/useTranslation';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import { siteConfig } from '../config/siteConfig';
 import SectionHeader from './SectionHeader';
 import { Icon } from './Icons';
 
+const SkeletonInstagramPost: React.FC = () => (
+    <div className="aspect-square skeleton-shimmer rounded-lg"></div>
+);
+
 const InstagramFeed: React.FC = () => {
     const { t } = useTranslation();
     const { ref: gridRef, isVisible } = useScrollAnimation<HTMLDivElement>();
+    const [isLoading, setIsLoading] = useState(true);
 
     // Simulated posts
     const posts = [
-        { id: 1, src: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/instagram-1.jpg', alt: 'A woman with a stylish blonde haircut.' },
-        { id: 2, src: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/instagram-2.jpg', alt: 'Close-up of a perfectly executed hair coloring.' },
-        { id: 3, src: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/instagram-3.jpg', alt: 'A man with a sharp, modern haircut.' },
-        { id: 4, src: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/instagram-4.jpg', alt: 'A creative and colorful hairstyle.' },
+        { id: 1, src: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/papi-ig-1.jpg', alt: 'Modelka s elegantným balayage účesom.' },
+        { id: 2, src: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/papi-ig-2.jpg', alt: 'Žena s moderným krátkym bob účesom.' },
+        { id: 3, src: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/papi-ig-3.jpg', alt: 'Muž so štýlovým a upraveným pánskym strihom.' },
+        { id: 4, src: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/papi-ig-4.jpg', alt: 'Detailný záber na elegantný spoločenský účes.' },
     ];
+    
+    useEffect(() => {
+        const timer = setTimeout(() => setIsLoading(false), 1200); // Simulate loading
+        return () => clearTimeout(timer);
+    }, []);
 
     const InstagramPost: React.FC<{ post: typeof posts[0] }> = ({ post }) => (
         <a href={siteConfig.socials.instagram} target="_blank" rel="noopener noreferrer" className="instagram-post">
@@ -44,7 +54,11 @@ const InstagramFeed: React.FC = () => {
                     </a>
                 </div>
                 <div ref={gridRef} className={`instagram-grid stagger-children ${isVisible ? 'is-visible' : ''}`}>
-                    {posts.map(post => <InstagramPost key={post.id} post={post} />)}
+                    {isLoading ? (
+                        Array.from({ length: 4 }).map((_, index) => <SkeletonInstagramPost key={index} />)
+                    ) : (
+                        posts.map(post => <InstagramPost key={post.id} post={post} />)
+                    )}
                 </div>
             </div>
         </section>

@@ -21,7 +21,7 @@ const BlogPostCard: React.FC<BlogPostCardProps> = ({ id, image, onNavigate }) =>
     return (
         <div className="group relative flex flex-col rounded-lg overflow-hidden border border-gray-800 bg-gray-900/50 backdrop-blur-sm shadow-lg transition-all duration-300 hover:shadow-2xl hover:-translate-y-2">
             <div className="aspect-[16/9] overflow-hidden">
-                <img src={image} alt={title} className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                <img src={image} alt={title} loading="lazy" className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
             </div>
             <div className="p-8 flex flex-col flex-grow">
                 <p className="text-sm font-semibold text-gray-400 uppercase tracking-widest mb-3">{t(`blog_${id}_category`)}</p>
@@ -38,20 +38,20 @@ const BlogPostCard: React.FC<BlogPostCardProps> = ({ id, image, onNavigate }) =>
 
 const SkeletonBlogPostCard: React.FC = () => {
     return (
-        <div className="flex flex-col rounded-lg overflow-hidden border border-gray-800 bg-gray-900/50 animate-pulse">
-            <div className="aspect-[16/9] bg-gray-800"></div>
+        <div className="flex flex-col rounded-lg overflow-hidden border border-gray-800 bg-gray-900/50">
+            <div className="aspect-[16/9] skeleton-shimmer"></div>
             <div className="p-8 flex flex-col flex-grow">
-                <div className="h-4 bg-gray-700 rounded w-1/3 mb-3"></div>
+                <div className="h-4 skeleton-shimmer rounded w-1/3 mb-3"></div>
                 <div className="space-y-3 mb-4 flex-grow">
-                    <div className="h-6 bg-gray-700 rounded w-full"></div>
-                    <div className="h-6 bg-gray-700 rounded w-3/4"></div>
+                    <div className="h-6 skeleton-shimmer rounded w-full"></div>
+                    <div className="h-6 skeleton-shimmer rounded w-3/4"></div>
                 </div>
                 <div className="space-y-2 mb-6 h-24">
-                    <div className="h-4 bg-gray-700 rounded"></div>
-                    <div className="h-4 bg-gray-700 rounded"></div>
-                    <div className="h-4 bg-gray-700 rounded w-5/6"></div>
+                    <div className="h-4 skeleton-shimmer rounded"></div>
+                    <div className="h-4 skeleton-shimmer rounded"></div>
+                    <div className="h-4 skeleton-shimmer rounded w-5/6"></div>
                 </div>
-                <div className="mt-auto h-5 bg-gray-700 rounded w-1/4 self-start"></div>
+                <div className="mt-auto h-5 skeleton-shimmer rounded w-1/4 self-start"></div>
             </div>
         </div>
     );

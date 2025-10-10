@@ -1,9 +1,9 @@
-
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
 
 // PWA Service Worker Registration
+/*
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/service-worker.js')
@@ -15,15 +15,7 @@ if ('serviceWorker' in navigator) {
       });
   });
 }
-
-// Hide preloader once the app is ready
-window.addEventListener('load', () => {
-    const preloader = document.getElementById('preloader');
-    if (preloader) {
-        preloader.classList.add('hidden');
-    }
-});
-
+*/
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {

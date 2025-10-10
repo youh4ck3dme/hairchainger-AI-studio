@@ -21,7 +21,7 @@ export const ProductCard: React.FC<{ product: Product }> = ({ product }) => {
     return (
         <div className="product-card group">
             <div className="product-image-wrapper">
-                <img src={product.image} alt={t(product.nameId)} className="product-image" />
+                <img src={product.image} alt={t(product.nameId)} className="product-image" loading="lazy" />
             </div>
             <div className="p-6 flex flex-col flex-grow">
                 <h3 className="text-xl font-serif font-bold text-white mb-2 flex-grow">{t(product.nameId)}</h3>
