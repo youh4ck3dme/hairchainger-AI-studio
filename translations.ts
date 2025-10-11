@@ -131,6 +131,13 @@ export const translations: { [lang: string]: TranslationKeys } = {
     vto_success_title: 'Hotovo!',
     vto_success_message: 'Váš nový vzhľad bol úspešne vygenerovaný.',
     api_unexpectedError: 'Vyskytla sa neočakávaná chyba. Skúste to prosím neskôr.',
+    vto_face_api_loading_models: 'Načítavam AI modely...',
+    vto_face_api_ready: 'Pripravený na analýzu',
+    vto_face_checking: 'Analyzujem tvár...',
+    vto_face_not_detected_title: 'Tvár nenájdená',
+    vto_face_not_detected_message: 'Na obrázku sa nepodarilo nájsť tvár. Prosím, nahrajte zreteľný portrét.',
+    vto_face_api_error_title: 'Chyba pri načítaní',
+    vto_face_api_error_message: 'Nepodarilo sa načítať AI model pre detekciu tváre.',
     
     // Inspiration Prompts
     inspiration_gatsby_title: 'Gatsby Glamour',
@@ -497,6 +504,13 @@ export const translations: { [lang: string]: TranslationKeys } = {
     vto_success_title: 'Done!',
     vto_success_message: 'Your new look has been successfully generated.',
     api_unexpectedError: 'An unexpected error occurred. Please try again later.',
+    vto_face_api_loading_models: 'Loading AI models...',
+    vto_face_api_ready: 'Ready for analysis',
+    vto_face_checking: 'Analyzing face...',
+    vto_face_not_detected_title: 'Face Not Detected',
+    vto_face_not_detected_message: 'Could not detect a face in the image. Please upload a clear portrait.',
+    vto_face_api_error_title: 'Loading Error',
+    vto_face_api_error_message: 'Failed to load the AI model for face detection.',
     
     // Inspiration Prompts
     inspiration_gatsby_title: 'Gatsby Glamour',

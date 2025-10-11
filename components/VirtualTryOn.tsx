@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { useTranslation } from '../hooks/useTranslation';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import { NavigationIntent } from '../App';
@@ -13,11 +13,15 @@ import { editImageWithGemini } from '../services/geminiService';
 import { editImageWithOpenAI } from '../services/openaiService';
 import ARHairTryOn from './ARHairTryOn';
 
+declare const faceapi: any;
+
 interface VirtualTryOnProps {
     onNavigate: (intent: NavigationIntent) => void;
 }
 
 type VtoTab = 'hairchanger' | 'inspiration' | 'alter-ego' | 'sos' | 'freeform' | 'ar';
+type FaceDetectorStatus = 'loading' | 'ready' | 'checking' | 'error';
+
 
 const VirtualTryOn: React.FC<VirtualTryOnProps> = ({ onNavigate }) => {
     const { t } = useTranslation();
@@ -35,17 +39,67 @@ const VirtualTryOn: React.FC<VirtualTryOnProps> = ({ onNavigate }) => {
     const [prompt, setPrompt] = useState('');
     const fileInputRef = useRef<HTMLInputElement>(null);
 
-    const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const [faceDetectorStatus, setFaceDetectorStatus] = useState<FaceDetectorStatus>('loading');
+
+    useEffect(() => {
+        const loadModels = async () => {
+            if (typeof faceapi === 'undefined') {
+                setTimeout(loadModels, 100);
+                return;
+            }
+            try {
+                const MODEL_URL = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api/model/';
+                await faceapi.nets.ssdMobilenetv1.loadFromUri(MODEL_URL);
+                setFaceDetectorStatus('ready');
+            } catch (error) {
+                console.error('Error loading face-api models:', error);
+                addNotification({ type: 'error', title: t('vto_face_api_error_title'), message: t('vto_face_api_error_message') });
+                setFaceDetectorStatus('error');
+            }
+        };
+        loadModels();
+    }, [addNotification, t]);
+
+    const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
-        if (file) {
-            setSourceImageType(file.type);
-            const reader = new FileReader();
-            reader.onload = (event) => {
-                setSourceImage(event.target?.result as string);
-                setGeneratedImage(null);
-            };
-            reader.readAsDataURL(file);
-        }
+        if (!file || faceDetectorStatus !== 'ready') return;
+
+        setSourceImage(URL.createObjectURL(file));
+        setGeneratedImage(null);
+        setFaceDetectorStatus('checking');
+
+        const img = document.createElement('img');
+        img.src = URL.createObjectURL(file);
+        
+        img.onload = async () => {
+            try {
+                const detections = await faceapi.detectAllFaces(img, new faceapi.SsdMobilenetv1Options());
+                
+                if (detections.length > 0) {
+                    const reader = new FileReader();
+                    reader.onload = (event) => {
+                        setSourceImage(event.target?.result as string);
+                        setSourceImageType(file.type);
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    addNotification({ type: 'warning', title: t('vto_face_not_detected_title'), message: t('vto_face_not_detected_message') });
+                    setSourceImage(null);
+                }
+            } catch (error) {
+                console.error('Face detection error:', error);
+                addNotification({ type: 'error', title: t('vto_error_title'), message: 'An error occurred during image analysis.' });
+                setSourceImage(null);
+            } finally {
+                setFaceDetectorStatus('ready');
+                URL.revokeObjectURL(img.src);
+            }
+        };
+        img.onerror = () => {
+            addNotification({ type: 'error', title: t('vto_error_title'), message: 'Could not load the image for analysis.' });
+            setFaceDetectorStatus('ready');
+            URL.revokeObjectURL(img.src);
+        };
     };
 
     const handleGenerate = async (finalPrompt: string) => {
@@ -91,6 +145,22 @@ const VirtualTryOn: React.FC<VirtualTryOnProps> = ({ onNavigate }) => {
         }
     };
 
+    const getUploaderState = () => {
+        switch (faceDetectorStatus) {
+            case 'loading':
+                return { disabled: true, title: t('vto_face_api_loading_models'), subtitle: t('vto_upload_subtext') };
+            case 'checking':
+                return { disabled: true, title: t('vto_face_checking'), subtitle: '...' };
+            case 'ready':
+                return { disabled: false, title: t('vto_upload_cta'), subtitle: t('vto_upload_subtext') };
+            case 'error':
+                 return { disabled: true, title: t('vto_face_api_error_title'), subtitle: t('vto_face_api_error_message') };
+            default:
+                 return { disabled: true, title: '', subtitle: ''};
+        }
+    };
+    const uploaderState = getUploaderState();
+
 
     const renderTabContent = () => {
         // Common UI for image-based tabs
@@ -99,18 +169,24 @@ const VirtualTryOn: React.FC<VirtualTryOnProps> = ({ onNavigate }) => {
                  <div className="vto-image-panel">
                     <div className="vto-image-container">
                         <h3 className="vto-image-header">{t('vto_source_image_title')}</h3>
-                        <div className="vto-image-box" onClick={() => fileInputRef.current?.click()}>
+                        <div className="vto-image-box" onClick={() => !uploaderState.disabled && fileInputRef.current?.click()}>
+                             {faceDetectorStatus === 'checking' && (
+                                <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/60 z-10">
+                                    <div className="w-8 h-8 border-2 border-t-transparent border-[var(--color-accent)] rounded-full animate-spin"></div>
+                                    <p className="mt-2 text-sm text-white">{t('vto_face_checking')}</p>
+                                </div>
+                            )}
                             {sourceImage ? (
                                 <img src={sourceImage} alt={t('vto_source_image_alt')} />
                             ) : (
                                 <div className="vto-image-placeholder">
                                     <Icon id="camera" className="w-12 h-12 text-gray-500 mb-4" />
-                                    <p className="font-bold text-white">{t('vto_upload_cta')}</p>
-                                    <p className="text-sm text-gray-400">{t('vto_upload_subtext')}</p>
+                                    <p className="font-bold text-white">{uploaderState.title}</p>
+                                    <p className="text-sm text-gray-400">{uploaderState.subtitle}</p>
                                 </div>
                             )}
                         </div>
-                        <input type="file" accept="image/png, image/jpeg" ref={fileInputRef} onChange={handleImageUpload} className="hidden" />
+                        <input type="file" accept="image/png, image/jpeg" ref={fileInputRef} onChange={handleImageUpload} className="hidden" disabled={uploaderState.disabled} />
                     </div>
                     <div className="vto-image-container">
                         <h3 className="vto-image-header">{t('vto_generated_image_title')}</h3>
@@ -137,7 +213,24 @@ const VirtualTryOn: React.FC<VirtualTryOnProps> = ({ onNavigate }) => {
                     <div className="vto-controls">
                         <p className="vto-controls-title">{t('vto_hairchanger_title')}</p>
                         <div className="vto-grid">
-                            {hairchangerStyles.map(s => <button key={s.id} className="vto-grid-item" onClick={() => handleGenerate(s.name)} disabled={!sourceImage || isLoading}><img src={s.image} alt={s.name} /><span>{s.name}</span></button>)}
+                            {hairchangerStyles.map(s => (
+                                <button 
+                                    key={s.id} 
+                                    className="vto-grid-item vto-grid-item--animated group" 
+                                    onClick={() => handleGenerate(s.name)} 
+                                    disabled={!sourceImage || isLoading}
+                                >
+                                    <div 
+                                        className="vto-animated-bg"
+                                        style={{ backgroundImage: `url(${s.image})` }}
+                                        aria-hidden="true"
+                                    ></div>
+                                    <div className="vto-animated-content">
+                                        <Icon id="wand" className="w-10 h-10 text-gray-200 group-hover:text-[var(--color-accent)] transition-colors duration-300" />
+                                        <span>{s.name}</span>
+                                    </div>
+                                </button>
+                            ))}
                         </div>
                     </div>
                 </>

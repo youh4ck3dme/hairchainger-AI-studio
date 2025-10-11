@@ -32,6 +32,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <script defer src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api/dist/face-api.min.js"></script>
     <style>
       :root {
         --font-system: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
@@ -413,6 +414,61 @@
           color: white;
       }
       .vto-grid-item:disabled { opacity: 0.5; cursor: not-allowed; }
+
+      /* Improved animated style-picker 'windows' with background image preview */
+      .vto-grid-item--animated {
+          border-width: 1px;
+          border-color: #374151; /* gray-700 */
+          aspect-ratio: 1 / 1;
+      }
+      .vto-grid-item--animated .vto-animated-bg {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          background-size: cover;
+          background-position: center;
+          opacity: 0;
+          transform: scale(1.1);
+          transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+          z-index: 0;
+      }
+      .vto-grid-item--animated:hover:not(:disabled) .vto-animated-bg {
+          opacity: 0.4;
+          transform: scale(1);
+      }
+      .vto-grid-item--animated .vto-animated-content {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 0.75rem;
+          height: 100%;
+          padding: 1rem;
+          transition: opacity 0.3s ease-out;
+          z-index: 2;
+      }
+      .vto-grid-item--animated span {
+          padding: 0;
+          background-color: transparent;
+          font-size: 0.875rem;
+          line-height: 1.25rem;
+          font-weight: 600;
+          text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+      }
+      .vto-grid-item--animated::after {
+          content: '';
+          position: absolute;
+          top: -50%; left: -50%;
+          width: 200%; height: 200%;
+          background-image: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.2), transparent);
+          transform: translateX(-100%) rotate(30deg);
+          transition: transform 0.8s cubic-bezier(0.2, 1, 0.3, 1);
+          z-index: 1;
+      }
+      .vto-grid-item--animated:hover:not(:disabled)::after {
+          transform: translateX(100%) rotate(30deg);
+      }
 
       .vto-grid-sos {
           grid-template-columns: repeat(2, 1fr);
