@@ -51,7 +51,7 @@ const Services: React.FC = () => {
                 }
             }}
             id="services" 
-            className="min-h-screen flex flex-col items-center justify-center py-20"
+            className={`min-h-screen flex flex-col items-center justify-center py-20 transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'}`}
         >
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                 <SectionHeader title={t('servicesTitle')} subtitle={t('servicesSubtitle')} />

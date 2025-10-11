@@ -11,7 +11,7 @@ const SkeletonInstagramPost: React.FC = () => (
 
 const InstagramFeed: React.FC = () => {
     const { t } = useTranslation();
-    const { ref: gridRef, isVisible } = useScrollAnimation<HTMLDivElement>();
+    const { ref, isVisible } = useScrollAnimation<HTMLElement>();
     const [isLoading, setIsLoading] = useState(true);
 
     // Simulated posts
@@ -38,8 +38,9 @@ const InstagramFeed: React.FC = () => {
 
     return (
         <section 
+            ref={ref}
             id="instagram-feed" 
-            className="min-h-screen flex flex-col items-center justify-center py-20"
+            className={`min-h-screen flex flex-col items-center justify-center py-20 transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'}`}
         >
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                 <SectionHeader title={t('instagram_title')} />
@@ -53,7 +54,7 @@ const InstagramFeed: React.FC = () => {
                         {t('instagram_handle')}
                     </a>
                 </div>
-                <div ref={gridRef} className={`instagram-grid stagger-children ${isVisible ? 'is-visible' : ''}`}>
+                <div className={`instagram-grid stagger-children ${isVisible ? 'is-visible' : ''}`}>
                     {isLoading ? (
                         Array.from({ length: 4 }).map((_, index) => <SkeletonInstagramPost key={index} />)
                     ) : (

@@ -13,7 +13,7 @@ interface FeaturedProductsProps {
 
 const FeaturedProducts: React.FC<FeaturedProductsProps> = ({ onNavigate }) => {
     const { t } = useTranslation();
-    const { ref, isVisible } = useScrollAnimation<HTMLDivElement>();
+    const { ref, isVisible } = useScrollAnimation<HTMLElement>();
     const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
@@ -23,12 +23,13 @@ const FeaturedProducts: React.FC<FeaturedProductsProps> = ({ onNavigate }) => {
 
     return (
         <section
+            ref={ref}
             id="featured-products"
-            className="min-h-screen flex flex-col items-center justify-center py-20"
+            className={`min-h-screen flex flex-col items-center justify-center py-20 transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'}`}
         >
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                 <SectionHeader title={t('featuredProducts_title')} subtitle={t('featuredProducts_subtitle')} />
-                <div ref={ref} className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 stagger-children ${isVisible ? 'is-visible' : ''}`}>
+                <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 stagger-children ${isVisible ? 'is-visible' : ''}`}>
                     {isLoading ? (
                         Array.from({ length: 4 }).map((_, index) => <SkeletonProductCard key={index} />)
                     ) : (
