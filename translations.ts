@@ -134,8 +134,8 @@ export const translations: { [lang: string]: TranslationKeys } = {
     vto_face_api_loading_models: 'Načítavam AI modely...',
     vto_face_api_ready: 'Pripravený na analýzu',
     vto_face_checking: 'Analyzujem tvár...',
-    vto_face_not_detected_title: 'Tvár nenájdená',
-    vto_face_not_detected_message: 'Na obrázku sa nepodarilo nájsť tvár. Prosím, nahrajte zreteľný portrét.',
+    vto_face_not_detected_title: 'Tvár sa nepodarilo rozpoznať',
+    vto_face_not_detected_message: 'Pre najlepší výsledok prosím nahrajte jasnú, dobre osvetlenú portrétnu fotku, kde sa pozeráte priamo do kamery.',
     vto_face_api_error_title: 'Chyba pri načítaní',
     vto_face_api_error_message: 'Nepodarilo sa načítať AI model pre detekciu tváre.',
     
@@ -507,8 +507,8 @@ export const translations: { [lang: string]: TranslationKeys } = {
     vto_face_api_loading_models: 'Loading AI models...',
     vto_face_api_ready: 'Ready for analysis',
     vto_face_checking: 'Analyzing face...',
-    vto_face_not_detected_title: 'Face Not Detected',
-    vto_face_not_detected_message: 'Could not detect a face in the image. Please upload a clear portrait.',
+    vto_face_not_detected_title: 'Face Not Recognized',
+    vto_face_not_detected_message: 'For the best results, please upload a clear, well-lit portrait photo where you are looking directly at the camera.',
     vto_face_api_error_title: 'Loading Error',
     vto_face_api_error_message: 'Failed to load the AI model for face detection.',
     
