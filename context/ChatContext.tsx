@@ -11,6 +11,10 @@ interface ChatContextType {
     setIsLoading: (loading: boolean) => void;
     userImageForTryOn: string | null;
     setUserImageForTryOn: (image: string | null) => void;
+    userImageMimeType: string | null;
+    setUserImageMimeType: (mimeType: string | null) => void;
+    stylePromptForTryOn: string | null;
+    setStylePromptForTryOn: (prompt: string | null) => void;
     clearChat: () => void;
 }
 
@@ -31,6 +35,9 @@ export const ChatProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     const [messages, setMessages] = useState<ChatMessage[]>(getInitialMessages);
     const [isLoading, setIsLoading] = useState(false);
     const [userImageForTryOn, setUserImageForTryOn] = useState<string | null>(null);
+    const [userImageMimeType, setUserImageMimeType] = useState<string | null>(null);
+    const [stylePromptForTryOn, setStylePromptForTryOn] = useState<string | null>(null);
+
 
     useEffect(() => {
         try {
@@ -60,11 +67,13 @@ export const ChatProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     const clearChat = useCallback(() => {
         setMessages([]);
         setUserImageForTryOn(null);
+        setUserImageMimeType(null);
+        setStylePromptForTryOn(null);
     }, []);
 
     return (
         <ChatContext.Provider value={{
-            isOpen, setIsOpen, messages, addMessage, updateLastMessage, isLoading, setIsLoading, userImageForTryOn, setUserImageForTryOn, clearChat
+            isOpen, setIsOpen, messages, addMessage, updateLastMessage, isLoading, setIsLoading, userImageForTryOn, setUserImageForTryOn, userImageMimeType, setUserImageMimeType, stylePromptForTryOn, setStylePromptForTryOn, clearChat
         }}>
             {children}
         </ChatContext.Provider>

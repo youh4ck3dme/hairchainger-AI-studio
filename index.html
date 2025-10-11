@@ -37,25 +37,25 @@
       :root {
         --font-system: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
         
-        /* Light Theme Variables */
-        --color-accent: #B8860B; /* DarkGoldenRod for better contrast on light bg */
-        --color-accent-dark: #A4770A;
-        --color-accent-text: #FFFFFF;
-        --color-accent-text-secondary: #B8860B;
-        --color-background: #F9FAFB; /* gray-50 */
+        /* Light Theme Variables - Redesigned for elegance and contrast */
+        --color-accent: #D4AF37; /* Consistent vibrant gold */
+        --color-accent-dark: #b89b31;
+        --color-accent-text: #111827; /* Dark text for high contrast on gold buttons */
+        --color-accent-text-secondary: #B8860B; /* A darker gold for text links */
+        --color-background: #FEFBF6; /* Warm, sophisticated off-white */
         --color-text-primary: #111827; /* gray-900 */
         --color-text-secondary: #374151; /* gray-700 */
         --color-text-tertiary: #6B7280; /* gray-500 */
         --color-text-inverted: #FFFFFF;
-        --color-border-primary: #D1D5DB; /* gray-300 */
-        --color-border-secondary: #E5E7EB; /* gray-200 */
-        --color-card-bg: rgba(255, 255, 255, 0.9);
-        --color-card-border: rgba(0, 0, 0, 0.1);
+        --color-border-primary: #EAE6D9; /* Warmer border color */
+        --color-border-secondary: #F4F1E9;
+        --color-card-bg: rgba(255, 255, 255, 0.75); /* Slightly transparent for depth */
+        --color-card-border: rgba(0, 0, 0, 0.05);
         --color-input-bg: #FFFFFF;
         --color-input-border: #D1D5DB;
-        --color-shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
-        --color-shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
-        --backdrop-blur-amount: 0px;
+        --color-shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.07), 0 4px 6px -4px rgba(0, 0, 0, 0.07);
+        --color-shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.07), 0 8px 10px -6px rgba(0, 0, 0, 0.07);
+        --backdrop-blur-amount: 8px; /* Subtle blur for a premium feel */
         --star-opacity: 0;
       }
 
@@ -65,7 +65,7 @@
         --color-accent-dark: #b89b31;
         --color-accent-text: #000000;
         --color-accent-text-secondary: #D4AF37;
-        --color-background: #0B0B10;
+        --color-background: #02000a;
         --color-text-primary: #FFFFFF;
         --color-text-secondary: #e5e7eb; /* gray-200 */
         --color-text-tertiary: #9ca3af; /* gray-400 */
@@ -99,12 +99,13 @@
         transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
       }
       
-      /* New Pure CSS Animated Starry Sky Background */
-      @keyframes animate-stars {
-          from { transform: translateY(0); }
-          to { transform: translateY(-2000px); }
+      /* New Cinematic Space Background - Van Gogh meets Cosmos */
+      @keyframes nebula-swirl {
+        0% { background-position: 0% 50%, 100% 50%, 50% 0%; }
+        50% { background-position: 50% 100%, 50% 0%, 0% 50%; }
+        100% { background-position: 0% 50%, 100% 50%, 50% 0%; }
       }
-
+      
       #stars-container {
         position: fixed;
         top: 0; left: 0; right: 0; bottom: 0;
@@ -112,47 +113,110 @@
         z-index: -1;
         transition: opacity 0.5s ease-in-out;
         opacity: var(--star-opacity);
-        background: transparent;
+        background-color: #010413; /* Deeper navy blue */
+        background-image: 
+            /* Faint galactic core glow */
+            radial-gradient(ellipse at 50% 50%, rgba(173, 216, 230, 0.05) 0%, transparent 40%),
+            /* Interstellar dust clouds / nebulosity (Van Gogh style) */
+            radial-gradient(ellipse at 20% 30%, rgba(80, 40, 120, 0.3) 0%, transparent 60%),
+            radial-gradient(ellipse at 80% 70%, rgba(40, 80, 130, 0.25) 0%, transparent 55%);
+        background-size: 200% 200%, 150% 150%, 180% 180%;
+        animation: nebula-swirl 120s linear infinite;
         overflow: hidden;
       }
 
-      #stars1, #stars2, #stars3 {
-        position: absolute;
-        top: 0; left: 0;
-        width: 100%;
-        height: 2000px; /* Taller than viewport to allow for animation */
-        background-repeat: repeat;
-        background-position: center;
+      @keyframes twinkle {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.4; }
       }
-      
-      #stars1 {
-        background-image: 
-            radial-gradient(1px 1px at 20px 30px, white, rgba(255,255,255,0)),
-            radial-gradient(1px 1px at 40px 70px, white, rgba(255,255,255,0)),
-            radial-gradient(1px 1px at 90px 40px, #DDD, rgba(255,255,255,0)),
-            radial-gradient(1px 1px at 130px 80px, #FFF, rgba(255,255,255,0)),
-            radial-gradient(1px 1px at 160px 120px, #DDD, rgba(255,255,255,0));
-        background-size: 200px 200px;
-        animation: animate-stars 150s linear infinite;
-      }
-      
-      #stars2 {
-        background-image: 
-            radial-gradient(1.5px 1.5px at 50px 100px, white, rgba(255,255,255,0)),
-            radial-gradient(1.5px 1.5px at 110px 180px, #FFF, rgba(255,255,255,0)),
-            radial-gradient(1.5px 1.5px at 180px 60px, #DDD, rgba(255,255,255,0));
-        background-size: 250px 250px;
-        animation: animate-stars 100s linear infinite;
+      @keyframes twinkle-subtle {
+        0%, 100% { opacity: 0.7; }
+        50% { opacity: 0.2; }
       }
 
-      #stars3 {
-        background-image: 
-            radial-gradient(2px 2px at 10px 200px, white, rgba(255,255,255,0)),
-            radial-gradient(2px 2px at 150px 150px, #FFF, rgba(255,255,255,0)),
-            radial-gradient(2px 2px at 200px 50px, #DDD, rgba(255,255,255,0));
-        background-size: 300px 300px;
-        animation: animate-stars 75s linear infinite;
+      .stars {
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background-repeat: repeat;
+        background-position: center;
+        will-change: transform;
       }
+      
+      #stars1 { /* Farthest, smallest stars */
+        background-image: 
+          radial-gradient(0.5px 0.5px at 20px 30px, #add8e6, transparent), /* lightblue */
+          radial-gradient(0.5px 0.5px at 80px 120px, #e0ffff, transparent), /* lightcyan */
+          radial-gradient(0.8px 0.8px at 150px 70px, white, transparent);
+        background-size: 300px 300px;
+        animation: twinkle-subtle 15s infinite alternate;
+        transform: translate(calc(var(--mouse-x) * -0.01px), calc(var(--mouse-y) * -0.01px));
+      }
+      #stars2 { /* Mid-range stars */
+        background-image: 
+          radial-gradient(1px 1px at 50px 100px, #fff8e7, transparent), /* cosmic latte */
+          radial-gradient(1px 1px at 110px 180px, #add8e6, transparent),
+          radial-gradient(1.2px 1.2px at 180px 60px, #e6e6fa, transparent); /* lavender */
+        background-size: 400px 400px;
+        animation: twinkle 12s infinite alternate;
+        transform: translate(calc(var(--mouse-x) * -0.025px), calc(var(--mouse-y) * -0.025px));
+      }
+      #stars3 { /* Nearest, brightest stars */
+        background-image: 
+          radial-gradient(1.5px 1.5px at 10px 200px, white, transparent), 
+          radial-gradient(1.2px 1.2px at 150px 150px, #ffd700, transparent), /* gold */
+          radial-gradient(1.8px 1.8px at 250px 50px, #e0ffff, transparent);
+        background-size: 500px 500px;
+        animation: twinkle 8s infinite alternate;
+        transform: translate(calc(var(--mouse-x) * -0.05px), calc(var(--mouse-y) * -0.05px));
+      }
+
+      /* Holographic Scanline Effect - More subtle */
+      #stars-container::after {
+        content: '';
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: repeating-linear-gradient(0deg, rgba(100, 150, 255, 0.02), rgba(100, 150, 255, 0.02) 1px, transparent 1px, transparent 4px);
+        opacity: 0.2;
+        pointer-events: none;
+      }
+      
+      /* Cinematic Comets - Slower & more majestic */
+      @keyframes comet-fall {
+        0% { transform: translateX(120vw) translateY(-20vh) rotate(-30deg); opacity: 0; }
+        10% { opacity: 1; }
+        90% { opacity: 1; }
+        100% { transform: translateX(-50vw) translateY(120vh) rotate(-30deg); opacity: 0; }
+      }
+
+      .comet {
+        position: fixed;
+        top: 0; left: 0;
+        width: 4px; height: 4px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(220, 230, 255, 1) 0%, rgba(200, 220, 255, 0) 60%);
+        box-shadow: 0 0 20px 6px rgba(100, 149, 237, 0.4); /* cornflower blue shadow */
+        opacity: 0;
+        animation-name: comet-fall;
+        animation-timing-function: linear;
+        animation-iteration-count: infinite;
+        will-change: transform;
+      }
+      .comet::after {
+        content: '';
+        position: absolute;
+        top: 50%; left: 3px;
+        transform: translateY(-50%);
+        width: 400px;
+        height: 2px;
+        background: linear-gradient(90deg, rgba(100, 149, 237, 0.5) 0%, rgba(100, 149, 237, 0) 100%);
+      }
+
+      .comet-1 { animation-duration: 25s; animation-delay: 5s; top: 20vh; }
+      .comet-2 { animation-duration: 22s; animation-delay: 15s; top: 50vh; transform: scale(0.8); }
+      .comet-3 { animation-duration: 30s; animation-delay: 25s; top: -15vh; transform: scale(1.1); }
+
 
       h1, h2, h3, h4, h5, h6 {
         font-family: inherit; /* Inherit from body */
@@ -313,8 +377,8 @@
         transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
         background-color: var(--color-card-bg);
         border: 1px solid var(--color-card-border);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(var(--backdrop-blur-amount));
+        -webkit-backdrop-filter: blur(var(--backdrop-blur-amount));
       }
       .card:hover {
         transform: translateY(-8px);
@@ -1013,14 +1077,29 @@
 </script>
 </head>
   <body>
-    <!-- Starry Sky Background -->
+    <!-- Cinematic Space Background -->
     <div id="stars-container" aria-hidden="true">
-        <div id="stars1"></div>
-        <div id="stars2"></div>
-        <div id="stars3"></div>
+        <div id="stars1" class="stars"></div>
+        <div id="stars2" class="stars"></div>
+        <div id="stars3" class="stars"></div>
+        <div class="comet comet-1"></div>
+        <div class="comet comet-2"></div>
+        <div class="comet comet-3"></div>
     </div>
 
     <div id="root"></div>
     <script type="module" src="./index.tsx"></script>
+    <script>
+      // Parallax Mouse Move Effect
+      document.addEventListener('mousemove', (e) => {
+        const { clientX, clientY } = e;
+        const { innerWidth, innerHeight } = window;
+        const x = (clientX - innerWidth / 2);
+        const y = (clientY - innerHeight / 2);
+        
+        document.documentElement.style.setProperty('--mouse-x', x);
+        document.documentElement.style.setProperty('--mouse-y', y);
+      });
+    </script>
   </body>
 </html>

@@ -22,16 +22,6 @@ const ThemeSwitcher: React.FC = () => {
         setTheme(theme === 'light' ? 'dark' : 'light');
     };
 
-    // Preload moon icon if starting in light mode, sun if starting in dark
-    useEffect(() => {
-        // This is a simple way to hint to the browser. More complex preloading is possible.
-        const link = document.createElement('link');
-        link.rel = 'preload';
-        link.as = 'image';
-        link.href = theme === 'light' ? '/path/to/moon.svg' : '/path/to/sun.svg'; // Hypothetical paths
-    }, [theme]);
-
-
     return (
         <button
             onClick={toggleTheme}

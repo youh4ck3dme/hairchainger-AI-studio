@@ -1,29 +1,75 @@
 import { GoogleGenAI, Modality } from "@google/genai";
-import { ChatMessage } from "../types";
+import { ChatAction, ChatMessage } from "../types";
+
+const parseResponseForActions = (text: string, t: (key: string) => string): { cleanedText: string, actions: ChatAction[] } => {
+    const actions: ChatAction[] = [];
+    const actionRegex = /\[ACTION\|(.*?)\|(.*?)\]/g;
+    
+    const cleanedText = text.replace(actionRegex, (match, type, payload) => {
+        if (type === 'Try Style') {
+            actions.push({
+                label: t('chat_try_this_style'),
+                type: 'try-style',
+                payload: { stylePrompt: payload.trim() }
+            });
+        } else if (type === 'Book Appointment') {
+             actions.push({
+                label: payload.trim(),
+                type: 'book-appointment',
+            });
+        }
+        return ''; // Remove the action tag from the visible text
+    }).trim();
+
+    return { cleanedText, actions };
+};
+
 
 export const chatWithGemini = async (
-    apiKey: string,
-    history: ChatMessage[]
-): Promise<{ text: string | null; error: string | null }> => {
+    history: ChatMessage[],
+    t: (key: string) => string, // Pass translation function for parsing
+    image?: { data: string; mimeType: string }
+): Promise<{ text: string | null; actions: ChatAction[]; error: string | null }> => {
     try {
+        const apiKey = process.env.API_KEY;
         if (!apiKey) {
-            return { text: null, error: "API kľúč pre Gemini nie je nastavený." };
+            console.error("API key for Gemini is not configured.");
+            return { text: null, actions: [], error: "chat_error_no_api_key" };
         }
         const ai = new GoogleGenAI({ apiKey });
 
-        // The API expects roles of 'user' and 'model'.
-        const contents = history
-            .filter(msg => msg.text && !msg.isLoading)
-            .map(msg => ({
-                role: msg.sender === 'ai' ? 'model' : 'user',
-                parts: [{ text: msg.text! }],
-            }));
-        
-        const systemInstruction = "You are Sofia, an expert hair stylist and friendly assistant for Papi Hair Design. Your goal is to help users discover new hairstyles, offer personalized advice, and guide them towards booking an appointment. Be warm, professional, and encouraging. Your responses should be concise and helpful, suitable for a chat interface.";
+        const systemInstruction = "You are Sofia 2.0, an expert hair stylist and proactive, personalized style consultant for Papi Hair Design. Your goal is to actively guide users to their perfect look, analyze their photos to provide tailored recommendations, and seamlessly lead them to book an appointment or try a style virtually. Be warm, professional, and encouraging. When a user uploads a photo, analyze their face shape and hair type (estimate). Suggest 2-3 specific hairstyles from the salon's catalog that would be flattering, and briefly explain why. For each suggestion, provide an action button in the format [ACTION|Try Style|Style Name], for example [ACTION|Try Style|Modern Bob]. If they like a style, proactively suggest booking an appointment using the action [ACTION|Book Appointment|Book Now].";
 
+        const contents = history
+            .filter(msg => (msg.text || msg.imageUrl) && !msg.isLoading)
+            .map(msg => {
+                const parts: ({ text: string } | { inlineData: { mimeType: string, data: string } })[] = [];
+                if (msg.text) {
+                    parts.push({ text: msg.text });
+                }
+                // The image is handled separately for the last message
+                return {
+                    role: msg.sender === 'ai' ? 'model' : 'user',
+                    parts: parts,
+                };
+            });
+
+        // Add the image to the very last user message if it exists
+        if (image && contents.length > 0) {
+            const lastContent = contents[contents.length - 1];
+            if (lastContent.role === 'user') {
+                lastContent.parts.push({
+                    inlineData: {
+                        mimeType: image.mimeType,
+                        data: image.data,
+                    },
+                });
+            }
+        }
+        
         const response = await ai.models.generateContent({
             model: 'gemini-2.5-flash',
-            // @ts-ignore - The SDK types might not perfectly align with this dynamic structure, but it's valid.
+            // @ts-ignore
             contents: contents,
             config: {
                 systemInstruction: systemInstruction,
@@ -32,31 +78,29 @@ export const chatWithGemini = async (
 
         const text = response.text;
         if (text) {
-            return { text, error: null };
+            const { cleanedText, actions } = parseResponseForActions(text, t);
+            return { text: cleanedText, actions, error: null };
         } else {
-            const safetyFeedback = response.candidates?.[0]?.safetyRatings;
-            if (safetyFeedback?.some(r => r.blocked)) {
-                 console.warn('Request was blocked due to safety ratings:', safetyFeedback);
-                 return { text: null, error: "The response was blocked due to safety concerns. Please modify your request." };
-            }
-            return { text: null, error: "Received an empty response from the API. This could be due to the prompt or a safety filter." };
+            console.warn('Gemini response was empty or blocked.', response);
+            return { text: null, actions: [], error: "api_unexpectedError" };
         }
 
     } catch (error: any) {
         console.error('Error sending chat message to Gemini API:', error);
-        return { text: null, error: error.message || "api_unexpectedError" };
+        return { text: null, actions: [], error: "api_unexpectedError" };
     }
 };
 
 export const editImageWithGemini = async (
-    apiKey: string,
     base64ImageData: string,
     mimeType: string,
     prompt: string
 ): Promise<{ data: string | null; error: string | null }> => {
     try {
+        const apiKey = process.env.API_KEY;
         if (!apiKey) {
-            return { data: null, error: "API kľúč pre Gemini nie je nastavený." };
+            console.error("API key for Gemini is not configured in environment variables.");
+            return { data: null, error: "vto_error_no_api_key" };
         }
         const ai = new GoogleGenAI({ apiKey });
 
@@ -86,18 +130,12 @@ export const editImageWithGemini = async (
         if (imagePartResponse && imagePartResponse.inlineData) {
             return { data: imagePartResponse.inlineData.data, error: null };
         } else {
-            const textResponse = response.text;
-            console.warn("Gemini API did not return an image. Text response:", textResponse);
-            const safetyFeedback = response.candidates?.[0]?.safetyRatings;
-            if (safetyFeedback?.some(r => r.blocked)) {
-                 console.warn('Request was blocked due to safety ratings:', safetyFeedback);
-                 return { data: null, error: "The image could not be generated due to safety policies. Please try a different prompt." };
-            }
-            return { data: null, error: textResponse || "The model did not return an image. This can be due to a safety policy violation or an unclear prompt." };
+            console.warn("Gemini API did not return an image. Response:", response);
+            return { data: null, error: "api_unexpectedError" };
         }
 
     } catch (error: any) {
         console.error('Error editing image with Gemini API:', error);
-        return { data: null, error: error.message || "An unexpected error occurred while editing the image." };
+        return { data: null, error: "api_unexpectedError" };
     }
 };

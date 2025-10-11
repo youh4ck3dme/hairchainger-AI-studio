@@ -1,12 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useChat } from '../context/ChatContext';
 import { useTranslation } from '../hooks/useTranslation';
-import { useAdminSettings } from '../context/AdminSettingsContext';
 import { useNotification } from '../hooks/useNotification';
-import { ChatMessage } from '../types';
+import { ChatAction, ChatMessage } from '../types';
 import { Icon } from './Icons';
 import { chatWithGemini } from '../services/geminiService';
-import { chatWithOpenAI } from '../services/openaiService';
 import { NavigationIntent } from '../App';
 
 interface ChatAssistantProps {
@@ -15,12 +13,18 @@ interface ChatAssistantProps {
 
 const ChatAssistant: React.FC<ChatAssistantProps> = ({ onNavigate }) => {
     const { t } = useTranslation();
-    const { isOpen, setIsOpen, messages, addMessage, updateLastMessage, isLoading, setIsLoading, clearChat } = useChat();
-    const { settings } = useAdminSettings();
-    const { addNotification } = useNotification();
+    const { 
+        isOpen, setIsOpen, messages, addMessage, updateLastMessage, 
+        isLoading, setIsLoading, clearChat,
+        setUserImageForTryOn, setUserImageMimeType, setStylePromptForTryOn
+    } = useChat();
+    
     const [inputValue, setInputValue] = useState('');
+    const [imagePreview, setImagePreview] = useState<{ data: string, mimeType: string } | null>(null);
+
     const messagesEndRef = useRef<HTMLDivElement>(null);
     const inputRef = useRef<HTMLInputElement>(null);
+    const fileInputRef = useRef<HTMLInputElement>(null);
 
     useEffect(() => {
         messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -28,68 +32,74 @@ const ChatAssistant: React.FC<ChatAssistantProps> = ({ onNavigate }) => {
 
     useEffect(() => {
         if (isOpen) {
-            setTimeout(() => inputRef.current?.focus(), 300); // Allow for transition
+            setTimeout(() => inputRef.current?.focus(), 300);
         }
     }, [isOpen]);
+
+    const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+        const file = event.target.files?.[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const dataUrl = e.target?.result as string;
+                setImagePreview({ data: dataUrl, mimeType: file.type });
+            };
+            reader.readAsDataURL(file);
+        }
+    };
 
     const handleSendMessage = async (e: React.FormEvent) => {
         e.preventDefault();
         const trimmedInput = inputValue.trim();
-        if (!trimmedInput || isLoading) return;
+        if ((!trimmedInput && !imagePreview) || isLoading) return;
 
-        addMessage({ sender: 'user', text: trimmedInput });
+        const userMessage: Omit<ChatMessage, 'id'> = { sender: 'user' };
+        if (trimmedInput) userMessage.text = trimmedInput;
+        if (imagePreview) userMessage.imageUrl = imagePreview.data;
+        
+        addMessage(userMessage);
+        
+        const textToSend = trimmedInput || (imagePreview ? t('chat_initial_photo_prompt') : '');
+
         setInputValue('');
+        const imageToSend = imagePreview;
+        setImagePreview(null);
         setIsLoading(true);
         addMessage({ sender: 'ai', isLoading: true });
-
-        const provider = settings.chatProvider;
-        const apiKey = provider === 'gemini' ? settings.geminiApiKey : settings.openaiApiKey;
         
-        if (!apiKey) {
-            updateLastMessage({ text: t('chat_error_no_api_key'), isLoading: false });
-            setIsLoading(false);
-            return;
-        }
+        const history: ChatMessage[] = [...messages, {id: '', sender: 'user', text: textToSend, imageUrl: imageToSend?.data }];
         
-        // FIX: Explicitly type the history array to ensure all its elements, including the new user message,
-        // conform to the ChatMessage interface. This prevents TypeScript from widening the type of the 'sender' property to a generic 'string'.
-        const history: ChatMessage[] = [...messages, {id: '', sender: 'user', text: trimmedInput}];
-        
-        let result;
-        if (provider === 'gemini') {
-            result = await chatWithGemini(apiKey, history);
-        } else {
-            result = await chatWithOpenAI(apiKey, history);
-        }
+        const base64Data = imageToSend?.data.split(',')[1];
+        const result = await chatWithGemini(
+            history,
+            t,
+            imageToSend ? { data: base64Data!, mimeType: imageToSend.mimeType } : undefined
+        );
 
         if (result.text) {
-            updateLastMessage({ text: result.text, isLoading: false });
+            updateLastMessage({ text: result.text, actions: result.actions, isLoading: false });
         } else {
             updateLastMessage({ text: t(result.error || 'api_unexpectedError'), isLoading: false });
         }
         setIsLoading(false);
     };
 
-    const handleActionClick = (action: ChatMessage['actions'][0]) => {
+    const handleActionClick = (action: ChatAction) => {
         if (action.type === 'book-appointment') {
             onNavigate({ view: 'booking' });
             setIsOpen(false);
-        } else if (action.type === 'try-style') {
-            addNotification({type: 'info', title: 'Coming Soon!', message: 'This feature is under development.'});
+        } else if (action.type === 'try-style' && action.payload?.stylePrompt) {
+            const userImage = messages.find(m => m.sender === 'user' && m.imageUrl)?.imageUrl;
+            if (userImage) {
+                const mimeType = userImage.substring(userImage.indexOf(':') + 1, userImage.indexOf(';'));
+                setUserImageForTryOn(userImage);
+                setUserImageMimeType(mimeType);
+                setStylePromptForTryOn(action.payload.stylePrompt);
+                onNavigate({ view: 'main', sectionId: 'virtual-try-on' });
+                setIsOpen(false);
+            }
         }
     };
-    
-    if (!isOpen) {
-        return (
-            <button
-                onClick={() => setIsOpen(true)}
-                className="chat-bubble"
-                aria-label={t('chat_open')}
-            >
-                <Icon id="message-circle" className="w-8 h-8 text-black" />
-            </button>
-        );
-    }
     
     const ChatWindow = () => (
          <div className={`chat-window ${!isOpen ? 'hidden' : ''}`} role="dialog" aria-modal="true" aria-labelledby="chat-title">
@@ -118,7 +128,10 @@ const ChatAssistant: React.FC<ChatAssistantProps> = ({ onNavigate }) => {
                                     <span className="h-1.5 w-1.5 bg-current rounded-full animate-bounce"></span>
                                 </div>
                             ) : (
-                                <p>{msg.text}</p>
+                                <>
+                                    {msg.imageUrl && <img src={msg.imageUrl} alt="User upload" className="rounded-lg mb-2" />}
+                                    {msg.text && <p>{msg.text}</p>}
+                                </>
                             )}
                             {msg.actions && (
                                 <div className="chat-message-actions">
@@ -133,7 +146,19 @@ const ChatAssistant: React.FC<ChatAssistantProps> = ({ onNavigate }) => {
                 <div ref={messagesEndRef} />
             </div>
             <div className="chat-input-area">
+                {imagePreview && (
+                    <div className="p-2 relative">
+                        <img src={imagePreview.data} alt="Preview" className="h-16 w-16 object-cover rounded-md" />
+                        <button onClick={() => setImagePreview(null)} className="absolute top-0 right-0 bg-black/50 text-white rounded-full p-0.5">
+                            <Icon id="close" className="w-4 h-4" />
+                        </button>
+                    </div>
+                )}
                 <form onSubmit={handleSendMessage} className="chat-input-wrapper">
+                     <button type="button" onClick={() => fileInputRef.current?.click()} className="chat-input-btn" aria-label={t('chat_upload_photo')}>
+                        <Icon id="image" className="w-5 h-5" />
+                     </button>
+                     <input type="file" ref={fileInputRef} onChange={handleFileChange} accept="image/png, image/jpeg" className="hidden" />
                      <input
                         ref={inputRef}
                         type="text"
@@ -143,14 +168,13 @@ const ChatAssistant: React.FC<ChatAssistantProps> = ({ onNavigate }) => {
                         className="chat-input"
                         disabled={isLoading}
                     />
-                    <button type="submit" className="chat-input-btn" disabled={isLoading || !inputValue.trim()} aria-label="Send message">
+                    <button type="submit" className="chat-input-btn" disabled={isLoading || (!inputValue.trim() && !imagePreview)} aria-label="Send message">
                         {isLoading ? <Icon id="loader" className="w-5 h-5 animate-spin" /> : <Icon id="send" className="w-5 h-5" />}
                     </button>
                 </form>
             </div>
         </div>
     );
-
 
     return (
         <>
@@ -165,6 +189,5 @@ const ChatAssistant: React.FC<ChatAssistantProps> = ({ onNavigate }) => {
         </>
     );
 };
-
 
 export default ChatAssistant;

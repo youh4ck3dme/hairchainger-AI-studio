@@ -1,17 +1,16 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { useTranslation } from '../hooks/useTranslation';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import { NavigationIntent } from '../App';
 import SectionHeader from './SectionHeader';
 import { Icon } from './Icons';
 import { inspirationPromptsData, alterEgoPromptsData, sosScenariosData, hairchangerStyles } from '../constants';
-import { useAdminSettings } from '../context/AdminSettingsContext';
 import { useNotification } from '../hooks/useNotification';
 import { useAuth } from '../context/AuthContext';
 import { useSavedLooks } from '../context/SavedLooksContext';
 import { editImageWithGemini } from '../services/geminiService';
-import { editImageWithOpenAI } from '../services/openaiService';
 import ARHairTryOn from './ARHairTryOn';
+import { useChat } from '../context/ChatContext';
 
 declare const faceapi: any;
 
@@ -26,10 +25,11 @@ type FaceDetectorStatus = 'loading' | 'ready' | 'checking' | 'error';
 const VirtualTryOn: React.FC<VirtualTryOnProps> = ({ onNavigate }) => {
     const { t } = useTranslation();
     const { ref, isVisible } = useScrollAnimation<HTMLElement>();
-    const { settings } = useAdminSettings();
     const { addNotification } = useNotification();
     const { isAuthenticated } = useAuth();
     const { saveLook } = useSavedLooks();
+    const { userImageForTryOn, setUserImageForTryOn, userImageMimeType, setUserImageMimeType, stylePromptForTryOn, setStylePromptForTryOn } = useChat();
+
     
     const [activeTab, setActiveTab] = useState<VtoTab>('hairchanger');
     const [sourceImage, setSourceImage] = useState<string | null>(null);
@@ -40,6 +40,41 @@ const VirtualTryOn: React.FC<VirtualTryOnProps> = ({ onNavigate }) => {
     const fileInputRef = useRef<HTMLInputElement>(null);
 
     const [faceDetectorStatus, setFaceDetectorStatus] = useState<FaceDetectorStatus>('loading');
+
+    const handleGenerate = useCallback(async (finalPrompt: string) => {
+        if (!sourceImage || !finalPrompt) {
+            addNotification({ type: 'error', title: t('vto_error_title'), message: t('vto_error_no_image_prompt') });
+            return;
+        }
+
+        setIsLoading(true);
+        setGeneratedImage(null);
+
+        const base64Data = sourceImage.split(',')[1];
+        const result = await editImageWithGemini(base64Data, sourceImageType!, finalPrompt);
+        
+        if (result.data) {
+            setGeneratedImage(`data:image/jpeg;base64,${result.data}`);
+             addNotification({ type: 'success', title: t('vto_success_title'), message: t('vto_success_message') });
+        } else {
+            addNotification({ type: 'error', title: t('vto_error_title'), message: t(result.error || 'api_unexpectedError') });
+        }
+
+        setIsLoading(false);
+    }, [sourceImage, sourceImageType, addNotification, t]);
+
+    useEffect(() => {
+        if (userImageForTryOn && stylePromptForTryOn && userImageMimeType) {
+            setSourceImage(userImageForTryOn);
+            setSourceImageType(userImageMimeType);
+            handleGenerate(stylePromptForTryOn);
+            
+            // Clean up context state
+            setUserImageForTryOn(null);
+            setUserImageMimeType(null);
+            setStylePromptForTryOn(null);
+        }
+    }, [userImageForTryOn, stylePromptForTryOn, userImageMimeType, handleGenerate, setUserImageForTryOn, setUserImageMimeType, setStylePromptForTryOn]);
 
     useEffect(() => {
         const loadModels = async () => {
@@ -100,42 +135,6 @@ const VirtualTryOn: React.FC<VirtualTryOnProps> = ({ onNavigate }) => {
             setFaceDetectorStatus('ready');
             URL.revokeObjectURL(img.src);
         };
-    };
-
-    const handleGenerate = async (finalPrompt: string) => {
-        if (!sourceImage || !finalPrompt) {
-            addNotification({ type: 'error', title: t('vto_error_title'), message: t('vto_error_no_image_prompt') });
-            return;
-        }
-
-        const provider = settings.virtualTryOnProvider;
-        const apiKey = provider === 'gemini' ? settings.geminiApiKey : settings.openaiApiKey;
-
-        if (!apiKey) {
-             addNotification({ type: 'error', title: t('vto_error_title'), message: t('vto_error_no_api_key').replace('{provider}', provider) });
-             return;
-        }
-
-        setIsLoading(true);
-        setGeneratedImage(null);
-
-        const base64Data = sourceImage.split(',')[1];
-        let result;
-
-        if (provider === 'gemini') {
-            result = await editImageWithGemini(apiKey, base64Data, sourceImageType!, finalPrompt);
-        } else {
-            result = await editImageWithOpenAI(apiKey, base64Data, finalPrompt);
-        }
-        
-        if (result.data) {
-            setGeneratedImage(`data:image/jpeg;base64,${result.data}`);
-             addNotification({ type: 'success', title: t('vto_success_title'), message: t('vto_success_message') });
-        } else {
-            addNotification({ type: 'error', title: t('vto_error_title'), message: t(result.error || 'api_unexpectedError') });
-        }
-
-        setIsLoading(false);
     };
     
     const handleSaveLook = () => {

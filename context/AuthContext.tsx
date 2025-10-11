@@ -2,9 +2,7 @@ import React, { createContext, useState, useContext, ReactNode, useEffect } from
 
 interface AuthContextType {
     isAuthenticated: boolean;
-    isAdmin: boolean;
     login: () => void;
-    loginAdmin: () => void;
     logout: () => void;
 }
 
@@ -19,14 +17,6 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         }
     });
 
-    const [isAdmin, setIsAdmin] = useState<boolean>(() => {
-        try {
-            return window.localStorage.getItem('papi_auth_admin') === 'true';
-        } catch {
-            return false;
-        }
-    });
-
     useEffect(() => {
         try {
             window.localStorage.setItem('papi_auth_user', String(isAuthenticated));
@@ -35,23 +25,13 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         }
     }, [isAuthenticated]);
 
-    useEffect(() => {
-        try {
-            window.localStorage.setItem('papi_auth_admin', String(isAdmin));
-        } catch (error) {
-            console.warn('Could not save admin auth state to localStorage', error);
-        }
-    }, [isAdmin]);
-
     const login = () => setIsAuthenticated(true);
-    const loginAdmin = () => setIsAdmin(true);
     const logout = () => {
         setIsAuthenticated(false);
-        setIsAdmin(false);
     };
 
     return (
-        <AuthContext.Provider value={{ isAuthenticated, isAdmin, login, loginAdmin, logout }}>
+        <AuthContext.Provider value={{ isAuthenticated, login, logout }}>
             {children}
         </AuthContext.Provider>
     );

@@ -1,4 +1,4 @@
-
+// FIX: Removed self-import of types which was causing a conflict with local declarations.
 
 export interface TeamMember {
   id: string;
@@ -41,21 +41,16 @@ export interface Purchase {
 export interface ChatAction {
   label: string;
   type: 'try-style' | 'book-appointment';
-  payload?: any;
+  payload?: {
+    stylePrompt?: string;
+  };
 }
 
 export interface ChatMessage {
-  id: string;
+  id:string;
   sender: 'user' | 'ai';
   text?: string;
   imageUrl?: string;
   actions?: ChatAction[];
   isLoading?: boolean;
-}
-
-export interface AdminSettings {
-  geminiApiKey: string | null;
-  openaiApiKey: string | null;
-  virtualTryOnProvider: 'gemini' | 'openai';
-  chatProvider: 'gemini' | 'openai';
 }

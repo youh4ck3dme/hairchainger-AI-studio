@@ -21,8 +21,6 @@ import Cart from './components/Cart';
 import FeaturedProducts from './components/FeaturedProducts';
 import Profile from './components/Profile';
 import ChatAssistant from './components/ChatAssistant';
-import AdminLogin from './components/AdminLogin';
-import AdminPanel from './components/AdminPanel';
 
 
 // Import contexts
@@ -30,10 +28,9 @@ import { LanguageProvider } from './context/LanguageContext';
 import { NotificationProvider } from './context/NotificationContext';
 import { NotificationContainer } from './components/NotificationContainer';
 import { CartProvider } from './context/CartContext';
-import { AuthProvider, useAuth } from './context/AuthContext';
+import { AuthProvider } from './context/AuthContext';
 import { SavedLooksProvider } from './context/SavedLooksContext';
 import { ChatProvider } from './context/ChatContext';
-import { AdminSettingsProvider } from './context/AdminSettingsContext';
 import { ThemeProvider } from './context/ThemeContext';
 
 export type NavigationIntent =
@@ -43,12 +40,9 @@ export type NavigationIntent =
     | { view: 'booking' }
     | { view: 'shop' }
     | { view: 'profile' }
-    | { view: 'blogPost'; postId: string }
-    | { view: 'admin' };
+    | { view: 'blogPost'; postId: string };
 
 const AppContent: React.FC = () => {
-    const { isAdmin } = useAuth();
-
     // Helper to get the current view from the URL hash
     const getIntentFromHash = (): NavigationIntent => {
         const hash = window.location.hash.slice(1); // Remove '#'
@@ -58,7 +52,6 @@ const AppContent: React.FC = () => {
             case 'booking': return { view: 'booking' };
             case 'shop': return { view: 'shop' };
             case 'profile': return { view: 'profile' };
-            case 'admin': return { view: 'admin' };
             default: return { view: 'main' };
         }
     };
@@ -155,16 +148,6 @@ const AppContent: React.FC = () => {
         }
     };
 
-    if (navigationIntent.view === 'admin') {
-        return (
-            <div className="min-h-screen">
-                <ProgressBar isLoading={isLoading} />
-                {isAdmin ? <AdminPanel /> : <AdminLogin />}
-                <NotificationContainer />
-            </div>
-        );
-    }
-
     return renderMainApp();
 };
 
@@ -176,13 +159,11 @@ const App: React.FC = () => {
                 <NotificationProvider>
                     <CartProvider>
                         <AuthProvider>
-                            <AdminSettingsProvider>
-                                <SavedLooksProvider>
-                                    <ChatProvider>
-                                        <AppContent />
-                                    </ChatProvider>
-                                </SavedLooksProvider>
-                            </AdminSettingsProvider>
+                            <SavedLooksProvider>
+                                <ChatProvider>
+                                    <AppContent />
+                                </ChatProvider>
+                            </SavedLooksProvider>
                         </AuthProvider>
                     </CartProvider>
                 </NotificationProvider>

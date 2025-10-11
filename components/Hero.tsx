@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from '../hooks/useTranslation';
-import ThreeDBackground from './ThreeDBackground';
 import { siteConfig } from '../config/siteConfig';
 import { NavigationIntent } from '../App';
 
@@ -21,15 +20,9 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
     return (
         <section
             id="home"
-            className="relative h-screen flex flex-col items-center justify-center"
+            className="relative h-screen flex flex-col items-center justify-center text-white"
         >
-            <div 
-                className="absolute top-0 left-0 w-full h-full z-0 opacity-40"
-                aria-hidden="true"
-            >
-                <ThreeDBackground particleCount={8000} />
-            </div>
-
+            {/* Background elements are now handled globally in index.html for cinematic effect */}
             <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="max-w-4xl mx-auto">
                     <div className={`text-center stagger-children ${isVisible ? 'is-visible' : ''}`}>
