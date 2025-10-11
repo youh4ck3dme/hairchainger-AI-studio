@@ -40,13 +40,13 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
                          </p>
                         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                             <button
-                                onClick={() => window.open(siteConfig.links.booking, '_blank')}
+                                onClick={() => onNavigate({ view: 'booking' })}
                                 className="btn-primary text-base w-full sm:w-auto"
                             >
                                 {t('heroButton')}
                             </button>
                             <button
-                                onClick={() => window.open(siteConfig.links.eshop, '_blank')}
+                                onClick={() => onNavigate({ view: 'shop' })}
                                 className="btn-secondary text-base w-full sm:w-auto"
                             >
                                 {t('heroButtonSecondary')}

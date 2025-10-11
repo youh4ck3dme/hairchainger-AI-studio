@@ -365,8 +365,10 @@ export const translations: { [lang: string]: TranslationKeys } = {
     profile_vip_pointsToNext: 'bodov do ďalšej úrovne',
     profile_vip_benefits_title: 'Vaše výhody',
     profile_notification_haircut: 'Je čas na osvieženie vášho strihu! Od vašej poslednej návštevy ubehlo 6 týždňov.',
-    profile_notification_product: 'Zdá sa, že vám dochádza váš obľúbený šampón. Chcete si ho doplniť?',
+    profile_notification_product: 'Zdá sa, že vám dochádza váš obľúbený produkt: {productName}. Chcete si ho doplniť?',
     profile_notification_cta: 'Kliknite pre akciu',
+    profile_no_notifications: 'Nemáte žiadne nové notifikácie.',
+    profile_notification_dismiss: 'Zavrieť notifikáciu',
     
     // Chat Assistant
     chat_open: 'Otvoriť chat asistenta',
@@ -382,6 +384,24 @@ export const translations: { [lang: string]: TranslationKeys } = {
     chat_try_this_style: 'Vyskúšať tento štýl',
     chat_recommendation_intro: 'Na základe vašej fotky si myslím, že by vám mohli pristať tieto štýly:',
 
+    // Checkout
+    checkout_title: 'Pokladňa',
+    checkout_subtitle: 'Už len pár krokov k dokončeniu vašej objednávky.',
+    checkout_shipping_title: 'Doručovacie údaje',
+    checkout_summary_title: 'Súhrn objednávky',
+    checkout_form_name: 'Celé meno',
+    checkout_form_email: 'E-mail',
+    checkout_form_address: 'Adresa',
+    checkout_form_city: 'Mesto',
+    checkout_form_zip: 'PSČ',
+    checkout_total: 'Celkom k úhrade',
+    checkout_place_order: 'Odoslať objednávku',
+    checkout_processing: 'Spracúva sa...',
+    checkout_return_to_shop: 'Späť do obchodu',
+    checkout_error_title: 'Chýbajúce údaje',
+    checkout_error_message: 'Prosím, vyplňte všetky povinné polia.',
+    checkout_success_title: 'Objednávka prijatá!',
+    checkout_success_message: 'Ďakujeme za váš nákup. Potvrdenie sme vám zaslali na e-mail.',
   },
   en: {
     // Nav
@@ -743,8 +763,10 @@ export const translations: { [lang: string]: TranslationKeys } = {
     profile_vip_pointsToNext: 'points to next level',
     profile_vip_benefits_title: 'Your benefits',
     profile_notification_haircut: 'It\'s time to refresh your haircut! It has been 6 weeks since your last visit.',
-    profile_notification_product: 'It seems you are running low on your favorite shampoo. Would you like to restock?',
+    profile_notification_product: 'It seems you are running low on your favorite product: {productName}. Would you like to restock?',
     profile_notification_cta: 'Click for action',
+    profile_no_notifications: 'You have no new notifications.',
+    profile_notification_dismiss: 'Dismiss notification',
     
     // Chat Assistant
     chat_open: 'Open chat assistant',
@@ -759,5 +781,24 @@ export const translations: { [lang: string]: TranslationKeys } = {
     chat_initial_photo_prompt: 'Here is my photo. What hairstyles would you recommend for me?',
     chat_try_this_style: 'Try this style',
     chat_recommendation_intro: 'Based on your photo, I think these styles could suit you:',
+    
+    // Checkout
+    checkout_title: 'Checkout',
+    checkout_subtitle: 'Just a few more steps to complete your order.',
+    checkout_shipping_title: 'Shipping Details',
+    checkout_summary_title: 'Order Summary',
+    checkout_form_name: 'Full Name',
+    checkout_form_email: 'Email',
+    checkout_form_address: 'Address',
+    checkout_form_city: 'City',
+    checkout_form_zip: 'ZIP Code',
+    checkout_total: 'Total',
+    checkout_place_order: 'Place Order',
+    checkout_processing: 'Processing...',
+    checkout_return_to_shop: 'Return to Shop',
+    checkout_error_title: 'Missing Information',
+    checkout_error_message: 'Please fill out all required fields.',
+    checkout_success_title: 'Order Successful!',
+    checkout_success_message: 'Thank you for your purchase. A confirmation has been sent to your email.',
   },
 };

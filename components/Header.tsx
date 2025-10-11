@@ -7,36 +7,13 @@ import { Icon } from './Icons';
 import { useAuth } from '../context/AuthContext';
 import { useNotification } from '../hooks/useNotification';
 import Logo from './Logo';
-import { useTheme } from '../context/ThemeContext';
+import { useCart } from '../context/CartContext';
 
 interface HeaderProps {
     onNavigate: (intent: NavigationIntent) => void;
     isMenuOpen: boolean;
     setIsMenuOpen: (isOpen: boolean) => void;
 }
-
-const ThemeSwitcher: React.FC = () => {
-    const { theme, setTheme } = useTheme();
-
-    const toggleTheme = () => {
-        setTheme(theme === 'light' ? 'dark' : 'light');
-    };
-
-    return (
-        <button
-            onClick={toggleTheme}
-            className="text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
-            aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
-        >
-            {theme === 'light' ? (
-                 <Icon id="moon" className="w-6 h-6" />
-            ) : (
-                <Icon id="sun" className="w-6 h-6" />
-            )}
-        </button>
-    );
-};
-
 
 const LanguageSwitcher: React.FC = () => {
     const { language, setLanguage } = useLanguage();
@@ -46,29 +23,34 @@ const LanguageSwitcher: React.FC = () => {
         setLanguage(newLang);
     };
 
+    const targetLanguage = language === 'sk' ? 'English' : 'Slovak';
+    const targetLangCode = language === 'sk' ? 'EN' : 'SK';
+
     return (
         <button
             onClick={toggleLanguage}
             className="flex items-center gap-2 text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
-            aria-label={`Change language, current is ${language === 'sk' ? 'Slovak' : 'English'}`}
+            aria-label={`Change language to ${targetLanguage}`}
         >
             <Icon id="globe" className="w-5 h-5" />
-            <span className="font-bold text-sm uppercase tracking-wider">
-                <span className={language === 'en' ? 'text-gray-900 dark:text-white' : 'text-gray-500 hover:text-gray-700 dark:hover:text-gray-300'}>EN</span>
-                <span className="text-gray-400 dark:text-gray-600 mx-0.5">/</span>
-                <span className={language === 'sk' ? 'text-gray-900 dark:text-white' : 'text-gray-500 hover:text-gray-700 dark:hover:text-gray-300'}>SK</span>
+            <span className="font-bold text-sm uppercase tracking-wider text-gray-900 dark:text-white">
+                {targetLangCode}
             </span>
         </button>
     );
 };
 
+
 const Header: React.FC<HeaderProps> = ({ onNavigate, isMenuOpen, setIsMenuOpen }) => {
     const { t } = useTranslation();
     const { isAuthenticated, login } = useAuth();
     const { addNotification } = useNotification();
+    const { cartCount, setIsCartOpen } = useCart();
     const [scrolled, setScrolled] = useState(false);
+    const [isBadgeAnimating, setIsBadgeAnimating] = useState(false);
     const menuButtonRef = useRef<HTMLButtonElement>(null);
     const prevIsMenuOpenRef = useRef(isMenuOpen);
+    const prevCartCountRef = useRef(cartCount);
 
     useEffect(() => {
         const handleScroll = () => {
@@ -77,6 +59,15 @@ const Header: React.FC<HeaderProps> = ({ onNavigate, isMenuOpen, setIsMenuOpen }
         window.addEventListener('scroll', handleScroll);
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
+
+     useEffect(() => {
+        if (cartCount > prevCartCountRef.current) {
+            setIsBadgeAnimating(true);
+            const timer = setTimeout(() => setIsBadgeAnimating(false), 300);
+            return () => clearTimeout(timer);
+        }
+        prevCartCountRef.current = cartCount;
+    }, [cartCount]);
     
     useEffect(() => {
         if (!isMenuOpen) return;
@@ -125,7 +116,7 @@ const Header: React.FC<HeaderProps> = ({ onNavigate, isMenuOpen, setIsMenuOpen }
 
     const navLinks: { label: string; intent?: NavigationIntent; href?: string }[] = [
         { label: t('navServices'), intent: { view: 'main', sectionId: 'services' } },
-        { label: t('navEshop'), href: siteConfig.links.booking },
+        { label: t('navEshop'), intent: { view: 'shop' } },
         { label: t('navVirtualTryOn'), intent: { view: 'main', sectionId: 'virtual-try-on' } },
         { label: t('navBlog'), intent: { view: 'main', sectionId: 'blog' } },
         { label: t('navBooking'), intent: { view: 'booking' } },
@@ -206,10 +197,17 @@ const Header: React.FC<HeaderProps> = ({ onNavigate, isMenuOpen, setIsMenuOpen }
                         >
                              <Logo alt="Papi Hair Design Icon" className="header-logo-right-img" />
                         </a>
+                         <button onClick={() => setIsCartOpen(true)} className="relative text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors" aria-label={`View cart, ${cartCount} items`}>
+                            <Icon id="shopping-cart" className="w-6 h-6" />
+                            {cartCount > 0 && (
+                                <span className={`cart-badge ${isBadgeAnimating ? 'badge-pop-animation' : ''}`}>
+                                    {cartCount}
+                                </span>
+                            )}
+                        </button>
                          <button onClick={handleProfileClick} className="text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors" aria-label={isAuthenticated ? t('profile_button_aria_view') : t('profile_button_aria_login')}>
                              <Icon id="user" className="w-6 h-6" />
                          </button>
-                         <ThemeSwitcher />
                          <LanguageSwitcher />
                          
                         <div className="md:hidden">

@@ -1,3 +1,5 @@
+
+
 import React, { useState, useEffect } from 'react';
 
 // Import all components
@@ -21,6 +23,8 @@ import Cart from './components/Cart';
 import FeaturedProducts from './components/FeaturedProducts';
 import Profile from './components/Profile';
 import ChatAssistant from './components/ChatAssistant';
+import Checkout from './components/Checkout';
+import Starfield from './components/Starfield';
 
 
 // Import contexts
@@ -32,6 +36,11 @@ import { AuthProvider } from './context/AuthContext';
 import { SavedLooksProvider } from './context/SavedLooksContext';
 import { ChatProvider } from './context/ChatContext';
 import { ThemeProvider } from './context/ThemeContext';
+import { ProfileNotificationProvider, useProfileNotifications } from './context/ProfileNotificationContext';
+import { useAuth } from './context/AuthContext';
+import { useTranslation } from './hooks/useTranslation';
+import { checkAndTriggerNotifications } from './services/notificationService';
+
 
 export type NavigationIntent =
     | { view: 'main'; sectionId?: string }
@@ -40,7 +49,27 @@ export type NavigationIntent =
     | { view: 'booking' }
     | { view: 'shop' }
     | { view: 'profile' }
+    | { view: 'checkout' }
     | { view: 'blogPost'; postId: string };
+
+const NotificationTrigger: React.FC = () => {
+    const { isAuthenticated } = useAuth();
+    const { addProfileNotification } = useProfileNotifications();
+    const { t } = useTranslation();
+
+    useEffect(() => {
+        if (isAuthenticated) {
+            const alreadyChecked = sessionStorage.getItem('papi_notif_checked');
+            if (!alreadyChecked) {
+                checkAndTriggerNotifications({ addProfileNotification, t });
+                sessionStorage.setItem('papi_notif_checked', 'true');
+            }
+        }
+    }, [isAuthenticated, addProfileNotification, t]);
+
+    return null; // This component doesn't render anything
+};
+
 
 const AppContent: React.FC = () => {
     // Helper to get the current view from the URL hash
@@ -52,6 +81,7 @@ const AppContent: React.FC = () => {
             case 'booking': return { view: 'booking' };
             case 'shop': return { view: 'shop' };
             case 'profile': return { view: 'profile' };
+            case 'checkout': return { view: 'checkout' };
             default: return { view: 'main' };
         }
     };
@@ -129,6 +159,7 @@ const AppContent: React.FC = () => {
             case 'booking': return <Booking onNavigate={handleNavigate} />;
             case 'shop': return <Shop />;
             case 'profile': return <Profile onNavigate={handleNavigate} />;
+            case 'checkout': return <Checkout onNavigate={handleNavigate} />;
             case 'blogPost': return <BlogPostDetail postId={navigationIntent.postId} onNavigate={handleNavigate} />;
             case 'main':
             default:
@@ -148,7 +179,13 @@ const AppContent: React.FC = () => {
         }
     };
 
-    return renderMainApp();
+    return (
+        <>
+            <Starfield />
+            <NotificationTrigger />
+            {renderMainApp()}
+        </>
+    );
 };
 
 
@@ -161,7 +198,10 @@ const App: React.FC = () => {
                         <AuthProvider>
                             <SavedLooksProvider>
                                 <ChatProvider>
-                                    <AppContent />
+                                    <ProfileNotificationProvider>
+                                        <AppContent />
+                                    {/* FIX: Corrected typo in closing provider tag. */}
+                                    </ProfileNotificationProvider>
                                 </ChatProvider>
                             </SavedLooksProvider>
                         </AuthProvider>

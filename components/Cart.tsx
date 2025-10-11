@@ -1,4 +1,5 @@
 
+
 import React, { useEffect, useRef, useState } from 'react';
 import { useCart } from '../context/CartContext';
 import { useTranslation } from '../hooks/useTranslation';
@@ -76,6 +77,14 @@ const Cart: React.FC = () => {
             updateQuantity(id, quantity);
         }
     };
+    
+    const handleCheckout = () => {
+        setIsCartOpen(false);
+        // Add a small delay to allow the cart to close before navigating
+        setTimeout(() => {
+            window.location.hash = 'checkout';
+        }, 300);
+    };
 
     return (
         <>
@@ -136,7 +145,7 @@ const Cart: React.FC = () => {
                             <span className="text-lg font-semibold text-white">{t('cart_subtotal')}</span>
                             <span className="text-xl font-bold text-white">{cartTotal.toFixed(2)} €</span>
                         </div>
-                        <button className="w-full btn-primary text-base" disabled title={t('blogComingSoon')}>
+                        <button onClick={handleCheckout} className="w-full btn-primary text-base">
                             {t('cart_checkout')}
                         </button>
                     </div>

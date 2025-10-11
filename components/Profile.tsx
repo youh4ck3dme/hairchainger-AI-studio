@@ -3,9 +3,10 @@ import { useTranslation } from '../hooks/useTranslation';
 import { useAuth } from '../context/AuthContext';
 import { useSavedLooks } from '../context/SavedLooksContext';
 import { userVisitHistory, userPurchaseHistory, userVipStatus, teamMembers, products, womensServices, mensServices } from '../constants';
-import { Icon } from './Icons';
+import { Icon, IconId } from './Icons';
 import { NavigationIntent } from '../App';
 import { Visit, Purchase, Product } from '../types';
+import { useProfileNotifications, ProfileNotification } from '../context/ProfileNotificationContext';
 
 type ProfileTab = 'history' | 'looks' | 'purchases' | 'vip' | 'notifications';
 
@@ -140,25 +141,49 @@ const VipStatus: React.FC = () => {
 
 const ProactiveNotifications: React.FC<{onNavigate: (intent: NavigationIntent) => void}> = ({onNavigate}) => {
     const { t } = useTranslation();
-    const notifications = [
-        { id: 1, iconId: 'scissors', text: t('profile_notification_haircut'), action: () => onNavigate({view: 'booking'}) },
-        { id: 2, iconId: 'shopping-cart', text: t('profile_notification_product'), action: () => onNavigate({view: 'shop'}) },
-    ];
+    const { notifications, markAsRead } = useProfileNotifications();
+
+    if (notifications.filter(n => !n.isRead).length === 0) {
+        return <p className="text-center text-gray-400 py-10">{t('profile_no_notifications')}</p>;
+    }
+
+    const handleAction = (notification: ProfileNotification) => {
+        if (notification.type === 'haircut_reminder') {
+            onNavigate({ view: 'booking' });
+        } else if (notification.type === 'product_restock') {
+            onNavigate({ view: 'shop' });
+        }
+        markAsRead(notification.id);
+    };
+
+    const getIconId = (type: ProfileNotification['type']): IconId => {
+        switch (type) {
+            case 'haircut_reminder': return 'scissors';
+            case 'product_restock': return 'shopping-cart';
+            default: return 'info';
+        }
+    };
 
     return (
         <div className="space-y-4">
-            {notifications.map(n => (
-                <button onClick={n.action} key={n.id} className="notification-item flex items-start gap-4 text-left w-full">
-                    <Icon id={n.iconId as any} className="w-6 h-6 text-[var(--color-accent)] flex-shrink-0 mt-1" />
-                    <div>
-                        <p className="font-semibold text-white">{n.text}</p>
-                        <span className="text-sm text-gray-400 underline">{t('profile_notification_cta')}</span>
+            {notifications.filter(n => !n.isRead).map(n => (
+                <div key={n.id} className="notification-item flex items-start gap-4 text-left w-full p-4">
+                    <Icon id={getIconId(n.type)} className="w-6 h-6 text-[var(--color-accent)] flex-shrink-0 mt-1" />
+                    <div className="flex-grow">
+                        <p className="font-semibold text-white">{n.message}</p>
+                        <button onClick={() => handleAction(n)} className="text-sm text-[var(--color-accent)] hover:underline font-bold mt-2">
+                            {t('profile_notification_cta')}
+                        </button>
                     </div>
-                </button>
+                    <button onClick={() => markAsRead(n.id)} className="text-gray-500 hover:text-white flex-shrink-0" aria-label={t('profile_notification_dismiss')}>
+                        <Icon id="close" className="w-5 h-5" />
+                    </button>
+                </div>
             ))}
         </div>
     );
 };
+
 
 const Profile: React.FC<{onNavigate: (intent: NavigationIntent) => void}> = ({ onNavigate }) => {
     const { t } = useTranslation();
