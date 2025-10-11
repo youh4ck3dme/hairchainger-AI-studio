@@ -16,10 +16,10 @@ const InstagramFeed: React.FC = () => {
 
     // Simulated posts
     const posts = [
-        { id: 1, src: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/papi-ig-1.jpg', alt: 'Modelka s elegantným balayage účesom.' },
-        { id: 2, src: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/papi-ig-2.jpg', alt: 'Žena s moderným krátkym bob účesom.' },
-        { id: 3, src: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/papi-ig-3.jpg', alt: 'Muž so štýlovým a upraveným pánskym strihom.' },
-        { id: 4, src: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/papi-ig-4.jpg', alt: 'Detailný záber na elegantný spoločenský účes.' },
+        { id: 1, src: '/assets/papi-ig-1.jpg', alt: 'Modelka s elegantným balayage účesom.' },
+        { id: 2, src: '/assets/papi-ig-2.jpg', alt: 'Žena s moderným krátkym bob účesom.' },
+        { id: 3, src: '/assets/papi-ig-3.jpg', alt: 'Muž so štýlovým a upraveným pánskym strihom.' },
+        { id: 4, src: '/assets/papi-ig-4.jpg', alt: 'Detailný záber na elegantný spoločenský účes.' },
     ];
     
     useEffect(() => {

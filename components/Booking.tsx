@@ -94,7 +94,7 @@ const Booking: React.FC<BookingProps> = ({ onNavigate }) => {
                                 Array.from({ length: 4 }).map((_, index) => <SkeletonStylistCard key={index} />)
                             ) : (
                                 <>
-                                    <StylistCard member={{id: 'anyone', name: t('booking_stylist_anyone'), image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/papi-salon-interior.jpg', titleId: ''}} isSelected={selectedStylist === 'anyone'} onSelect={() => handleStylistSelect('anyone')} />
+                                    <StylistCard member={{id: 'anyone', name: t('booking_stylist_anyone'), image: '/assets/papi-salon-interior.jpg', titleId: ''}} isSelected={selectedStylist === 'anyone'} onSelect={() => handleStylistSelect('anyone')} />
                                     {teamMembers.map(member => (
                                         <StylistCard key={member.id} member={member} isSelected={selectedStylist === member.id} onSelect={() => handleStylistSelect(member.id)} />
                                     ))}

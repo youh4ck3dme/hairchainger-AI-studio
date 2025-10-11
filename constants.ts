@@ -94,21 +94,21 @@ export const teamMembers: TeamMember[] = [
         name: 'Róbert "Papi" Papcun',
         titleId: 'title_owner_stylist',
         bioId: 'bio_papi',
-        image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/robert-papacun-portrait.jpg'
+        image: '/assets/robert-papacun-portrait.jpg'
     },
     {
         id: 'julia',
         name: 'Júlia Vargová',
         titleId: 'title_color_specialist',
         bioId: 'bio_julia',
-        image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/papi-ig-2.jpg'
+        image: '/assets/papi-ig-2.jpg'
     },
     {
         id: 'martin',
         name: 'Martin Horváth',
         titleId: 'title_junior_stylist',
         bioId: 'bio_martin',
-        image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/papi-ig-3.jpg'
+        image: '/assets/papi-ig-3.jpg'
     }
 ];
 
@@ -118,56 +118,56 @@ export const products: Product[] = [
         nameId: 'product_serum_name',
         descriptionId: 'product_serum_desc',
         price: 24.99,
-        image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/papi-product-serum.jpg'
+        image: '/assets/papi-product-serum.jpg'
     },
     {
         id: 'shampoo',
         nameId: 'product_shampoo_name',
         descriptionId: 'product_shampoo_desc',
         price: 19.99,
-        image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/papi-product-shampoo.jpg'
+        image: '/assets/papi-product-shampoo.jpg'
     },
     {
         id: 'mousse',
         nameId: 'product_mousse_name',
         descriptionId: 'product_mousse_desc',
         price: 15.50,
-        image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/papi-product-mousse.jpg'
+        image: '/assets/papi-product-mousse.jpg'
     },
     {
         id: 'conditioner',
         nameId: 'product_conditioner_name',
         descriptionId: 'product_conditioner_desc',
         price: 21.00,
-        image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/papi-product-conditioner.jpg'
+        image: '/assets/papi-product-conditioner.jpg'
     }
 ];
 
 export const inspirationPromptsData = [
     {
         id: 'gatsby',
-        image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/papi-inspiration-gatsby.jpg',
+        image: '/assets/papi-inspiration-gatsby.jpg',
         titleId: 'inspiration_gatsby_title',
         descriptionId: 'inspiration_gatsby_desc',
         promptId: 'inspiration_gatsby_prompt'
     },
     {
         id: 'viking',
-        image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/papi-inspiration-viking.jpg',
+        image: '/assets/papi-inspiration-viking.jpg',
         titleId: 'inspiration_viking_title',
         descriptionId: 'inspiration_viking_desc',
         promptId: 'inspiration_viking_prompt'
     },
     {
         id: 'cyberpunk',
-        image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/papi-inspiration-cyberpunk.jpg',
+        image: '/assets/papi-inspiration-cyberpunk.jpg',
         titleId: 'inspiration_cyberpunk_title',
         descriptionId: 'inspiration_cyberpunk_desc',
         promptId: 'inspiration_cyberpunk_prompt'
     },
     {
         id: 'rockstar',
-        image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/papi-inspiration-rockstar.jpg',
+        image: '/assets/papi-inspiration-rockstar.jpg',
         titleId: 'inspiration_rockstar_title',
         descriptionId: 'inspiration_rockstar_desc',
         promptId: 'inspiration_rockstar_prompt'
@@ -177,28 +177,28 @@ export const inspirationPromptsData = [
 export const alterEgoPromptsData = [
     {
         id: 'agent',
-        image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/papi-alterego-agent.jpg',
+        image: '/assets/papi-alterego-agent.jpg',
         titleId: 'inspiration_agent_title',
         descriptionId: 'inspiration_agent_desc',
         promptId: 'inspiration_agent_prompt'
     },
     {
         id: 'popdiva',
-        image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/papi-alterego-popdiva.jpg',
+        image: '/assets/papi-alterego-popdiva.jpg',
         titleId: 'inspiration_popdiva_title',
         descriptionId: 'inspiration_popdiva_desc',
         promptId: 'inspiration_popdiva_prompt'
     },
     {
         id: 'romantic',
-        image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/papi-alterego-romantic.jpg',
+        image: '/assets/papi-alterego-romantic.jpg',
         titleId: 'inspiration_romantic_title',
         descriptionId: 'inspiration_romantic_desc',
         promptId: 'inspiration_romantic_prompt'
     },
     {
         id: 'elf',
-        image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/papi-alterego-elf.jpg',
+        image: '/assets/papi-alterego-elf.jpg',
         titleId: 'inspiration_elf_title',
         descriptionId: 'inspiration_elf_desc',
         promptId: 'inspiration_elf_prompt'
@@ -241,40 +241,40 @@ export const sosScenariosData = [
 ];
 
 export const hairchangerStyles = [
-    { id: 'w1', name: 'Long Wavy Layers', image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/papi-style-w-longwavy.jpg', category: 'women' as const },
-    { id: 'w2', name: 'Chic Bob', image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/papi-style-w-bob.jpg', category: 'women' as const },
-    { id: 'w3', name: 'Elegant Updo', image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/papi-style-w-updo.jpg', category: 'women' as const },
-    { id: 'w4', name: 'Pixie Cut', image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/papi-style-w-pixie.jpg', category: 'women' as const },
-    { id: 'w5', name: 'Curtain Bangs', image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/papi-style-w-curtainbangs.jpg', category: 'women' as const },
-    { id: 'w6', name: 'Sleek Ponytail', image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/papi-style-w-ponytail.jpg', category: 'women' as const },
-    { id: 'm1', name: 'Classic Taper Fade', image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/papi-style-m-taper.jpg', category: 'men' as const },
-    { id: 'm2', name: 'Textured Crop', image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/papi-style-m-crop.jpg', category: 'men' as const },
-    { id: 'm3', name: 'Slick Back', image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/papi-style-m-slickback.jpg', category: 'men' as const },
-    { id: 'm4', name: 'Man Bun', image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/papi-style-m-manbun.jpg', category: 'men' as const },
-    { id: 'm5', name: 'Buzz Cut', image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/papi-style-m-buzzcut.jpg', category: 'men' as const },
-    { id: 'm6', name: 'Quiff', image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/papi-style-m-quiff.jpg', category: 'men' as const },
+    { id: 'w1', name: 'Long Wavy Layers', image: '/assets/papi-style-w-longwavy.jpg', category: 'women' as const },
+    { id: 'w2', name: 'Chic Bob', image: '/assets/papi-style-w-bob.jpg', category: 'women' as const },
+    { id: 'w3', name: 'Elegant Updo', image: '/assets/papi-style-w-updo.jpg', category: 'women' as const },
+    { id: 'w4', name: 'Pixie Cut', image: '/assets/papi-style-w-pixie.jpg', category: 'women' as const },
+    { id: 'w5', name: 'Curtain Bangs', image: '/assets/papi-style-w-curtainbangs.jpg', category: 'women' as const },
+    { id: 'w6', name: 'Sleek Ponytail', image: '/assets/papi-style-w-ponytail.jpg', category: 'women' as const },
+    { id: 'm1', name: 'Classic Taper Fade', image: '/assets/papi-style-m-taper.jpg', category: 'men' as const },
+    { id: 'm2', name: 'Textured Crop', image: '/assets/papi-style-m-crop.jpg', category: 'men' as const },
+    { id: 'm3', name: 'Slick Back', image: '/assets/papi-style-m-slickback.jpg', category: 'men' as const },
+    { id: 'm4', name: 'Man Bun', image: '/assets/papi-style-m-manbun.jpg', category: 'men' as const },
+    { id: 'm5', name: 'Buzz Cut', image: '/assets/papi-style-m-buzzcut.jpg', category: 'men' as const },
+    { id: 'm6', name: 'Quiff', image: '/assets/papi-style-m-quiff.jpg', category: 'men' as const },
 ];
 
 export const blogPosts = [
     {
         id: 'myStory',
-        image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/robert-papacun-portrait.jpg'
+        image: '/assets/robert-papacun-portrait.jpg'
     },
     {
         id: 'colors2025',
-        image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/papi-blog-colors.jpg'
+        image: '/assets/papi-blog-colors.jpg'
     },
     {
         id: 'classicReimagined',
-        image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/papi-blog-classic.jpg'
+        image: '/assets/papi-blog-classic.jpg'
     },
     {
         id: '5steps',
-        image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/papi-blog-5steps.jpg'
+        image: '/assets/papi-blog-5steps.jpg'
     },
     {
         id: 'goldHaircare',
-        image: 'https://storage.googleapis.com/aistudio-hosting/generative-ai-for-developers/assets/papi-blog-gold.jpg'
+        image: '/assets/papi-blog-gold.jpg'
     }
 ];
 
