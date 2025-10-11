@@ -75,12 +75,12 @@ const Checkout: React.FC<CheckoutProps> = ({ onNavigate }) => {
                                         <label htmlFor="address" className="sr-only">{t('checkout_form_address')}</label>
                                         <input type="text" name="address" id="address" placeholder={t('checkout_form_address')} className="form-input" value={formData.address} onChange={handleInputChange} required />
                                     </div>
-                                    <div className="flex gap-4">
+                                    <div className="flex flex-col sm:flex-row gap-4">
                                         <div className="flex-grow">
                                             <label htmlFor="city" className="sr-only">{t('checkout_form_city')}</label>
                                             <input type="text" name="city" id="city" placeholder={t('checkout_form_city')} className="form-input" value={formData.city} onChange={handleInputChange} required />
                                         </div>
-                                        <div>
+                                        <div className="sm:w-1/3">
                                             <label htmlFor="zip" className="sr-only">{t('checkout_form_zip')}</label>
                                             <input type="text" name="zip" id="zip" placeholder={t('checkout_form_zip')} className="form-input" value={formData.zip} onChange={handleInputChange} required />
                                         </div>

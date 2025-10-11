@@ -1,5 +1,3 @@
-// FIX: Removed self-import of types which was causing a conflict with local declarations.
-
 export interface TeamMember {
   id: string;
   name: string;
@@ -40,9 +38,10 @@ export interface Purchase {
 
 export interface ChatAction {
   label: string;
-  type: 'try-style' | 'book-appointment';
+  type: 'try-style' | 'book-appointment' | 'view-product';
   payload?: {
     stylePrompt?: string;
+    productId?: string;
   };
 }
 

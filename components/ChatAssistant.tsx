@@ -6,6 +6,8 @@ import { ChatAction, ChatMessage } from '../types';
 import { Icon } from './Icons';
 import { chatWithGemini } from '../services/geminiService';
 import { NavigationIntent } from '../App';
+import { products } from '../constants';
+import { useCart } from '../context/CartContext';
 
 interface ChatAssistantProps {
     onNavigate: (intent: NavigationIntent) => void;
@@ -18,6 +20,8 @@ const ChatAssistant: React.FC<ChatAssistantProps> = ({ onNavigate }) => {
         isLoading, setIsLoading, clearChat,
         setUserImageForTryOn, setUserImageMimeType, setStylePromptForTryOn
     } = useChat();
+    const { addToCart } = useCart();
+    const { addNotification } = useNotification();
     
     const [inputValue, setInputValue] = useState('');
     const [imagePreview, setImagePreview] = useState<{ data: string, mimeType: string } | null>(null);
@@ -73,6 +77,7 @@ const ChatAssistant: React.FC<ChatAssistantProps> = ({ onNavigate }) => {
         const result = await chatWithGemini(
             history,
             t,
+            products,
             imageToSend ? { data: base64Data!, mimeType: imageToSend.mimeType } : undefined
         );
 
@@ -97,6 +102,16 @@ const ChatAssistant: React.FC<ChatAssistantProps> = ({ onNavigate }) => {
                 setStylePromptForTryOn(action.payload.stylePrompt);
                 onNavigate({ view: 'main', sectionId: 'virtual-try-on' });
                 setIsOpen(false);
+            }
+        } else if (action.type === 'view-product' && action.payload?.productId) {
+            const product = products.find(p => p.id === action.payload?.productId);
+            if (product) {
+                addToCart(product);
+                addNotification({
+                    type: 'success',
+                    title: t('notification_productAdded_title'),
+                    message: t('notification_productRecommended_message').replace('{productName}', t(product.nameId)),
+                });
             }
         }
     };

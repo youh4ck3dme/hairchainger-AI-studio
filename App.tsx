@@ -1,5 +1,3 @@
-
-
 import React, { useState, useEffect } from 'react';
 
 // Import all components
@@ -74,15 +72,22 @@ const NotificationTrigger: React.FC = () => {
 const AppContent: React.FC = () => {
     // Helper to get the current view from the URL hash
     const getIntentFromHash = (): NavigationIntent => {
-        const hash = window.location.hash.slice(1); // Remove '#'
-        switch (hash) {
+        const hash = window.location.hash.slice(1);
+        const [path, param] = hash.split('/');
+
+        switch (path) {
             case 'about': return { view: 'about' };
             case 'team': return { view: 'team' };
             case 'booking': return { view: 'booking' };
             case 'shop': return { view: 'shop' };
             case 'profile': return { view: 'profile' };
             case 'checkout': return { view: 'checkout' };
-            default: return { view: 'main' };
+            case 'blogPost':
+                if (param) return { view: 'blogPost', postId: param };
+                return { view: 'main', sectionId: 'blog' }; // Fallback to blog section
+            default:
+                // This handles empty hash ('') or section IDs ('services')
+                return { view: 'main', sectionId: path || undefined };
         }
     };
 
@@ -92,49 +97,64 @@ const AppContent: React.FC = () => {
     
     useEffect(() => {
         const handleHashChange = () => {
+            setIsLoading(true);
             setNavigationIntent(getIntentFromHash());
+            setTimeout(() => {
+                setIsLoading(false);
+            }, 300);
         };
 
         window.addEventListener('hashchange', handleHashChange);
-        // Initial check
-        handleHashChange(); 
+        handleHashChange(); // Initial load
 
         return () => window.removeEventListener('hashchange', handleHashChange);
     }, []);
 
     const handleNavigate = (intent: NavigationIntent) => {
-        setIsLoading(true);
-        
         let newHash = '';
-        if (intent.view !== 'main' && intent.view !== 'blogPost') {
-            newHash = intent.view;
+        switch (intent.view) {
+            case 'main':
+                newHash = intent.sectionId || '';
+                break;
+            case 'blogPost':
+                newHash = `blogPost/${intent.postId}`;
+                break;
+            default:
+                newHash = intent.view;
         }
         
-        // This is safe and will trigger the hashchange listener
-        window.location.hash = newHash;
+        const currentHash = window.location.hash.slice(1);
         
-        setTimeout(() => {
-            // The listener updates the view, but we set it here too
-            // to pass complex state like sectionId or postId
-            setNavigationIntent(intent);
-            if (intent.view !== 'main' || !intent.sectionId) {
-                window.scrollTo(0, 0);
+        if (currentHash !== newHash) {
+             window.location.hash = newHash;
+        } else {
+            // If hash is the same, the hashchange event won't fire.
+            // Manually handle actions like scrolling to top or to a section.
+            if (intent.view === 'main' && intent.sectionId) {
+                 scrollToSection(intent.sectionId);
+            } else {
+                 window.scrollTo(0, 0);
             }
-            setIsLoading(false);
-        }, 500);
+        }
     };
+    
+    const scrollToSection = (sectionId: string) => {
+         setTimeout(() => {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                const headerOffset = 80;
+                const elementPosition = section.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+            }
+        }, 100);
+    }
 
     useEffect(() => {
         if (navigationIntent.view === 'main' && navigationIntent.sectionId) {
-            setTimeout(() => {
-                const section = document.getElementById(navigationIntent.sectionId);
-                if (section) {
-                    const headerOffset = 80;
-                    const elementPosition = section.getBoundingClientRect().top;
-                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-                    window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
-                }
-            }, 100);
+           scrollToSection(navigationIntent.sectionId);
+        } else if (navigationIntent.view !== 'main') {
+           window.scrollTo(0, 0);
         }
     }, [navigationIntent]);
 
@@ -200,7 +220,6 @@ const App: React.FC = () => {
                                 <ChatProvider>
                                     <ProfileNotificationProvider>
                                         <AppContent />
-                                    {/* FIX: Corrected typo in closing provider tag. */}
                                     </ProfileNotificationProvider>
                                 </ChatProvider>
                             </SavedLooksProvider>

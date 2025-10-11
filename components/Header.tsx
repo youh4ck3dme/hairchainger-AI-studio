@@ -128,10 +128,13 @@ const Header: React.FC<HeaderProps> = ({ onNavigate, isMenuOpen, setIsMenuOpen }
     };
     
     const generateHref = (intent: NavigationIntent) => {
-        if (intent.view === 'main' && intent.sectionId) {
-            return `#${intent.sectionId}`;
+        if (intent.view === 'main') {
+            return `#${intent.sectionId || ''}`;
         }
-        return `/${intent.view}`;
+        if (intent.view === 'blogPost') {
+            return `#blogPost/${intent.postId}`;
+        }
+        return `#${intent.view}`;
     }
 
     const handleProfileClick = () => {
@@ -152,7 +155,7 @@ const Header: React.FC<HeaderProps> = ({ onNavigate, isMenuOpen, setIsMenuOpen }
                 <div className="flex items-center justify-between h-20">
                     <div className="flex-shrink-0">
                         <a 
-                            href="#home"
+                            href={generateHref({ view: 'main' })}
                             onClick={(e) => {
                                 e.preventDefault();
                                 onNavigate({ view: 'main' });
@@ -187,7 +190,7 @@ const Header: React.FC<HeaderProps> = ({ onNavigate, isMenuOpen, setIsMenuOpen }
 
                     <div className="flex items-center gap-4">
                          <a
-                            href="#home"
+                            href={generateHref({ view: 'main' })}
                             onClick={(e) => {
                                 e.preventDefault();
                                 onNavigate({ view: 'main' });

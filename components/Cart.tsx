@@ -38,13 +38,11 @@ const Cart: React.FC = () => {
 
                 if (e.shiftKey) {
                     if (document.activeElement === firstElement) {
-                        // FIX: Cast to HTMLElement to ensure .focus() is available, resolving a TypeScript error where the element's type was inferred as 'unknown'.
                         (lastElement as HTMLElement).focus();
                         e.preventDefault();
                     }
                 } else {
                     if (document.activeElement === lastElement) {
-                        // FIX: Cast to HTMLElement to ensure .focus() is available, resolving a TypeScript error where the element's type was inferred as 'unknown'.
                         (firstElement as HTMLElement).focus();
                         e.preventDefault();
                     }

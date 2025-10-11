@@ -26,7 +26,6 @@ export const siteConfig = {
     instagram: 'https://www.instagram.com/papi_hair_design/',
   },
   links: {
-      eshop: 'http://www.goldhaircare.sk/affiliate/2208',
       booking: 'https://services.bookio.com/papi-hair-design/widget?lang=sk',
   }
 };

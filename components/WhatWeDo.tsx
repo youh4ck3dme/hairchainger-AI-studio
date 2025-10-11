@@ -11,7 +11,6 @@ import SectionHeader from './SectionHeader';
 import { Icon } from './Icons';
 
 interface CardProps {
-    // FIX: Use `[number]` to correctly infer the union type of all items in `whatWeDoCards`, not just the first one.
     data: (typeof whatWeDoCards)[number];
 }
 

@@ -266,6 +266,7 @@ export const translations: { [lang: string]: TranslationKeys } = {
     shop_addToCart: 'Do košíka',
     notification_productAdded_title: 'Produkt pridaný',
     notification_productAdded_message: '{productName} bol pridaný do vášho košíka.',
+    notification_productRecommended_message: 'Odporúčaný produkt {productName} bol pridaný do vášho košíka.',
     
     // Product details
     product_serum_name: 'Argan Oil Serum',
@@ -382,6 +383,7 @@ export const translations: { [lang: string]: TranslationKeys } = {
     chat_analyzing_photo: 'Analyzujem vašu fotku, chvíľku strpenia...',
     chat_initial_photo_prompt: 'Tu je moja fotka. Aké účesy by ste mi odporučili?',
     chat_try_this_style: 'Vyskúšať tento štýl',
+    chat_view_product: 'Pridať do košíka',
     chat_recommendation_intro: 'Na základe vašej fotky si myslím, že by vám mohli pristať tieto štýly:',
 
     // Checkout
@@ -664,6 +666,7 @@ export const translations: { [lang: string]: TranslationKeys } = {
     shop_addToCart: 'Add to Cart',
     notification_productAdded_title: 'Product Added',
     notification_productAdded_message: '{productName} has been added to your cart.',
+    notification_productRecommended_message: 'Recommended product {productName} has been added to your cart.',
     
     // Product details
     product_serum_name: 'Argan Oil Serum',
@@ -780,6 +783,7 @@ export const translations: { [lang: string]: TranslationKeys } = {
     chat_analyzing_photo: 'Analyzing your photo, one moment...',
     chat_initial_photo_prompt: 'Here is my photo. What hairstyles would you recommend for me?',
     chat_try_this_style: 'Try this style',
+    chat_view_product: 'Add to Cart',
     chat_recommendation_intro: 'Based on your photo, I think these styles could suit you:',
     
     // Checkout

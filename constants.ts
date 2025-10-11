@@ -69,7 +69,6 @@ export const mensServices = [
     {
         categoryId: "mens_color",
         services: [
-            // FIX: Completed the mens_color services and added the mens_addons category.
             { id: "perm", price: 50.00 },
             { id: "hair_lightening", price: 60.00 },
             { id: "beard_coloring", price: 20.00 },
@@ -87,7 +86,6 @@ export const mensServices = [
     }
 ];
 
-// FIX: Added missing exports for constants used throughout the application.
 export const teamMembers: TeamMember[] = [
     {
         id: 'papi',
