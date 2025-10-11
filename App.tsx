@@ -34,6 +34,7 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 import { SavedLooksProvider } from './context/SavedLooksContext';
 import { ChatProvider } from './context/ChatContext';
 import { AdminSettingsProvider } from './context/AdminSettingsContext';
+import { ThemeProvider } from './context/ThemeContext';
 
 export type NavigationIntent =
     | { view: 'main'; sectionId?: string }
@@ -170,21 +171,23 @@ const AppContent: React.FC = () => {
 
 const App: React.FC = () => {
     return (
-        <LanguageProvider>
-            <NotificationProvider>
-                <CartProvider>
-                    <AuthProvider>
-                        <AdminSettingsProvider>
-                            <SavedLooksProvider>
-                                <ChatProvider>
-                                    <AppContent />
-                                </ChatProvider>
-                            </SavedLooksProvider>
-                        </AdminSettingsProvider>
-                    </AuthProvider>
-                </CartProvider>
-            </NotificationProvider>
-        </LanguageProvider>
+        <ThemeProvider>
+            <LanguageProvider>
+                <NotificationProvider>
+                    <CartProvider>
+                        <AuthProvider>
+                            <AdminSettingsProvider>
+                                <SavedLooksProvider>
+                                    <ChatProvider>
+                                        <AppContent />
+                                    </ChatProvider>
+                                </SavedLooksProvider>
+                            </AdminSettingsProvider>
+                        </AuthProvider>
+                    </CartProvider>
+                </NotificationProvider>
+            </LanguageProvider>
+        </ThemeProvider>
     );
 };
 

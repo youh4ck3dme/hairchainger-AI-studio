@@ -51,7 +51,9 @@ const ChatAssistant: React.FC<ChatAssistantProps> = ({ onNavigate }) => {
             return;
         }
         
-        const history = [...messages, {id: '', sender: 'user', text: trimmedInput}];
+        // FIX: Explicitly type the history array to ensure all its elements, including the new user message,
+        // conform to the ChatMessage interface. This prevents TypeScript from widening the type of the 'sender' property to a generic 'string'.
+        const history: ChatMessage[] = [...messages, {id: '', sender: 'user', text: trimmedInput}];
         
         let result;
         if (provider === 'gemini') {

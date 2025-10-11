@@ -20,6 +20,7 @@ export type IconId =
   | 'share'
   | 'sparkles'
   | 'sun'
+  | 'moon'
   | 'heart'
   | 'info'
   | 'check-circle'
@@ -63,6 +64,7 @@ const iconPaths: Record<IconId, React.ReactNode> = {
   share: <path strokeLinecap="round" strokeLinejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12s-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.368a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z" />,
   sparkles: <path strokeLinecap="round" strokeLinejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />,
   sun: <path strokeLinecap="round" strokeLinejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />,
+  moon: <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>,
   heart: <path strokeLinecap="round" strokeLinejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />,
   info: <path strokeLinecap="round" strokeLinejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />,
   'check-circle': <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />,
@@ -88,10 +90,10 @@ export const Icon: React.FC<IconProps> = ({ id, className, ...props }) => {
     <svg
       xmlns="http://www.w3.org/2000/svg"
       className={className}
-      fill={id === 'instagram' || id === 'settings' ? 'currentColor' : 'none'}
+      fill={id === 'instagram' || id === 'settings' || id === 'moon' ? 'currentColor' : 'none'}
       viewBox="0 0 24 24"
       stroke="currentColor"
-      strokeWidth={id === 'instagram' || id === 'settings' ? 0 : 2}
+      strokeWidth={id === 'instagram' || id === 'settings' || id === 'moon' ? 0 : 2}
       aria-hidden="true"
       {...props}
     >
