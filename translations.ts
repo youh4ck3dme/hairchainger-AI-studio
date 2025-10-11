@@ -1,4 +1,5 @@
 
+
 export interface TranslationKeys {
   [key: string]: string | any[];
 }
@@ -127,6 +128,7 @@ export const translations: { [lang: string]: TranslationKeys } = {
     vto_error_title: 'Chyba',
     vto_error_no_image_prompt: 'Prosím, nahrajte fotku a vyberte alebo zadajte štýl.',
     vto_error_no_api_key: 'Služba je dočasne nedostupná. Skúste to prosím neskôr.',
+    vto_error_safety: 'Obsah bol z bezpečnostných dôvodov zablokovaný. Skúste prosím inú fotku alebo popis.',
     vto_success_title: 'Hotovo!',
     vto_success_message: 'Váš nový vzhľad bol úspešne vygenerovaný.',
     api_unexpectedError: 'Vyskytla sa neočakávaná chyba. Skúste to prosím neskôr.',
@@ -504,6 +506,7 @@ export const translations: { [lang: string]: TranslationKeys } = {
     vto_error_title: 'Error',
     vto_error_no_image_prompt: 'Please upload a photo and select or enter a style.',
     vto_error_no_api_key: 'This service is temporarily unavailable. Please try again later.',
+    vto_error_safety: 'The content was blocked for safety reasons. Please try a different photo or description.',
     vto_success_title: 'Done!',
     vto_success_message: 'Your new look has been successfully generated.',
     api_unexpectedError: 'An unexpected error occurred. Please try again later.',

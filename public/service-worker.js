@@ -1,51 +1,37 @@
-
-const CACHE_NAME = 'papi-hair-design-v2';
-// This list should be expanded with all critical assets for the app shell.
-// In a real build process, this list would be auto-generated.
-const urlsToCache = [
+const CACHE_NAME = 'papi-hair-design-v3'; // Incremented version
+const APP_SHELL_URLS = [
   '/',
-  '/index.html',
-  '/index.tsx',
-  '/assets/logo.webp',
-  '/assets/hero.webp'
+  'index.html',
+  'manifest.json',
+  'assets/logo.webp',
+  // Key assets for the initial view
+  'assets/robert-papacun-portrait.jpg',
+  'https://cdn.tailwindcss.com',
+  'https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap'
 ];
 
-// Install the service worker and cache the app shell
 self.addEventListener('install', event => {
+  console.log('[Service Worker] Install');
   event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => {
-        console.log('Opened cache');
-        return cache.addAll(urlsToCache);
-      })
+    caches.open(CACHE_NAME).then(cache => {
+      console.log('[Service Worker] Caching app shell');
+      // Use addAll with a catch to prevent install failure if one resource fails
+      return cache.addAll(APP_SHELL_URLS).catch(err => {
+        console.error('[Service Worker] App shell caching failed:', err);
+      });
+    })
   );
   self.skipWaiting();
 });
 
-// Serve cached content when offline
-self.addEventListener('fetch', event => {
-  event.respondWith(
-    caches.match(event.request)
-      .then(response => {
-        // Cache hit - return response
-        if (response) {
-          return response;
-        }
-        // Not in cache - fetch from network
-        return fetch(event.request);
-      }
-    )
-  );
-});
-
-// Delete old caches on activation
 self.addEventListener('activate', event => {
-  const cacheWhitelist = [CACHE_NAME];
+  console.log('[Service Worker] Activate');
   event.waitUntil(
     caches.keys().then(cacheNames => {
       return Promise.all(
         cacheNames.map(cacheName => {
-          if (cacheWhitelist.indexOf(cacheName) === -1) {
+          if (cacheName !== CACHE_NAME) {
+            console.log('[Service Worker] Deleting old cache:', cacheName);
             return caches.delete(cacheName);
           }
         })
@@ -53,4 +39,62 @@ self.addEventListener('activate', event => {
     })
   );
   return self.clients.claim();
+});
+
+// Network first strategy for navigation requests (e.g., index.html)
+const networkFirst = async (request) => {
+  try {
+    const networkResponse = await fetch(request);
+    // If we get a valid response, cache it and return it
+    if (networkResponse.ok) {
+      const cache = await caches.open(CACHE_NAME);
+      cache.put(request, networkResponse.clone());
+    }
+    return networkResponse;
+  } catch (error) {
+    // If the network fails, try to serve from cache
+    console.log('[Service Worker] Network request failed, trying cache.', request.url);
+    const cachedResponse = await caches.match(request);
+    return cachedResponse || Response.error();
+  }
+};
+
+// Cache first strategy for other requests (assets, scripts, styles)
+const cacheFirst = async (request) => {
+  const cachedResponse = await caches.match(request);
+  if (cachedResponse) {
+    return cachedResponse;
+  }
+  // If not in cache, fetch from network, then cache and return
+  try {
+    const networkResponse = await fetch(request);
+    if (networkResponse.ok) {
+      const cache = await caches.open(CACHE_NAME);
+      cache.put(request, networkResponse.clone());
+    }
+    return networkResponse;
+  } catch (error) {
+    console.error('[Service Worker] Fetch failed:', request.url, error);
+    // Return a generic error response for failed fetches.
+    return new Response(null, { status: 500, statusText: "Service Worker fetch failed" });
+  }
+};
+
+
+self.addEventListener('fetch', event => {
+  // Only handle GET requests
+  if (event.request.method !== 'GET') {
+    return;
+  }
+  
+  const requestUrl = new URL(event.request.url);
+
+  // Use network-first for the main HTML document to get updates
+  if (event.request.mode === 'navigate' || requestUrl.pathname === '/') {
+    event.respondWith(networkFirst(event.request));
+    return;
+  }
+
+  // Use cache-first for everything else
+  event.respondWith(cacheFirst(event.request));
 });

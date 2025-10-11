@@ -105,10 +105,12 @@ const Booking: React.FC<BookingProps> = ({ onNavigate }) => {
                     
                     {/* Step 3: Date and Time */}
                     <div>
-                         <h2 className="text-3xl font-serif font-bold text-center text-white mb-8">{t('booking_step3_title')}</h2>
+                         <h2 id="booking-step3-title" className="text-3xl font-serif font-bold text-center text-white mb-8">{t('booking_step3_title')}</h2>
                          <div className="max-w-lg mx-auto grid grid-cols-1 gap-6">
                             <input 
                                 type="datetime-local" 
+                                id="booking-datetime"
+                                aria-labelledby="booking-step3-title"
                                 value={dateTime}
                                 onChange={(e) => setDateTime(e.target.value)}
                                 className="w-full p-4 border-2 border-gray-700 rounded-lg bg-gray-800/50 text-white focus:border-[var(--color-accent)] focus:ring-0 focus:outline-none transition-colors"
@@ -117,6 +119,7 @@ const Booking: React.FC<BookingProps> = ({ onNavigate }) => {
                                 <label htmlFor="notes" className="block text-sm font-medium text-gray-300 mb-2">{t('booking_notes_label')}</label>
                                 <textarea 
                                     id="notes"
+                                    name="notes"
                                     rows={4}
                                     value={notes}
                                     onChange={(e) => setNotes(e.target.value)}

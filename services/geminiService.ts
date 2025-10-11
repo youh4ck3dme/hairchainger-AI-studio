@@ -125,7 +125,17 @@ export const editImageWithGemini = async (
             },
         });
 
-        const imagePartResponse = response.candidates?.[0]?.content?.parts?.find(part => part.inlineData);
+        const candidate = response.candidates?.[0];
+        
+        if (candidate && candidate.finishReason && candidate.finishReason !== 'STOP' && candidate.finishReason !== 'MAX_TOKENS') {
+            console.warn(`Gemini API call finished with reason: ${candidate.finishReason}`, response);
+            if (candidate.finishReason === 'SAFETY') {
+                return { data: null, error: 'vto_error_safety' };
+            }
+            return { data: null, error: 'api_unexpectedError' };
+        }
+
+        const imagePartResponse = candidate?.content?.parts?.find(part => part.inlineData);
 
         if (imagePartResponse && imagePartResponse.inlineData) {
             return { data: imagePartResponse.inlineData.data, error: null };

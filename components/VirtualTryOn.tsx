@@ -273,7 +273,16 @@ const VirtualTryOn: React.FC<VirtualTryOnProps> = ({ onNavigate }) => {
                     <div className="vto-controls">
                         <p className="vto-controls-title">{t('vto_freeform_title')}</p>
                          <div className="flex gap-2">
-                             <input type="text" value={prompt} onChange={(e) => setPrompt(e.target.value)} placeholder={t('vto_freeform_placeholder')} className="vto-input" />
+                             <label htmlFor="vto-freeform-prompt" className="sr-only">{t('vto_freeform_placeholder')}</label>
+                             <input 
+                                id="vto-freeform-prompt"
+                                name="prompt"
+                                type="text" 
+                                value={prompt} 
+                                onChange={(e) => setPrompt(e.target.value)} 
+                                placeholder={t('vto_freeform_placeholder')} 
+                                className="vto-input" 
+                             />
                              <button onClick={() => handleGenerate(prompt)} className="btn-primary text-base" disabled={!sourceImage || isLoading}>{t('vto_freeform_button')}</button>
                          </div>
                     </div>

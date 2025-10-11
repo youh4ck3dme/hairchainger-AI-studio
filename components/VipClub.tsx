@@ -88,14 +88,16 @@ const VipClub: React.FC = () => {
                            <h3 className="text-2xl font-serif font-bold text-white mb-6 text-center">
                                {t('vip_form_title')}
                            </h3>
+                           <label htmlFor="vip-email" className="sr-only">{t('vip_form_placeholder')}</label>
                             <input
+                                id="vip-email"
+                                name="email"
                                 type="email"
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
                                 placeholder={t('vip_form_placeholder')}
                                 className="vip-form-input"
                                 required
-                                aria-label="Email address for VIP club"
                             />
                             <button type="submit" className="vip-form-button" disabled={isSubmitting}>
                                 {isSubmitting ? (

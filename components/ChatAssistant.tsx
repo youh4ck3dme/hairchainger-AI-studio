@@ -167,6 +167,7 @@ const ChatAssistant: React.FC<ChatAssistantProps> = ({ onNavigate }) => {
                         placeholder={t('chat_placeholder')}
                         className="chat-input"
                         disabled={isLoading}
+                        aria-label={t('chat_placeholder')}
                     />
                     <button type="submit" className="chat-input-btn" disabled={isLoading || (!inputValue.trim() && !imagePreview)} aria-label="Send message">
                         {isLoading ? <Icon id="loader" className="w-5 h-5 animate-spin" /> : <Icon id="send" className="w-5 h-5" />}
