@@ -21,10 +21,11 @@ const Header: React.FC<HeaderProps> = ({ onNavigate, isMenuOpen, setIsMenuOpen }
     const [isScrolled, setIsScrolled] = useState(false);
 
     const navLinks = [
+        { name: t('nav_home'), intent: { view: 'main' } as const },
+        { name: t('nav_about'), intent: { view: 'about' } as const },
         { name: t('navServices'), intent: { view: 'main', sectionId: 'services' } as const },
         { name: t('navEshop'), intent: { view: 'shop' } as const },
-        { name: t('navVirtualTryOn'), intent: { view: 'main', sectionId: 'virtual-try-on' } as const },
-        { name: t('navBlog'), intent: { view: 'main', sectionId: 'blog' } as const },
+        { name: t('nav_contact'), intent: { view: 'contact' } as const },
         { name: t('navBooking'), intent: { view: 'booking' } as const }
     ];
 

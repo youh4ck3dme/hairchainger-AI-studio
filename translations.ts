@@ -7,11 +7,14 @@ export interface TranslationKeys {
 export const translations: { [lang: string]: TranslationKeys } = {
   sk: {
     // Nav
+    nav_home: 'Domov',
+    nav_about: 'O Nás',
+    nav_contact: 'Kontakt',
     navServices: 'Služby',
     navEshop: 'E-shop',
     navVirtualTryOn: 'Virtuálne Skúšanie',
     navBlog: 'Blog',
-    navBooking: 'Rezervácia',
+    navBooking: 'Booking',
 
     // Hero
     heroTitle: 'Umenie Vlasového Dizajnu',
@@ -403,9 +406,26 @@ export const translations: { [lang: string]: TranslationKeys } = {
     checkout_error_message: 'Prosím, vyplňte všetky povinné polia.',
     checkout_success_title: 'Objednávka prijatá!',
     checkout_success_message: 'Ďakujeme za váš nákup. Potvrdenie sme vám zaslali na e-mail.',
+      
+    // Contact Page
+    contact_title: 'Kontaktujte Nás',
+    contact_subtitle: 'Máte otázky alebo si želáte špeciálnu konzultáciu? Sme tu pre vás. Nájdete nás v srdci Košíc.',
+    contact_opening_hours: 'Otváracie Hodiny',
+    contact_hours_mf: 'Pondelok - Piatok',
+    contact_form_name: 'Vaše Meno',
+    contact_form_email: 'Váš E-mail',
+    contact_form_message: 'Vaša Správa',
+    contact_form_send: 'Odoslať Správu',
+    contact_notification_success_title: 'Správa Odoslaná',
+    contact_notification_success_message: 'Ďakujeme! Ozveme sa vám čo najskôr.',
+    contact_notification_error_title: 'Chyba',
+    contact_notification_error_message: 'Prosím, vyplňte všetky polia správne.',
   },
   en: {
     // Nav
+    nav_home: 'Home',
+    nav_about: 'About Us',
+    nav_contact: 'Contact',
     navServices: 'Services',
     navEshop: 'E-shop',
     navVirtualTryOn: 'Virtual Try-On',
@@ -804,5 +824,19 @@ export const translations: { [lang: string]: TranslationKeys } = {
     checkout_error_message: 'Please fill in all required fields.',
     checkout_success_title: 'Order Received!',
     checkout_success_message: 'Thank you for your purchase. We have sent a confirmation to your email.',
+      
+    // Contact Page
+    contact_title: 'Contact Us',
+    contact_subtitle: 'Have questions or wish for a special consultation? We are here for you. Find us in the heart of Košice.',
+    contact_opening_hours: 'Opening Hours',
+    contact_hours_mf: 'Monday - Friday',
+    contact_form_name: 'Your Name',
+    contact_form_email: 'Your Email',
+    contact_form_message: 'Your Message',
+    contact_form_send: 'Send Message',
+    contact_notification_success_title: 'Message Sent',
+    contact_notification_success_message: 'Thank you! We will get back to you as soon as possible.',
+    contact_notification_error_title: 'Error',
+    contact_notification_error_message: 'Please fill in all fields correctly.',
   }
 };

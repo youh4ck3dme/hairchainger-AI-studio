@@ -1,6 +1,6 @@
 # Papi Hair Design PRO - Web & Mobile Platform
 
-![Papi Hair Design Logo](public/assets/logo.webp)
+![Papi Hair Design Logo](/assets/logo.webp)
 
 A high-end, innovative web & mobile platform for the Papi Hair Design salon in Košice. This project showcases a modern, performant, and feature-rich Progressive Web App (PWA) built with React, TypeScript, and powered by the Google Gemini API.
 

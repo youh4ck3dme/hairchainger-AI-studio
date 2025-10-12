@@ -23,18 +23,13 @@ import Profile from './components/Profile';
 import ChatAssistant from './components/ChatAssistant';
 import Checkout from './components/Checkout';
 import Starfield from './components/Starfield';
+import Contact from './components/Contact';
 
 
-// Import contexts
-import { LanguageProvider } from './context/LanguageContext';
-import { NotificationProvider } from './context/NotificationContext';
+// Import contexts and providers
+import { AppContextProvider } from './context/AppContext'; // Refactored provider
 import { NotificationContainer } from './components/NotificationContainer';
-import { CartProvider } from './context/CartContext';
-import { AuthProvider } from './context/AuthContext';
-import { SavedLooksProvider } from './context/SavedLooksContext';
-import { ChatProvider } from './context/ChatContext';
-import { ThemeProvider } from './context/ThemeContext';
-import { ProfileNotificationProvider, useProfileNotifications } from './context/ProfileNotificationContext';
+import { useProfileNotifications } from './context/ProfileNotificationContext';
 import { useAuth } from './context/AuthContext';
 import { useTranslation } from './hooks/useTranslation';
 import { checkAndTriggerNotifications } from './services/notificationService';
@@ -48,6 +43,7 @@ export type NavigationIntent =
     | { view: 'shop' }
     | { view: 'profile' }
     | { view: 'checkout' }
+    | { view: 'contact' }
     | { view: 'blogPost'; postId: string };
 
 const NotificationTrigger: React.FC = () => {
@@ -82,6 +78,7 @@ const AppContent: React.FC = () => {
             case 'shop': return { view: 'shop' };
             case 'profile': return { view: 'profile' };
             case 'checkout': return { view: 'checkout' };
+            case 'contact': return { view: 'contact' };
             case 'blogPost':
                 if (param) return { view: 'blogPost', postId: param };
                 return { view: 'main', sectionId: 'blog' }; // Fallback to blog section
@@ -180,6 +177,7 @@ const AppContent: React.FC = () => {
             case 'shop': return <Shop />;
             case 'profile': return <Profile onNavigate={handleNavigate} />;
             case 'checkout': return <Checkout onNavigate={handleNavigate} />;
+            case 'contact': return <Contact onNavigate={handleNavigate} />;
             case 'blogPost': return <BlogPostDetail postId={navigationIntent.postId} onNavigate={handleNavigate} />;
             case 'main':
             default:
@@ -211,23 +209,9 @@ const AppContent: React.FC = () => {
 
 const App: React.FC = () => {
     return (
-        <ThemeProvider>
-            <LanguageProvider>
-                <NotificationProvider>
-                    <CartProvider>
-                        <AuthProvider>
-                            <SavedLooksProvider>
-                                <ChatProvider>
-                                    <ProfileNotificationProvider>
-                                        <AppContent />
-                                    </ProfileNotificationProvider>
-                                </ChatProvider>
-                            </SavedLooksProvider>
-                        </AuthProvider>
-                    </CartProvider>
-                </NotificationProvider>
-            </LanguageProvider>
-        </ThemeProvider>
+        <AppContextProvider>
+            <AppContent />
+        </AppContextProvider>
     );
 };
 
