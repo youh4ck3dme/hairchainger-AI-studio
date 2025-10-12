@@ -26,10 +26,10 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
             <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="max-w-4xl mx-auto">
                     <div className={`text-center stagger-children ${isVisible ? 'is-visible' : ''}`}>
-                        <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold uppercase mb-4 text-white tracking-widest text-3d">
+                        <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold uppercase mb-4 text-white tracking-widest">
                             PAPI HAIR DESIGN
                         </h1>
-                        <h2 className="text-xl md:text-2xl font-serif text-[var(--color-accent)] mb-8">
+                        <h2 className="text-xl md:text-2xl text-[var(--color-accent)] mb-8">
                             {t('heroSubtitle')}
                         </h2>
                         <p className="text-base text-gray-300 mb-6 leading-relaxed">

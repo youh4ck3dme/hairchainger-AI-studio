@@ -9,7 +9,7 @@
 
     <!-- PWA & SEO Meta Tags -->
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#0B0B10">
+    <meta name="theme-color" content="#000000">
 
     <!-- Primary Meta Tags -->
     <meta name="description" content="Objavte Papi Hair Design v Košiciach. Prémiové strihy, farbenie, AI virtuálne vyskúšanie účesu, e-shop s exkluzívnymi produktmi a VIP klub.">
@@ -30,6 +30,31 @@
     <meta property="twitter:image" content="https://papi-hair-design.sk/assets/og-image.jpg">
     
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              serif: ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'SF Pro Text', 'Inter', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'Noto Sans', 'sans-serif'],
+            },
+            colors: {
+              gray: { // Using a neutral gray palette (like zinc) to avoid blue tints
+                50: '#fafafa', 
+                100: '#f4f4f5',
+                200: '#e4e4e7',
+                300: '#d4d4d8',
+                400: '#a1a1aa',
+                500: '#71717a',
+                600: '#52525b',
+                700: '#3f3f46',
+                800: '#27272a',
+                900: '#18181b',
+              }
+            }
+          }
+        }
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -71,10 +96,10 @@
         --color-text-primary: #FFFFFF;
         --color-text-secondary: #e5e7eb; /* gray-200 */
         --color-text-tertiary: #9ca3af; /* gray-400 */
-        --color-text-inverted: #0B0B10;
+        --color-text-inverted: #000000; /* Pure black for the new theme */
         --color-border-primary: #374151; /* gray-700 */
         --color-border-secondary: rgba(255, 255, 255, 0.1);
-        --color-card-bg: rgba(17, 24, 39, 0.6);
+        --color-card-bg: rgba(10, 10, 10, 0.65); /* Darker, more neutral glass for black mirror effect */
         --color-card-border: rgba(255, 255, 255, 0.1);
         --color-input-bg: #1f2937; /* gray-800 */
         --color-input-border: #4b5563; /* gray-600 */
@@ -110,10 +135,12 @@
         inset: 0;
         z-index: -2;
         pointer-events: none;
-        background-color: #060814;
+        background-color: rgba(0, 0, 0, 0.7); /* Pure black with 30% transparency for the mirror effect */
         background-image: 
-          radial-gradient(ellipse at 20% 80%, rgba(90, 50, 150, 0.15) 0%, transparent 70%),
-          radial-gradient(ellipse at 80% 30%, rgba(50, 120, 150, 0.15) 0%, transparent 70%);
+          /* A subtle, cool white glow from the top left corner, like a reflection */
+          radial-gradient(ellipse at 15% 25%, rgba(200, 200, 220, 0.08) 0%, transparent 70%),
+          /* A wider, softer glow from the bottom right, adding depth */
+          radial-gradient(ellipse at 85% 90%, rgba(120, 120, 150, 0.05) 0%, transparent 80%);
       }
       
       /* Ensure consistent font inheritance for form elements */
@@ -150,6 +177,14 @@
           0px 10px 12px rgba(0, 0, 0, 0.2);
       }
       html.dark .text-3d {
+         text-shadow: 
+          0px 1px 0px rgba(255, 255, 255, 0.1),
+          0px 2px 0px rgba(0, 0, 0, 0.7),
+          0px 4px 4px rgba(0, 0, 0, 0.5),
+          0px 7px 8px rgba(0, 0, 0, 0.3),
+          0px 10px 12px rgba(0, 0, 0, 0.2);
+      }
+      html.dark h1, html.dark h2, html.dark h3 {
          text-shadow: 
           0px 1px 0px rgba(255, 255, 255, 0.1),
           0px 2px 0px rgba(0, 0, 0, 0.7),

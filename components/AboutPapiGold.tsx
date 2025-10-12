@@ -24,7 +24,7 @@ const AboutPapiGold: React.FC = () => {
                          />
                     </div>
                     <div className={`stagger-children ${isVisible ? 'is-visible' : ''}`} style={{animationDelay: '200ms'}}>
-                        <h2 className="text-5xl md:text-6xl font-serif font-bold text-white mb-6 text-3d">
+                        <h2 className="text-5xl md:text-6xl font-bold text-white mb-6">
                             {t('papiGoldTitle')}
                         </h2>
                         <p className="text-lg text-gray-300 leading-relaxed">

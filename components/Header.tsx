@@ -116,7 +116,7 @@ const Header: React.FC<HeaderProps> = ({ onNavigate, isMenuOpen, setIsMenuOpen }
             {/* Mobile Nav Panel */}
             <div
                 id={menuId}
-                className={`fixed top-0 right-0 bottom-0 z-40 w-full max-w-xs bg-[#0B0B10]/95 backdrop-blur-lg transition-transform duration-300 ease-in-out lg:hidden ${isMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}
+                className={`fixed top-0 right-0 bottom-0 z-40 w-full max-w-xs bg-black/95 backdrop-blur-lg transition-transform duration-300 ease-in-out lg:hidden ${isMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="mobile-menu-title"
