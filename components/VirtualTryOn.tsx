@@ -8,7 +8,6 @@ import { useNotification } from '../hooks/useNotification';
 import { useAuth } from '../context/AuthContext';
 import { useSavedLooks } from '../context/SavedLooksContext';
 import { editImageWithGemini } from '../services/geminiService';
-import ARHairTryOn from './ARHairTryOn';
 import { useChat } from '../context/ChatContext';
 import VtoControlPanel from './VtoControlPanel';
 
@@ -18,7 +17,6 @@ interface VirtualTryOnProps {
     onNavigate: (intent: NavigationIntent) => void;
 }
 
-type VtoMode = 'edit' | 'ar';
 type FaceDetectorStatus = 'loading' | 'ready' | 'checking' | 'error';
 
 const VirtualTryOn: React.FC<VirtualTryOnProps> = ({ onNavigate }) => {
@@ -29,7 +27,6 @@ const VirtualTryOn: React.FC<VirtualTryOnProps> = ({ onNavigate }) => {
     const { saveLook } = useSavedLooks();
     const { userImageForTryOn, setUserImageForTryOn, userImageMimeType, setUserImageMimeType, stylePromptForTryOn, setStylePromptForTryOn } = useChat();
 
-    const [activeMode, setActiveMode] = useState<VtoMode>('edit');
     const [sourceImage, setSourceImage] = useState<string | null>(null);
     const [sourceImageType, setSourceImageType] = useState<string | null>(null);
     const [generatedImage, setGeneratedImage] = useState<string | null>(null);
@@ -79,7 +76,6 @@ const VirtualTryOn: React.FC<VirtualTryOnProps> = ({ onNavigate }) => {
 
     useEffect(() => {
         if (userImageForTryOn && stylePromptForTryOn && userImageMimeType) {
-            setActiveMode('edit');
             setSourceImage(userImageForTryOn);
             setSourceImageType(userImageMimeType);
             handleGenerate(stylePromptForTryOn);
@@ -143,13 +139,6 @@ const VirtualTryOn: React.FC<VirtualTryOnProps> = ({ onNavigate }) => {
         }
     };
     
-    const ModeSwitcher = () => (
-        <div className="vto-mode-switcher">
-            <button onClick={() => setActiveMode('edit')} className={`vto-mode-btn ${activeMode === 'edit' ? 'active' : ''}`}>{t('vto_tab_ai_edit')}</button>
-            <button onClick={() => setActiveMode('ar')} className={`vto-mode-btn ${activeMode === 'ar' ? 'active' : ''}`}>{t('vto_tab_ar')}</button>
-        </div>
-    );
-    
     const uploaderStateText = faceDetectorStatus === 'loading' ? t('vto_face_api_loading_models') : t('vto_upload_cta');
 
     return (
@@ -157,40 +146,37 @@ const VirtualTryOn: React.FC<VirtualTryOnProps> = ({ onNavigate }) => {
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                 <SectionHeader title={t('vto_title')} subtitle={t('vto_subtitle')} />
                 <div className="vto-container-redesigned">
-                    <ModeSwitcher />
-                    {activeMode === 'ar' ? <ARHairTryOn /> : (
-                        !sourceImage ? (
-                            <div className="min-h-[400px] flex items-center justify-center" onDrop={handleDrop} onDragOver={handleDragEvents} onDragEnter={() => setIsDraggingOver(true)} onDragLeave={() => setIsDraggingOver(false)}>
-                                <div className={`vto-upload-placeholder w-full h-full border-2 border-dashed rounded-lg ${isDraggingOver ? 'border-[var(--color-accent)] bg-[rgba(212,175,55,0.1)]' : 'border-[var(--color-border-primary)]'}`} onClick={() => faceDetectorStatus === 'ready' && fileInputRef.current?.click()}>
-                                    <Icon id={faceDetectorStatus === 'loading' ? 'loader' : 'camera'} className={`w-16 h-16 text-gray-500 mb-4 ${faceDetectorStatus === 'loading' ? 'animate-spin' : ''}`} />
-                                    <p className="font-bold text-white text-xl">{uploaderStateText}</p>
-                                    <p className="text-sm text-gray-400">{t('vto_upload_subtext')}</p>
-                                    <input type="file" accept="image/png, image/jpeg" ref={fileInputRef} onChange={handleFileChange} className="hidden" disabled={faceDetectorStatus !== 'ready'} />
-                                </div>
+                    {!sourceImage ? (
+                        <div className="min-h-[400px] flex items-center justify-center" onDrop={handleDrop} onDragOver={handleDragEvents} onDragEnter={() => setIsDraggingOver(true)} onDragLeave={() => setIsDraggingOver(false)}>
+                            <div className={`vto-upload-placeholder w-full h-full border-2 border-dashed rounded-lg ${isDraggingOver ? 'border-[var(--color-accent)] bg-[rgba(212,175,55,0.1)]' : 'border-[var(--color-border-primary)]'}`} onClick={() => faceDetectorStatus === 'ready' && fileInputRef.current?.click()}>
+                                <Icon id={faceDetectorStatus === 'loading' ? 'loader' : 'camera'} className={`w-16 h-16 text-gray-500 mb-4 ${faceDetectorStatus === 'loading' ? 'animate-spin' : ''}`} />
+                                <p className="font-bold text-white text-xl">{uploaderStateText}</p>
+                                <p className="text-sm text-gray-400">{t('vto_upload_subtext')}</p>
+                                <input type="file" accept="image/png, image/jpeg" ref={fileInputRef} onChange={handleFileChange} className="hidden" disabled={faceDetectorStatus !== 'ready'} />
                             </div>
-                        ) : (
-                            <div className="vto-wrapper animate-fade-in-up">
-                                <div className="vto-main-panel">
-                                    <div className="vto-image-container">
-                                        <h3 className="vto-image-header">{t('vto_source_image_title')}</h3>
-                                        <div className="vto-image-box"><img src={sourceImage} alt={t('vto_source_image_alt')} /></div>
-                                    </div>
-                                    <div className="vto-image-container">
-                                        <h3 className="vto-image-header">{t('vto_generated_image_title')}</h3>
-                                        <div className="vto-image-box">
-                                            {isLoading && <div className="vto-loader"><div className="spinner"></div></div>}
-                                            {generatedImage && !isLoading && <img src={generatedImage} alt={t('vto_generated_image_alt')} />}
-                                            {!generatedImage && !isLoading && <Icon id="sparkles" className="w-12 h-12 text-gray-500" />}
-                                        </div>
-                                    </div>
-                                    {generatedImage && <div className="md:col-span-2 vto-actions">
-                                        <button onClick={() => fileInputRef.current?.click()} className="vto-action-btn"><Icon id="refresh" className="w-5 h-5"/>{t('vto_button_changePhoto')}</button>
-                                        {isAuthenticated && <button onClick={handleSaveLook} className="vto-action-btn"><Icon id="heart" className="w-5 h-5"/>{t('vto_button_saveLook')}</button>}
-                                    </div>}
+                        </div>
+                    ) : (
+                        <div className="vto-wrapper animate-fade-in-up">
+                            <div className="vto-main-panel">
+                                <div className="vto-image-container">
+                                    <h3 className="vto-image-header">{t('vto_source_image_title')}</h3>
+                                    <div className="vto-image-box"><img src={sourceImage} alt={t('vto_source_image_alt')} /></div>
                                 </div>
-                                <VtoControlPanel onGenerate={handleGenerate} isLoading={isLoading} sourceImageExists={!!sourceImage} />
+                                <div className="vto-image-container">
+                                    <h3 className="vto-image-header">{t('vto_generated_image_title')}</h3>
+                                    <div className="vto-image-box">
+                                        {isLoading && <div className="vto-loader"><div className="spinner"></div></div>}
+                                        {generatedImage && !isLoading && <img src={generatedImage} alt={t('vto_generated_image_alt')} />}
+                                        {!generatedImage && !isLoading && <Icon id="sparkles" className="w-12 h-12 text-gray-500" />}
+                                    </div>
+                                </div>
+                                {generatedImage && <div className="md:col-span-2 vto-actions">
+                                    <button onClick={() => fileInputRef.current?.click()} className="vto-action-btn"><Icon id="refresh" className="w-5 h-5"/>{t('vto_button_changePhoto')}</button>
+                                    {isAuthenticated && <button onClick={handleSaveLook} className="vto-action-btn"><Icon id="heart" className="w-5 h-5"/>{t('vto_button_saveLook')}</button>}
+                                </div>}
                             </div>
-                        )
+                            <VtoControlPanel onGenerate={handleGenerate} isLoading={isLoading} sourceImageExists={!!sourceImage} />
+                        </div>
                     )}
                 </div>
             </div>

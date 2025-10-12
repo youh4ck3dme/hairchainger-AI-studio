@@ -4,50 +4,18 @@ import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import { products } from '../constants';
 import { NavigationIntent } from '../App';
 import SectionHeader from './SectionHeader';
+import { ProductCard } from './ProductCard';
 
 interface FeaturedProductsProps {
     onNavigate: (intent: NavigationIntent) => void;
 }
 
-const ProductSlideshow: React.FC = () => {
-    const { t } = useTranslation();
-
-    const getProductNameParts = (nameId: string) => {
-        const name = t(nameId);
-        const words = name.split(' ');
-        if (words.length > 1) {
-            return {
-                main: words[0],
-                span: words.slice(1).join(' ')
-            };
-        }
-        return { main: name, span: '' };
-    };
-
-    return (
-        <div className="slideshow-container">
-            <div className="slideshow">
-                {products.map((product, index) => {
-                    const { main, span } = getProductNameParts(product.nameId);
-                    return (
-                        <div className="slide" style={{ '--i': index } as React.CSSProperties} key={product.id}>
-                            <h2>
-                                {main}
-                                <span>{span}</span>
-                            </h2>
-                            <img src={product.image} alt={t(product.nameId)} loading="lazy" />
-                        </div>
-                    );
-                })}
-            </div>
-        </div>
-    );
-};
-
-
 const FeaturedProducts: React.FC<FeaturedProductsProps> = ({ onNavigate }) => {
     const { t } = useTranslation();
     const { ref, isVisible } = useScrollAnimation<HTMLElement>();
+
+    // Use the first 9 products as featured, as per the request
+    const featuredProducts = products.slice(0, 9);
 
     return (
         <section
@@ -58,7 +26,13 @@ const FeaturedProducts: React.FC<FeaturedProductsProps> = ({ onNavigate }) => {
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                 <SectionHeader title={t('featuredProducts_title')} subtitle={t('featuredProducts_subtitle')} />
                 
-                <ProductSlideshow />
+                <div className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 stagger-children ${isVisible ? 'is-visible' : ''}`}>
+                    {featuredProducts.map((product, index) => (
+                        <div key={product.id} style={{ animationDelay: `${index * 100}ms` }}>
+                           <ProductCard product={product} />
+                        </div>
+                    ))}
+                </div>
 
                 <div className="text-center mt-20">
                     <button
