@@ -20,10 +20,11 @@ export const siteConfig = {
     phone: '+421949459624',
     email: 'papihairdesign@gmail.com',
     address: 'Trieda SNP 61, Kosice, Slovakia',
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Trieda+SNP+61,+Kosice,+Slovakia',
+    mapsUrl: 'https://www.google.com/maps/place/PAPI+Hair+Design/@48.7074223,21.2201857,14z',
   },
   socials: {
     instagram: 'https://www.instagram.com/papi_hair_design/',
+    facebook: 'https://www.facebook.com/papihairdesign/',
   },
   links: {
       booking: 'https://services.bookio.com/papi-hair-design/widget?lang=sk',

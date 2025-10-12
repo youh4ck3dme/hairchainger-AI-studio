@@ -47,26 +47,27 @@ const InstagramFeed: React.FC = () => {
                 </div>
                 <div className="content-pane">
                     <div className="ig-grid">
-                        <blockquote 
-                            className="instagram-media"
-                            data-instgrm-permalink="https://www.instagram.com/p/DOEr9LCiIS3/"
-                            data-instgrm-version="14">
-                        </blockquote>
-                        <blockquote 
-                            className="instagram-media"
-                            data-instgrm-permalink="https://www.instagram.com/p/C2Imuq9oPHh/"
-                            data-instgrm-version="14">
-                        </blockquote>
-                        <blockquote 
-                            className="instagram-media"
-                            data-instgrm-permalink="https://www.instagram.com/p/DN-ld-yCICu/"
-                            data-instgrm-version="14">
-                        </blockquote>
-                         <blockquote 
-                            className="instagram-media"
-                            data-instgrm-permalink="https://www.instagram.com/p/C8_XzayI4qN/"
-                            data-instgrm-version="14">
-                        </blockquote>
+                        <div className="ig-post-wrapper">
+                            <blockquote 
+                                className="instagram-media"
+                                data-instgrm-permalink="https://www.instagram.com/p/DOEr9LCiIS3/"
+                                data-instgrm-version="14">
+                            </blockquote>
+                        </div>
+                        <div className="ig-post-wrapper">
+                            <blockquote 
+                                className="instagram-media"
+                                data-instgrm-permalink="https://www.instagram.com/p/C2Imuq9oPHh/"
+                                data-instgrm-version="14">
+                            </blockquote>
+                        </div>
+                        <div className="ig-post-wrapper">
+                            <blockquote 
+                                className="instagram-media"
+                                data-instgrm-permalink="https://www.instagram.com/p/DN-ld-yCICu/"
+                                data-instgrm-version="14">
+                            </blockquote>
+                        </div>
                     </div>
                 </div>
             </div>

@@ -277,6 +277,14 @@ export const translations: { [lang: string]: TranslationKeys } = {
     product_mousse_desc: 'Pena pre maximálny objem a flexibilnú fixáciu.',
     product_conditioner_name: 'Repair Conditioner',
     product_conditioner_desc: 'Regeneračný kondicionér pre poškodené a oslabené vlasy.',
+    product_milkshake_colour_maintainer_name: 'Milk Shake colour maintainer shampoo',
+    product_milkshake_colour_maintainer_desc: 'Hydratačný ochranný šampón na farbené vlasy.',
+    product_milkshake_icy_blond_name: 'Milk Shake icy blond shampoo',
+    product_milkshake_icy_blond_desc: 'Špecifický šampón pre blond vlasy.',
+    product_behair_polar_blond_name: 'BEHAIR Polar blond kondicionér',
+    product_behair_polar_blond_desc: 'Pre dokonale platinové vlasy.',
+    product_milkshake_silver_shine_name: 'Milk Shake silver shine conditioner',
+    product_milkshake_silver_shine_desc: 'Kondicionér na blond alebo šedivé vlasy.',
 
     // Instagram
     instagram_title: 'Sledujte Nás',
@@ -548,7 +556,6 @@ export const translations: { [lang: string]: TranslationKeys } = {
     vto_error_no_image_prompt: 'Please upload a photo and select or enter a style.',
     vto_error_no_api_key: 'This service is temporarily unavailable. Please try again later.',
     vto_error_safety: 'The content was blocked for safety reasons. Please try a different photo or description.',
-    // FIX: Removed extraneous single quote from key which caused a syntax error.
     vto_error_invalid_file_type: 'Please upload an image file (JPEG, PNG).',
     vto_success_title: 'Done!',
     vto_success_message: 'Your new look has been successfully generated.',
@@ -694,6 +701,14 @@ export const translations: { [lang: string]: TranslationKeys } = {
     product_mousse_desc: 'Mousse for maximum volume and flexible hold.',
     product_conditioner_name: 'Repair Conditioner',
     product_conditioner_desc: 'Regenerating conditioner for damaged and weakened hair.',
+    product_milkshake_colour_maintainer_name: 'Milk Shake Colour Maintainer Shampoo',
+    product_milkshake_colour_maintainer_desc: 'Hydrating and protective shampoo for colored hair.',
+    product_milkshake_icy_blond_name: 'Milk Shake Icy Blond Shampoo',
+    product_milkshake_icy_blond_desc: 'Specific shampoo for blond hair.',
+    product_behair_polar_blond_name: 'BEHAIR Polar Blond Conditioner',
+    product_behair_polar_blond_desc: 'For perfectly platinum hair.',
+    product_milkshake_silver_shine_name: 'Milk Shake Silver Shine Conditioner',
+    product_milkshake_silver_shine_desc: 'Conditioner for blond or gray hair.',
 
     // Instagram
     instagram_title: 'Follow Us',
@@ -803,7 +818,6 @@ export const translations: { [lang: string]: TranslationKeys } = {
     chat_try_this_style: 'Try this style',
     chat_view_product: 'Add to Cart',
     chat_recommendation_intro: 'Based on your photo, I think these styles would suit you:',
-    // FIX: Removed extraneous single quote from key which caused a syntax error.
     chat_drop_image: 'Drop image to send',
     
     // Checkout

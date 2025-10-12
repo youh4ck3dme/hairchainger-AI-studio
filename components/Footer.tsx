@@ -130,6 +130,9 @@ const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                             &copy; {new Date().getFullYear()} {t('footer_copyright')}
                         </p>
                         <div className="flex justify-center gap-6">
+                            <a href={siteConfig.socials.facebook} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors" aria-label="Facebook">
+                                <Icon id="facebook" className="w-6 h-6" />
+                            </a>
                             <a href={siteConfig.socials.instagram} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors" aria-label="Instagram">
                                 <Icon id="instagram" className="w-6 h-6" />
                             </a>

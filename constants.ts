@@ -138,6 +138,34 @@ export const products: Product[] = [
         descriptionId: 'product_conditioner_desc',
         price: 21.00,
         image: '/assets/papi-product-conditioner.jpg'
+    },
+    {
+        id: 'milkshake_colour_maintainer',
+        nameId: 'product_milkshake_colour_maintainer_name',
+        descriptionId: 'product_milkshake_colour_maintainer_desc',
+        price: 10.20,
+        image: '/assets/papi-product-milkshake-colour-maintainer.jpg'
+    },
+    {
+        id: 'milkshake_icy_blond',
+        nameId: 'product_milkshake_icy_blond_name',
+        descriptionId: 'product_milkshake_icy_blond_desc',
+        price: 14.40,
+        image: '/assets/papi-product-milkshake-icy-blond.jpg'
+    },
+    {
+        id: 'behair_polar_blond',
+        nameId: 'product_behair_polar_blond_name',
+        descriptionId: 'product_behair_polar_blond_desc',
+        price: 11.00,
+        image: '/assets/papi-product-behair-polar-blond.jpg'
+    },
+    {
+        id: 'milkshake_silver_shine',
+        nameId: 'product_milkshake_silver_shine_name',
+        descriptionId: 'product_milkshake_silver_shine_desc',
+        price: 12.20,
+        image: '/assets/papi-product-milkshake-silver-shine.jpg'
     }
 ];
 
