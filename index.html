@@ -379,8 +379,8 @@
       
       .hairstyle-title { position: relative; text-align: center; }
 
-      /* Virtual Try On (VTO) Component Styles */
-      .vto-container {
+      /* === START VTO REDESIGN STYLES === */
+      .vto-container-redesigned {
           background-color: var(--color-card-bg);
           backdrop-filter: blur(var(--backdrop-blur-amount));
           -webkit-backdrop-filter: blur(var(--backdrop-blur-amount));
@@ -389,51 +389,53 @@
           padding: 1rem;
           overflow: hidden;
       }
-      @media (min-width: 768px) { .vto-container { padding: 2rem; } }
-
-      .vto-tabs {
-          display: flex;
-          overflow-x: auto;
-          border-bottom: 1px solid var(--color-border-primary);
-          margin-bottom: 1.5rem;
-          padding-bottom: 0.5rem;
-          -ms-overflow-style: none;
-          scrollbar-width: none;
+      @media (min-width: 768px) { .vto-container-redesigned { padding: 2rem; } }
+      
+      .vto-mode-switcher {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 2rem;
+        padding: 0.25rem;
+        background-color: rgba(128,128,128,0.15);
+        border-radius: 9999px;
       }
-      .vto-tabs::-webkit-scrollbar { display: none; }
-
-      .vto-tab {
-          padding: 0.75rem 1rem;
-          font-size: 0.875rem;
-          font-weight: 600;
-          color: var(--color-text-tertiary);
-          border-bottom: 3px solid transparent;
-          transition: color 0.3s, border-color 0.3s;
-          white-space: nowrap;
-          text-transform: uppercase;
-          letter-spacing: 0.05em;
+      .vto-mode-btn {
+        padding: 0.5rem 1.5rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--color-text-tertiary);
+        border-radius: 9999px;
+        transition: color 0.3s, background-color 0.3s;
+        white-space: nowrap;
       }
-      .vto-tab:hover { color: var(--color-text-primary); }
-      .vto-tab.active {
-          color: var(--color-accent);
-          border-bottom-color: var(--color-accent);
+      .vto-mode-btn.active {
+        color: var(--color-accent-text);
+        background-color: var(--color-accent);
+        box-shadow: 0 4px 10px rgba(212, 175, 55, 0.2);
       }
 
-      .vto-content { padding-top: 1rem; }
-      .vto-content-wrapper { display: flex; flex-direction: column; gap: 2rem; }
-      .vto-image-panel {
-          display: grid;
-          grid-template-columns: 1fr;
-          gap: 2rem;
+      .vto-wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
       }
-      @media (min-width: 768px) { .vto-image-panel { grid-template-columns: 1fr 1fr; } }
-
+      @media (min-width: 1024px) { .vto-wrapper { flex-direction: row; } }
+      
+      .vto-main-panel {
+        flex-grow: 1;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        min-height: 400px;
+      }
+      @media (min-width: 768px) { .vto-main-panel { grid-template-columns: 1fr 1fr; } }
+      
       .vto-image-container { display: flex; flex-direction: column; }
       .vto-image-header {
-          font-size: 1.25rem;
-          font-weight: 700;
+          font-size: 1rem;
+          font-weight: 600;
           color: var(--color-text-primary);
-          margin-bottom: 1rem;
+          margin-bottom: 0.75rem;
           text-align: center;
       }
       .vto-image-box {
@@ -449,224 +451,153 @@
           justify-content: center;
           transition: border-color 0.3s, background-color 0.3s;
       }
-      .vto-image-box:hover { border-color: var(--color-accent); }
-      .vto-image-box.dragging-over {
+      .vto-image-box img { width: 100%; height: 100%; object-fit: cover; }
+      
+      .vto-upload-placeholder {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 1rem;
+        cursor: pointer;
+        width: 100%; height: 100%;
+        transition: background-color 0.2s;
+      }
+      .vto-upload-placeholder:hover { background-color: rgba(212, 175, 55, 0.05); }
+
+      .vto-upload-placeholder.dragging-over {
         border-color: var(--color-accent);
         border-style: solid;
         background-color: rgba(212, 175, 55, 0.1);
       }
-      .vto-image-box img {
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-      }
-      .vto-image-placeholder {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          justify-content: center;
-          text-align: center;
-          padding: 1rem;
-          cursor: pointer;
-      }
-      .vto-image-placeholder p:first-of-type { color: var(--color-text-primary); }
-      .vto-image-placeholder p:last-of-type { color: var(--color-text-tertiary); }
       .vto-loader {
-          position: absolute;
-          inset: 0;
-          display: flex;
-          align-items: center;
-          justify-content: center;
+          position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
           background-color: rgba(17, 24, 39, 0.7);
       }
       .vto-loader .spinner {
-          width: 3rem; height: 3rem;
-          border: 4px solid var(--color-border-primary);
-          border-top-color: var(--color-accent);
-          border-radius: 50%;
+          width: 3rem; height: 3rem; border: 4px solid var(--color-border-primary);
+          border-top-color: var(--color-accent); border-radius: 50%;
           animation: spin 1s linear infinite;
       }
       @keyframes spin { to { transform: rotate(360deg); } }
-
       .vto-actions {
           display: flex;
           justify-content: center;
           gap: 1rem;
-          margin-top: -1rem;
+          margin-top: 1rem;
       }
       .vto-action-btn {
-          display: inline-flex;
-          align-items: center;
-          gap: 0.5rem;
-          padding: 0.5rem 1rem;
-          background-color: rgba(128, 128, 128, 0.1);
-          border: 1px solid rgba(128, 128, 128, 0.2);
-          color: var(--color-text-primary);
-          border-radius: 9999px;
-          font-size: 0.875rem;
-          font-weight: 600;
-          transition: background-color 0.2s;
+          display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem;
+          background-color: rgba(128, 128, 128, 0.1); border: 1px solid rgba(128, 128, 128, 0.2);
+          color: var(--color-text-primary); border-radius: 9999px;
+          font-size: 0.875rem; font-weight: 600; transition: background-color 0.2s;
       }
       html.dark .vto-action-btn {
-        background-color: rgba(255, 255, 255, 0.1);
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        color: white;
+        background-color: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); color: white;
       }
       .vto-action-btn:hover { background-color: rgba(128, 128, 128, 0.2); }
       html.dark .vto-action-btn:hover { background-color: rgba(255, 255, 255, 0.2); }
-
-      .vto-controls { margin-top: 2.5rem; }
-      .vto-controls-title {
-          font-size: 1.25rem;
-          font-weight: 700;
-          color: var(--color-text-primary);
-          margin-bottom: 1.5rem;
-          text-align: center;
+      
+      .vto-controls-panel {
+        width: 100%;
+        max-height: 80vh;
+        overflow-y: auto;
+        padding-right: 0.5rem;
       }
+      @media (min-width: 1024px) { .vto-controls-panel { width: 320px; flex-shrink: 0; } }
+
+      .accordion-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        padding: 1rem;
+        font-size: 1rem;
+        font-weight: 700;
+        text-align: left;
+        color: var(--color-text-primary);
+        background-color: rgba(128,128,128,0.1);
+        border: 1px solid var(--color-border-secondary);
+        border-radius: 0.5rem;
+        transition: background-color 0.3s;
+      }
+      .accordion-header:hover { background-color: rgba(128,128,128,0.2); }
+      .accordion-header svg { transition: transform 0.3s ease; }
+      .accordion-header[aria-expanded="true"] svg { transform: rotate(180deg); }
+      
+      .accordion-content {
+        overflow: hidden;
+        transition: max-height 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), padding 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      }
+      .accordion-content-inner { padding: 1.5rem 0.5rem; }
+      
       .vto-grid {
           display: grid;
           grid-template-columns: repeat(2, 1fr);
-          gap: 1.5rem;
+          gap: 1rem;
       }
-      @media (min-width: 640px) { .vto-grid { grid-template-columns: repeat(3, 1fr); } }
-      @media (min-width: 1024px) { .vto-grid { grid-template-columns: repeat(6, 1fr); } }
-
-      .vto-grid-item {
-          position: relative;
-          border-radius: 0.5rem;
-          overflow: hidden;
-          background-color: var(--color-input-bg);
-          transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s;
-          border: 1px solid var(--color-border-secondary);
+      .vto-grid-item--animated {
+        border: 1px solid var(--color-border-primary);
+        aspect-ratio: 1/1;
+        border-radius: 0.5rem;
+        overflow: hidden;
+        position: relative;
+        transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s;
       }
-      .vto-grid-item:hover:not(:disabled) {
+       .vto-grid-item--animated:hover:not(:disabled) {
           transform: translateY(-4px);
           box-shadow: var(--color-shadow-md);
           border-color: var(--color-accent);
       }
-      .vto-grid-item img {
-          width: 100%;
-          height: auto;
-          aspect-ratio: 1 / 1;
-          object-fit: cover;
-      }
-      .vto-grid-item span {
-          display: block;
-          padding: 0.75rem;
-          font-size: 0.75rem;
-          font-weight: 600;
-          text-align: center;
-          background-color: rgba(0,0,0,0.3);
-          color: var(--color-text-primary);
-      }
-      html.dark .vto-grid-item span {
-        color: white;
-      }
-      .vto-grid-item:disabled { opacity: 0.5; cursor: not-allowed; }
+      .vto-grid-item--animated:disabled { opacity: 0.5; cursor: not-allowed; }
 
-      /* Improved animated style-picker 'windows' with background image preview */
-      .vto-grid-item--animated {
-          border-width: 1px;
-          border-color: var(--color-border-primary);
-          aspect-ratio: 1 / 1;
-      }
-      .vto-grid-item--animated .vto-animated-bg {
-          position: absolute;
-          inset: 0;
-          width: 100%;
-          height: 100%;
-          background-size: cover;
-          background-position: center;
-          opacity: 0;
-          transform: scale(1.1);
+      .vto-animated-bg {
+          position: absolute; inset: 0; width: 100%; height: 100%;
+          background-size: cover; background-position: center;
+          opacity: 0; transform: scale(1.1);
           transition: opacity 0.4s ease-out, transform 0.4s ease-out;
           z-index: 0;
       }
-      .vto-grid-item--animated:hover:not(:disabled) .vto-animated-bg {
-          opacity: 0.4;
-          transform: scale(1);
+      .vto-grid-item--animated:hover:not(:disabled) .vto-animated-bg { opacity: 0.4; transform: scale(1); }
+
+      .vto-animated-content {
+          display: flex; flex-direction: column; align-items: center; justify-content: center;
+          gap: 0.5rem; height: 100%; padding: 0.5rem;
+          transition: opacity 0.3s ease-out; z-index: 2;
+          text-align: center;
       }
-      .vto-grid-item--animated .vto-animated-content {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          justify-content: center;
-          gap: 0.75rem;
-          height: 100%;
-          padding: 1rem;
-          transition: opacity 0.3s ease-out;
-          z-index: 2;
-      }
-      .vto-grid-item--animated span {
-          padding: 0;
-          background-color: transparent;
-          font-size: 0.875rem;
-          line-height: 1.25rem;
-          font-weight: 600;
+      .vto-animated-content span {
+          background-color: transparent; font-size: 0.75rem; line-height: 1.1; font-weight: 600;
           text-shadow: 0 1px 3px rgba(0,0,0,0.5);
       }
-      html:not(.dark) .vto-grid-item--animated .vto-animated-content {
-        background-color: rgba(255, 255, 255, 0.5);
-      }
-      html.dark .vto-grid-item--animated span {
-        color: white;
-      }
-      .vto-grid-item--animated::after {
-          content: '';
-          position: absolute;
-          top: -50%; left: -50%;
-          width: 200%; height: 200%;
-          background-image: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.2), transparent);
-          transform: translateX(-100%) rotate(30deg);
-          transition: transform 0.8s cubic-bezier(0.2, 1, 0.3, 1);
-          z-index: 1;
-      }
-      .vto-grid-item--animated:hover:not(:disabled)::after {
-          transform: translateX(100%) rotate(30deg);
-      }
-
-      .vto-grid-sos {
-          grid-template-columns: repeat(2, 1fr);
-      }
-      @media (min-width: 768px) { .vto-grid-sos { grid-template-columns: repeat(4, 1fr); } }
-
+      html:not(.dark) .vto-animated-content { background-color: rgba(255, 255, 255, 0.5); }
+      html.dark .vto-animated-content span { color: white; }
       .vto-grid-item-sos {
-          display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;
-          padding: 1.5rem 1rem;
-          border: 1px solid var(--color-border-primary);
-          border-radius: 0.5rem;
-          background-color: var(--color-input-bg);
-          color: var(--color-accent);
-          text-align: center;
-          transition: all 0.3s ease;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem;
+        padding: 1rem; border: 1px solid var(--color-border-primary); border-radius: 0.5rem;
+        background-color: var(--color-input-bg); color: var(--color-accent);
+        text-align: center; transition: all 0.3s ease;
       }
       .vto-grid-item-sos:hover:not(:disabled) {
-          background-color: var(--color-border-primary);
-          border-color: var(--color-accent);
-          color: var(--color-text-primary);
-          transform: translateY(-4px);
+          background-color: var(--color-border-primary); border-color: var(--color-accent);
+          color: var(--color-text-primary); transform: translateY(-4px);
       }
+      .vto-grid-item-sos span { font-weight: 700; font-size: 0.875rem; color: var(--color-text-primary); }
       html.dark .vto-grid-item-sos:hover:not(:disabled) { color: white; }
-
-      .vto-grid-item-sos span { font-weight: 700; color: var(--color-text-primary); }
       html.dark .vto-grid-item-sos span { color: white; }
       .vto-grid-item-sos:disabled { opacity: 0.5; cursor: not-allowed; }
-
       .vto-input {
-          width: 100%;
-          padding: 0.75rem 1rem;
-          border: 2px solid var(--color-border-primary);
-          border-radius: 9999px;
-          background-color: var(--color-input-bg);
-          color: var(--color-text-primary);
-          transition: border-color 0.3s, box-shadow 0.3s;
+          width: 100%; padding: 0.75rem 1rem; border: 2px solid var(--color-border-primary);
+          border-radius: 9999px; background-color: var(--color-input-bg);
+          color: var(--color-text-primary); transition: border-color 0.3s, box-shadow 0.3s;
           flex-grow: 1;
       }
       .vto-input:focus {
-          outline: none;
-          border-color: var(--color-accent);
+          outline: none; border-color: var(--color-accent);
           box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.3);
       }
+      /* === END VTO REDESIGN STYLES === */
       
       .vip-benefit { display: flex; align-items: flex-start; gap: 1rem; }
       .vip-benefit-icon-wrapper { flex-shrink: 0; width: 3rem; height: 3rem; border-radius: 9999px; background-color: rgba(212, 175, 55, 0.1); display: flex; align-items: center; justify-content: center; color: var(--color-accent); }

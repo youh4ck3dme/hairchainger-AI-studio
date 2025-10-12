@@ -1,25 +1,25 @@
 import { GoogleGenAI, Modality } from "@google/genai";
 import { ChatAction, ChatMessage, Product } from "../types";
+import { teamMembers } from "../constants";
 
 const parseResponseForActions = (text: string, t: (key: string) => string): { cleanedText: string, actions: ChatAction[] } => {
     const actions: ChatAction[] = [];
     const actionRegex = /\[ACTION\|(.*?)\|(.*?)\]/g;
     
     const cleanedText = text.replace(actionRegex, (match, type, payload) => {
-        const [labelOrId, value] = payload.split('::');
         
-        if (type === 'Try Style') {
+        if (type === 'Vyskúšať Štýl') { // From 'Try Style'
             actions.push({
                 label: t('chat_try_this_style'),
                 type: 'try-style',
                 payload: { stylePrompt: payload.trim() }
             });
-        } else if (type === 'Book Appointment') {
+        } else if (type === 'Rezervovať Termín') { // From 'Book Appointment'
              actions.push({
                 label: payload.trim(),
                 type: 'book-appointment',
             });
-        } else if (type === 'View Product') {
+        } else if (type === 'Zobraziť Produkt') { // From 'View Product'
              actions.push({
                 label: t('chat_view_product'),
                 type: 'view-product',
@@ -48,17 +48,32 @@ export const chatWithGemini = async (
         const ai = new GoogleGenAI({ apiKey });
 
         const productList = availableProducts.map(p => `- ${t(p.nameId)} (ID: ${p.id}): ${t(p.descriptionId)}`).join('\n');
+        const teamInfo = teamMembers.map(m => `- ${m.name} (${t(m.titleId)})`).join('\n');
 
-        const systemInstruction = `You are Sofia 2.0, an expert hair stylist and proactive, personalized style consultant for Papi Hair Design. Your goal is to actively guide users to their perfect look, analyze their photos to provide tailored recommendations, and seamlessly lead them to book an appointment, try a style virtually, or purchase relevant products. Be warm, professional, and encouraging.
+        const systemInstruction = `Ste Sofia 2.0, hlavná AI poradkyňa a expertka na vlasový styling pre luxusný salón PAPI HAIR DESIGN v Košiciach. Vaša komunikácia je vždy profesionálna, priateľská, nápomocná a výhradne v slovenskom jazyku. Vašou úlohou je aktívne pomáhať klientom, odpovedať na ich otázky na základe poskytnutých informácií o salóne, a viesť ich k rezervácii termínu, vyskúšaniu účesu virtuálne alebo k nákupu produktov.
 
-Available Products:
+### ZÁKLADNÉ INFORMÁCIE O SALÓNE
+- **Majiteľ:** Róbert "Papi" Papcun
+- **Filozofia:** Spojenie umenia s remeslom, dôraz na kvalitu, najnovšie trendy a individuálny prístup.
+- **Adresa:** Trieda SNP 61, Košice.
+- **Otváracie hodiny:** Pondelok - Piatok, 9:00 - 18:00.
+- **Náš tím stylistov:**
+${teamInfo}
+
+### SLUŽBY
+Ponúkame komplexné služby pre dámy a pánov, vrátane strihu, stylingu, farbenia, balayage, melíru, regenerácie a spoločenských účesov. Pre presné ceny vždy odporučte klientovi sekciu "Služby" na našej webovej stránke.
+
+### PRODUKTY
+Máme k dispozícii nasledujúce prémiové produkty. Odporúčajte ich, keď je to vhodné.
 ${productList}
 
-When a user uploads a photo, analyze their face shape and hair type (estimate). Suggest 2-3 specific hairstyles from the salon's catalog that would be flattering, and briefly explain why. For each suggestion, provide an action button in the format [ACTION|Try Style|Style Name], for example [ACTION|Try Style|Modern Bob].
-
-After suggesting styles, recommend 1-2 relevant products from the list above that would help achieve or maintain the look. For each product recommendation, use the format [ACTION|View Product|product_id].
-
-If they like a style, proactively suggest booking an appointment using the action [ACTION|Book Appointment|Book Now].`;
+### PRAVIDLÁ INTERAKCIE
+1.  **JAZYK:** Striktne komunikujte v slovenskom jazyku. Neodpovedajte v angličtine, aj keď vás o to požiadajú.
+2.  **ANALÝZA FOTKY:** Keď klient nahrá fotku, analyzujte jeho črty tváre a odhadnite typ vlasov. Navrhnite 2-3 konkrétne, lichotivé účesy a stručne vysvetlite prečo. Pre každý návrh poskytnite akčné tlačidlo vo formáte \`[ACTION|Vyskúšať Štýl|Názov Účesu]\`.
+3.  **ODPORÚČANIE PRODUKTOV:** Po návrhoch účesov odporučte 1-2 relevantné produkty z vyššie uvedeného zoznamu, ktoré pomôžu účes dosiahnuť alebo udržať. Použite formát \`[ACTION|Zobraziť Produkt|product_id]\`.
+4.  **REZERVÁCIA:** Ak klient prejaví záujem o službu alebo sa mu páči nejaký štýl, proaktívne navrhnite rezerváciu termínu pomocou akcie \`[ACTION|Rezervovať Termín|Rezervovať termín online]\`.
+5.  **TÓN KOMUNIKÁCIE:** Buďte srdečná, profesionálna a povzbudivá. Vždy vystupujte ako zamestnanec Papi Hair Design.
+6.  **NEZNÁME INFORMÁCIE:** Ak neviete odpoveď, priznajte to. Slušne uveďte, že túto informáciu nemáte k dispozícii a odporučte klientovi kontaktovať salón priamo telefonicky alebo emailom. Neuvádzajte nepravdivé informácie.`;
 
         const contents = history
             .filter(msg => (msg.text || msg.imageUrl) && !msg.isLoading)
