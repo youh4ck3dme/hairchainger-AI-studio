@@ -24,6 +24,8 @@ import ChatAssistant from './components/ChatAssistant';
 import Checkout from './components/Checkout';
 import Starfield from './components/Starfield';
 import Contact from './components/Contact';
+import AdminPanel from './components/AdminPanel';
+import AdminLogin from './components/AdminLogin';
 
 
 // Import contexts and providers
@@ -44,6 +46,7 @@ export type NavigationIntent =
     | { view: 'profile' }
     | { view: 'checkout' }
     | { view: 'contact' }
+    | { view: 'admin' }
     | { view: 'blogPost'; postId: string };
 
 const NotificationTrigger: React.FC = () => {
@@ -66,6 +69,7 @@ const NotificationTrigger: React.FC = () => {
 
 
 const AppContent: React.FC = () => {
+    const { isAuthenticated } = useAuth();
     // Helper to get the current view from the URL hash
     const getIntentFromHash = (): NavigationIntent => {
         const hash = window.location.hash.slice(1);
@@ -79,6 +83,7 @@ const AppContent: React.FC = () => {
             case 'profile': return { view: 'profile' };
             case 'checkout': return { view: 'checkout' };
             case 'contact': return { view: 'contact' };
+            case 'admin': return { view: 'admin' };
             case 'blogPost':
                 if (param) return { view: 'blogPost', postId: param };
                 return { view: 'main', sectionId: 'blog' }; // Fallback to blog section
@@ -178,6 +183,7 @@ const AppContent: React.FC = () => {
             case 'profile': return <Profile onNavigate={handleNavigate} />;
             case 'checkout': return <Checkout onNavigate={handleNavigate} />;
             case 'contact': return <Contact onNavigate={handleNavigate} />;
+            case 'admin': return isAuthenticated ? <AdminPanel /> : <AdminLogin />;
             case 'blogPost': return <BlogPostDetail postId={navigationIntent.postId} onNavigate={handleNavigate} />;
             case 'main':
             default:

@@ -136,6 +136,11 @@ const Header: React.FC<HeaderProps> = ({ onNavigate, isMenuOpen, setIsMenuOpen }
                             </button>
                         ))}
                     </nav>
+                    <div className="p-8 border-t border-gray-800">
+                        <button onClick={() => handleNavClick({ view: 'admin' })} className="text-xl font-serif text-gray-400 hover:text-[var(--color-accent)] transition-colors">
+                            {t('nav_admin')}
+                        </button>
+                    </div>
                 </div>
             </div>
         </>

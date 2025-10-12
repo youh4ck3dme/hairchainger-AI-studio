@@ -15,6 +15,7 @@ export const translations: { [lang: string]: TranslationKeys } = {
     navVirtualTryOn: 'Virtuálne Skúšanie',
     navBlog: 'Blog',
     navBooking: 'Booking',
+    nav_admin: 'Admin',
 
     // Hero
     heroTitle: 'Umenie Vlasového Dizajnu',
@@ -428,6 +429,18 @@ export const translations: { [lang: string]: TranslationKeys } = {
     contact_notification_success_message: 'Ďakujeme! Ozveme sa vám čo najskôr.',
     contact_notification_error_title: 'Chyba',
     contact_notification_error_message: 'Prosím, vyplňte všetky polia správne.',
+
+    // Admin
+    admin_login_title: 'Admin Prihlásenie',
+    admin_login_subtitle: 'Zadajte prosím prístupové heslo.',
+    admin_password: 'Heslo',
+    admin_wrong_password: 'Nesprávne heslo.',
+    admin_login_button: 'Prihlásiť sa',
+    admin_panel_title: 'Admin Panel',
+    admin_panel_subtitle: 'Vitajte v administrácii.',
+    admin_panel_welcome: 'Tu bude obsah administrátorského panelu. Momentálne pracujeme na jeho vylepšení.',
+    admin_panel_api_note_title: 'Poznámka k API chybe (429)',
+    admin_panel_api_note_text: 'Ak vidíte chybu `429 Quota Exceeded` pri používaní funkcií s umelou inteligenciou, znamená to, že bol prekročený limit bezplatných požiadaviek na API kľúč od Google Gemini. Pre plnú funkčnosť je potrebné skontrolovať nastavenia vášho Google Cloud projektu, aktivovať fakturáciu a prípadne navýšiť kvóty pre "Generative Language API".',
   },
   en: {
     // Nav
@@ -439,6 +452,7 @@ export const translations: { [lang: string]: TranslationKeys } = {
     navVirtualTryOn: 'Virtual Try-On',
     navBlog: 'Blog',
     navBooking: 'Booking',
+    nav_admin: 'Admin',
 
     // Hero
     heroTitle: 'The Art of Hair Design',
@@ -852,5 +866,17 @@ export const translations: { [lang: string]: TranslationKeys } = {
     contact_notification_success_message: 'Thank you! We will get back to you as soon as possible.',
     contact_notification_error_title: 'Error',
     contact_notification_error_message: 'Please fill in all fields correctly.',
+
+    // Admin
+    admin_login_title: 'Admin Login',
+    admin_login_subtitle: 'Please enter the access password.',
+    admin_password: 'Password',
+    admin_wrong_password: 'Incorrect password.',
+    admin_login_button: 'Log In',
+    admin_panel_title: 'Admin Panel',
+    admin_panel_subtitle: 'Welcome to the administration.',
+    admin_panel_welcome: 'Admin panel content will go here. We are currently working on improving it.',
+    admin_panel_api_note_title: 'Note on API Error (429)',
+    admin_panel_api_note_text: 'If you see a `429 Quota Exceeded` error when using AI features, it means the free request limit on your Google Gemini API key has been exceeded. For full functionality, you need to check your Google Cloud project settings, enable billing, and possibly increase the quotas for the "Generative Language API".',
   }
 };
