@@ -22,7 +22,7 @@ const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             { name: t('footer_company_about'), intent: { view: 'about' } as const },
             { name: t('footer_company_team'), intent: { view: 'team' } as const },
             { name: t('footer_company_contact'), intent: { view: 'main', sectionId: 'footer' } as const },
-            { name: t('footer_company_blog'), intent: { view: 'blog' } as const },
+            { name: t('footer_company_blog'), intent: { view: 'main', sectionId: 'blog' } as const },
         ],
         support: [
             { name: t('footer_support_faq') },

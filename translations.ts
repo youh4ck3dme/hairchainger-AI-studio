@@ -30,8 +30,8 @@ export const translations: { [lang: string]: TranslationKeys } = {
     card_coloring_subtitle: 'Kreatívne techniky farbenia a zosvetľovania.',
     card_updos_title: 'Spoločenské Účesy',
     card_updos_subtitle: 'Elegantné účesy pre každú príležitosť.',
-    card_analysis_title: 'Analýza Vlasov',
-    card_analysis_subtitle: 'Odborná diagnostika a poradenstvo na mieru.',
+    card_promo_2plus2_title: 'Akcia 2+2',
+    card_promo_2plus2_subtitle: 'Vyberte si 2 služby a získajte 2 produkty zdarma.',
     card_booking_title: 'Online Rezervácia',
     card_booking_subtitle: 'Jednoduchá a rýchla rezervácia termínu online.',
     card_virtual_try_on_title: 'Virtuálne Skúšanie',
@@ -109,7 +109,7 @@ export const translations: { [lang: string]: TranslationKeys } = {
     vto_tab_ar: 'AR Skúšanie',
     vto_source_image_title: 'Vaša Fotka',
     vto_generated_image_title: 'Nový Vzhľad',
-    vto_upload_cta: 'Kliknite pre nahratie fotky',
+    vto_upload_cta: 'Kliknite alebo presuňte fotku',
     vto_upload_subtext: 'Vyberte si portrét s dobrou viditeľnosťou vlasov.',
     vto_source_image_alt: 'Pôvodná fotka klienta',
     vto_generated_image_alt: 'Vygenerovaný nový účes',
@@ -129,6 +129,7 @@ export const translations: { [lang: string]: TranslationKeys } = {
     vto_error_no_image_prompt: 'Prosím, nahrajte fotku a vyberte alebo zadajte štýl.',
     vto_error_no_api_key: 'Služba je dočasne nedostupná. Skúste to prosím neskôr.',
     vto_error_safety: 'Obsah bol z bezpečnostných dôvodov zablokovaný. Skúste prosím inú fotku alebo popis.',
+    vto_error_invalid_file_type: 'Nahrajte prosím obrázkový súbor (JPEG, PNG).',
     vto_success_title: 'Hotovo!',
     vto_success_message: 'Váš nový vzhľad bol úspešne vygenerovaný.',
     api_unexpectedError: 'Vyskytla sa neočakávaná chyba. Skúste to prosím neskôr.',
@@ -169,16 +170,12 @@ export const translations: { [lang: string]: TranslationKeys } = {
     // SOS Scenarios
     vto_sos_frizzy_title: 'Skrotiť Krepovatenie',
     vto_sos_frizzy_desc: 'Uhladený a lesklý vzhľad.',
-    vto_sos_frizzy_prompt: 'opraviť krepovité a neposlušné vlasy a premeniť ich na hladký, lesklý a zdravý účes',
     vto_sos_lifeless_title: 'Dodať Objem',
     vto_sos_lifeless_desc: 'Plnosť a život pre spľasnuté vlasy.',
-    vto_sos_lifeless_prompt: 'pridať objem a život spľasnutým, jemným vlasom, vytvoriť ilúziu hustejších a plnších vlasov',
     vto_sos_badcut_title: 'Zachrániť Zlý Strih',
     vto_sos_badcut_desc: 'Nájsť štýlové riešenie.',
-    vto_sos_badcut_prompt: 'opraviť zlý, nerovnomerný strih a vytvoriť nový, štýlový a lichotivý účes, ktorý zakryje nedostatky',
     vto_sos_damaged_title: 'Oživiť Poškodené Vlasy',
     vto_sos_damaged_desc: 'Zdravý a silný vzhľad.',
-    vto_sos_damaged_prompt: 'premeniť suché, poškodené vlasy s rozštiepenými končekmi na zdravý, hydratovaný a silný vzhľad',
     
     // AR Try-On
     vto_ar_loading: 'Pripravujem kameru...',
@@ -337,14 +334,15 @@ export const translations: { [lang: string]: TranslationKeys } = {
     booking_title: 'Rezervujte si Svoj Termín',
     booking_subtitle: 'Iba pár krokov vás delí od vášho nového ja. Vyberte si službu, stylistu a čas, ktorý vám najviac vyhovuje.',
     booking_step1_title: '1. Vyberte si typ služby',
-    booking_step2_title: '2. Vyberte si stylistu',
+    booking_step2_title: '2. Vyberte si služby',
+    booking_step3_title: '3. Vyberte si stylistu',
     booking_stylist_anyone: 'Ktokoľvek voľný',
-    booking_step3_title: '3. Vyberte si dátum (voliteľné)',
-    booking_notes_label: 'Poznámky k rezervácii',
+    booking_step4_title: '4. Vyberte si dátum a čas',
+    booking_step5_title: '5. Poznámky k rezervácii (voliteľné)',
     booking_notes_placeholder: 'Napr. mám veľmi dlhé vlasy, záujem o konkrétnu farbu...',
-    booking_step4_title: '4. Dokončite rezerváciu',
+    booking_step6_title: '6. Dokončite rezerváciu',
     booking_button_proceed: 'Pokračovať na Bookio',
-    booking_select_service_first: 'Prosím, najprv si vyberte typ služby.',
+    booking_select_service_first: 'Prosím, najprv si vyberte typ a aspoň jednu službu.',
     
     // Profile Page
     profile_title: 'Môj Profil',
@@ -385,6 +383,7 @@ export const translations: { [lang: string]: TranslationKeys } = {
     chat_try_this_style: 'Vyskúšať tento štýl',
     chat_view_product: 'Pridať do košíka',
     chat_recommendation_intro: 'Na základe vašej fotky si myslím, že by vám mohli pristať tieto štýly:',
+    chat_drop_image: 'Pustite obrázok pre odoslanie',
 
     // Checkout
     checkout_title: 'Pokladňa',
@@ -430,8 +429,8 @@ export const translations: { [lang: string]: TranslationKeys } = {
     card_coloring_subtitle: 'Creative coloring and highlighting techniques.',
     card_updos_title: 'Formal Updos',
     card_updos_subtitle: 'Elegant hairstyles for every occasion.',
-    card_analysis_title: 'Hair Analysis',
-    card_analysis_subtitle: 'Expert diagnostics and tailored advice.',
+    card_promo_2plus2_title: 'Special 2+2 Offer',
+    card_promo_2plus2_subtitle: 'Choose 2 services and get 2 products for free.',
     card_booking_title: 'Online Booking',
     card_booking_subtitle: 'Simple and fast online appointment booking.',
     card_virtual_try_on_title: 'Virtual Try-On',
@@ -509,7 +508,7 @@ export const translations: { [lang: string]: TranslationKeys } = {
     vto_tab_ar: 'AR Try-On',
     vto_source_image_title: 'Your Photo',
     vto_generated_image_title: 'New Look',
-    vto_upload_cta: 'Click to upload a photo',
+    vto_upload_cta: 'Click or drag & drop a photo',
     vto_upload_subtext: 'Choose a portrait with good hair visibility.',
     vto_source_image_alt: 'Original client photo',
     vto_generated_image_alt: 'Generated new hairstyle',
@@ -529,6 +528,8 @@ export const translations: { [lang: string]: TranslationKeys } = {
     vto_error_no_image_prompt: 'Please upload a photo and select or enter a style.',
     vto_error_no_api_key: 'This service is temporarily unavailable. Please try again later.',
     vto_error_safety: 'The content was blocked for safety reasons. Please try a different photo or description.',
+    // FIX: Removed extraneous single quote from key which caused a syntax error.
+    vto_error_invalid_file_type: 'Please upload an image file (JPEG, PNG).',
     vto_success_title: 'Done!',
     vto_success_message: 'Your new look has been successfully generated.',
     api_unexpectedError: 'An unexpected error occurred. Please try again later.',
@@ -568,23 +569,19 @@ export const translations: { [lang: string]: TranslationKeys } = {
 
     // SOS Scenarios
     vto_sos_frizzy_title: 'Tame the Frizz',
-    vto_sos_frizzy_desc: 'A smooth and shiny look.',
-    vto_sos_frizzy_prompt: 'fix frizzy and unruly hair and transform it into a smooth, shiny, and healthy hairstyle',
+    vto_sos_frizzy_desc: 'A sleek and shiny look.',
     vto_sos_lifeless_title: 'Add Volume',
     vto_sos_lifeless_desc: 'Fullness and life for flat hair.',
-    vto_sos_lifeless_prompt: 'add volume and life to flat, fine hair, creating the illusion of thicker and fuller hair',
-    vto_sos_badcut_title: 'Save a Bad Haircut',
+    vto_sos_badcut_title: 'Rescue a Bad Cut',
     vto_sos_badcut_desc: 'Find a stylish solution.',
-    vto_sos_badcut_prompt: 'fix a bad, uneven haircut and create a new, stylish, and flattering hairstyle that hides the flaws',
     vto_sos_damaged_title: 'Revive Damaged Hair',
     vto_sos_damaged_desc: 'A healthy and strong look.',
-    vto_sos_damaged_prompt: 'transform dry, damaged hair with split ends into a healthy, hydrated, and strong look',
-
+    
     // AR Try-On
     vto_ar_loading: 'Preparing camera...',
-    vto_ar_error_init: 'Failed to start AR. Please check camera permissions and try again.',
+    vto_ar_error_init: 'Failed to start AR. Check camera permissions and try again.',
     vto_ar_error_library: 'Failed to load AR library. Please refresh the page.',
-    vto_ar_choose_color: 'Choose your color:',
+    vto_ar_choose_color: 'Choose a color:',
     vto_ar_retake_button: 'Retake',
     ar_recommendation_title: 'Recommended for this shade:',
     vto_ar_color_natural: 'Natural',
@@ -593,23 +590,23 @@ export const translations: { [lang: string]: TranslationKeys } = {
     vto_ar_color_red: 'Red',
     vto_ar_color_pink: 'Pink',
     vto_ar_color_blue: 'Blue',
-
+    
     // Blog
     blogTitle: 'Our Blog',
     blogSubtitle: 'Tips, trends, and stories from the world of Papi Hair Design. Stay up to date with the latest in hair care.',
     blogReadMore: 'Read More',
-    blogViewAll: 'View All Posts',
-    blogComingSoon: 'Coming Soon...',
+    blogViewAll: 'View All Articles',
+    blogComingSoon: 'Coming soon...',
     blog_backButton: 'Back to Blog',
 
     // Blog Posts
-    blog_myStory_title: 'My Story: The Journey from Scissors to Salon Owner',
+    blog_myStory_title: 'My Story: The Journey from Scissors to a Salon of My Own',
     blog_myStory_category: 'Story',
     blog_myStory_excerpt: 'Every dream begins with a first step. For me, it was the sound of scissors in my hand and a desire to create. Read about my journey...',
     blog_myStory_content: [
-      { type: 'p', content: 'I have always believed that hairdressing is more than just a craft—it is an art. My journey began many years ago, not in a luxury salon, but with a huge amount of curiosity and determination. This blog post is about how a boy with scissors became the owner of a salon that today proudly bears the name Papi Hair Design.' },
-      { type: 'h3', content: 'First Cuts and Big Dreams' },
-      { type: 'p', content: 'I remember the first time I cut hair—it was a mixture of fear and excitement. But with each subsequent cut, my confidence and passion grew. I knew this was what I wanted to dedicate my life to. It was not just about technique, but about the ability to see the potential in every person and help them express it through their hairstyle.' }
+        { type: 'p', content: 'I always believed that hairdressing is more than just a craft – it\'s an art. My journey began many years ago, not in a luxury salon, but with a huge dose of curiosity and determination. This blog post is about how a boy with scissors became the owner of a salon that proudly bears the name Papi Hair Design today.' },
+        { type: 'h3', content: 'First Cuts and Big Dreams' },
+        { type: 'p', content: 'I remember cutting hair for the first time – it was a mix of fear and excitement. But with each subsequent cut, my confidence and passion grew. I knew this was what I wanted to dedicate myself to. It wasn\'t just about technique, but about the ability to see the potential in each person and help them express it through their hairstyle.' }
     ],
 
     blog_colors2025_title: 'Hair Colors 2025: Which Shades Will Dominate?',
@@ -621,42 +618,42 @@ export const translations: { [lang: string]: TranslationKeys } = {
 
     blog_classicReimagined_title: 'Classic Hairstyles Reimagined: The Modern Bob and More',
     blog_classicReimagined_category: 'Styling',
-    blog_classicReimagined_excerpt: 'Bob, pixie, or long waves—these styles never go out of fashion. We\'ll show you how to give them a modern twist and tailor them to your personality.',
+    blog_classicReimagined_excerpt: 'Bob, pixie, or long waves – these hairstyles never go out of style. We\'ll show you how to give them a modern twist and adapt them to your personality.',
     blog_classicReimagined_content: [
-        { type: 'p', content: 'Some things are timeless. Hairstyles like the bob or pixie cut are proof of that. But even classics need a refresh from time to time. In this article, we look at how you can breathe new life into iconic cuts using texture, color, and modern styling techniques.' }
+        { type: 'p', content: 'Some things are timeless. Hairstyles like the bob or pixie cut are proof. But even classics need a refresh from time to time. In this article, we look at how you can breathe new life into iconic cuts using texture, color, and modern styling techniques.' }
     ],
 
     blog_5steps_title: '5 Steps to Perfectly Healthy Hair at Home',
     blog_5steps_category: 'Care',
     blog_5steps_excerpt: 'Professional care doesn\'t have to end when you leave the salon. Discover 5 simple steps that will transform your home routine.',
     blog_5steps_content: [
-        { type: 'p', content: 'Beautiful hair starts with proper care. While a salon visit is key, your daily routine at home has a huge impact on the health and appearance of your hair. We have prepared 5 essential steps that everyone should know.' }
+        { type: 'p', content: 'Beautiful hair starts with proper care. While a salon visit is key, the daily routine at home has a huge impact on the health and appearance of your hair. We have prepared 5 essential steps that everyone should know.' }
     ],
 
-    blog_goldHaircare_title: 'Why We Chose Gold Haircare: The Secret of Our Products',
+    blog_goldHaircare_title: 'Why We Bet on Gold Haircare? The Secret of Our Products',
     blog_goldHaircare_category: 'Products',
     blog_goldHaircare_excerpt: 'There are countless brands on the market. We chose Gold Haircare. Find out why this Danish brand perfectly complements our philosophy.',
     blog_goldHaircare_content: [
-      { type: 'p', content: 'We are uncompromising when choosing products for our salon and e-shop. We were looking for a brand that combines luxury, sustainability, and visible results. We found it in Gold Haircare. In this article, we will tell you what convinced us about this brand and which products are our absolute favorites.' }
+      { type: 'p', content: 'When choosing products for our salon and e-shop, we are uncompromising. We were looking for a brand that combines luxury, sustainability, and visible results. We found it in Gold Haircare. In this article, we\'ll reveal what convinced us about this brand and which products are our absolute favorites.' }
     ],
 
     // VIP Club
     vip_title: 'Join the VIP Club',
     vip_subtitle: 'Become a member of our exclusive VIP club and enjoy benefits, rewards, and special offers designed just for our most loyal clients.',
     vip_benefit1_title: 'Collect Points with Every Visit',
-    vip_benefit1_desc: 'For every euro spent on services or products, you earn points that can be exchanged for discounts.',
+    vip_benefit1_desc: 'For every euro spent on services or products, you earn points that you can exchange for discounts.',
     vip_benefit2_title: 'Exclusive Discounts and Promotions',
     vip_benefit2_desc: 'Club members get access to special offers and priority information about new arrivals.',
     vip_benefit3_title: 'Birthday Surprise',
-    vip_benefit3_desc: 'On your birthday, we\'ll treat you with a special gift or bonus.',
+    vip_benefit3_desc: 'On your birthday, we\'ll reward you with a special gift or bonus.',
     vip_form_title: 'Join Us!',
     vip_form_placeholder: 'Enter your email',
     vip_form_button: 'I want to be a VIP',
     vip_notification_error_title: 'Error',
     vip_notification_error_message: 'Please enter a valid email address.',
     vip_notification_success_title: 'Welcome to the Club!',
-    vip_notification_success_message: 'Thank you for registering. We will send you information by email soon.',
-    
+    vip_notification_success_message: 'Thank you for registering. We will send you information by email shortly.',
+
     // Featured Products / Shop
     featuredProducts_title: 'Featured Products',
     featuredProducts_subtitle: 'Carefully selected products that we also use in our salon. Give your hair the best care at home.',
@@ -683,15 +680,15 @@ export const translations: { [lang: string]: TranslationKeys } = {
     instagram_handle: '@papi_hair_design',
 
     // Footer
-    footer_companyDescription: 'A premium hair salon in the heart of Kosice, where we combine art, precision, and the latest trends to create your perfect look.',
+    footer_companyDescription: 'A premium hair salon in the heart of Košice, where we combine art, precision, and the latest trends to create your perfect look.',
     footer_contactUs_title: 'Contact Us',
     footer_services_title: 'Services',
     footer_services_mens: 'Men\'s Cuts',
     footer_services_womens: 'Women\'s Cuts',
     footer_services_coloring: 'Coloring',
     footer_services_treatments: 'Treatments',
-    footer_company_title: 'Company',
-    footer_company_about: 'About Us',
+    footer_company_title: 'About Us',
+    footer_company_about: 'Our Story',
     footer_company_team: 'Our Team',
     footer_company_contact: 'Contact',
     footer_company_blog: 'Blog',
@@ -720,7 +717,7 @@ export const translations: { [lang: string]: TranslationKeys } = {
     
     // About Page
     about_title: 'Our Story',
-    about_text: 'Papi Hair Design was born from a passion for the art and beauty of hair. Our mission is to create not only perfect hairstyles but also a place where you feel special. We believe in an individual approach, uncompromising quality, and continuous education. We are more than just a hair salon – we are a community that celebrates the uniqueness of each client.',
+    about_text: 'Papi Hair Design was born from a passion for the art and beauty of hair. Our mission is to create not only perfect hairstyles but also a place where you feel exceptional. We believe in an individual approach, quality without compromise, and continuous education. We are more than just a hair salon – we are a community that celebrates the uniqueness of each client.',
     about_button: 'Contact Us',
     
     // Team Page
@@ -736,15 +733,16 @@ export const translations: { [lang: string]: TranslationKeys } = {
     // Booking Page
     booking_title: 'Book Your Appointment',
     booking_subtitle: 'Just a few steps separate you from your new self. Choose the service, stylist, and time that suits you best.',
-    booking_step1_title: '1. Choose a service type',
-    booking_step2_title: '2. Choose a stylist',
+    booking_step1_title: '1. Choose service type',
+    booking_step2_title: '2. Select services',
+    booking_step3_title: '3. Choose a stylist',
     booking_stylist_anyone: 'Anyone available',
-    booking_step3_title: '3. Choose a date (optional)',
-    booking_notes_label: 'Booking Notes',
+    booking_step4_title: '4. Select date and time',
+    booking_step5_title: '5. Booking notes (optional)',
     booking_notes_placeholder: 'e.g., I have very long hair, interested in a specific color...',
-    booking_step4_title: '4. Complete your booking',
+    booking_step6_title: '6. Complete your booking',
     booking_button_proceed: 'Proceed to Bookio',
-    booking_select_service_first: 'Please select a service type first.',
+    booking_select_service_first: 'Please select a type and at least one service first.',
     
     // Profile Page
     profile_title: 'My Profile',
@@ -757,7 +755,7 @@ export const translations: { [lang: string]: TranslationKeys } = {
     profile_history_stylist: 'Stylist',
     profile_looks_savedLook: 'Saved look',
     profile_looks_remove: 'Remove look',
-    profile_looks_empty: 'You have no saved looks yet. Experiment in the Virtual Mirror!',
+    profile_looks_empty: 'You don\'t have any saved looks yet. Experiment in the Virtual Mirror!',
     profile_purchases_order: 'Order',
     profile_purchases_total: 'Total',
     profile_vip_level_gold: 'Gold Member',
@@ -778,13 +776,15 @@ export const translations: { [lang: string]: TranslationKeys } = {
     chat_title: 'Sofia - Your AI Assistant',
     chat_welcome: 'Hello! My name is Sofia. How can I help you with your hair today?',
     chat_placeholder: 'Type your question...',
-    chat_error_no_api_key: 'The chat is temporarily unavailable. Please try again later.',
-    chat_upload_photo: 'Upload photo',
-    chat_analyzing_photo: 'Analyzing your photo, one moment...',
+    chat_error_no_api_key: 'Chat is temporarily unavailable. Please try again later.',
+    chat_upload_photo: 'Upload Photo',
+    chat_analyzing_photo: 'Analyzing your photo, please wait a moment...',
     chat_initial_photo_prompt: 'Here is my photo. What hairstyles would you recommend for me?',
     chat_try_this_style: 'Try this style',
     chat_view_product: 'Add to Cart',
-    chat_recommendation_intro: 'Based on your photo, I think these styles could suit you:',
+    chat_recommendation_intro: 'Based on your photo, I think these styles would suit you:',
+    // FIX: Removed extraneous single quote from key which caused a syntax error.
+    chat_drop_image: 'Drop image to send',
     
     // Checkout
     checkout_title: 'Checkout',
@@ -796,13 +796,13 @@ export const translations: { [lang: string]: TranslationKeys } = {
     checkout_form_address: 'Address',
     checkout_form_city: 'City',
     checkout_form_zip: 'ZIP Code',
-    checkout_total: 'Total',
+    checkout_total: 'Total to pay',
     checkout_place_order: 'Place Order',
     checkout_processing: 'Processing...',
-    checkout_return_to_shop: 'Return to Shop',
+    checkout_return_to_shop: 'Back to Shop',
     checkout_error_title: 'Missing Information',
-    checkout_error_message: 'Please fill out all required fields.',
-    checkout_success_title: 'Order Successful!',
-    checkout_success_message: 'Thank you for your purchase. A confirmation has been sent to your email.',
-  },
+    checkout_error_message: 'Please fill in all required fields.',
+    checkout_success_title: 'Order Received!',
+    checkout_success_message: 'Thank you for your purchase. We have sent a confirmation to your email.',
+  }
 };

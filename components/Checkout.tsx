@@ -95,7 +95,7 @@ const Checkout: React.FC<CheckoutProps> = ({ onNavigate }) => {
                                     {cartItems.map(item => (
                                         <div key={item.id} className="flex justify-between items-center text-gray-300">
                                             <div className="flex items-center gap-4">
-                                                <img src={item.image} alt={t(item.nameId)} className="w-12 h-12 object-cover rounded" />
+                                                <img src={item.image} alt={t(item.nameId)} className="w-12 h-12 object-cover rounded" loading="lazy" />
                                                 <div>
                                                     <p className="font-bold text-white">{t(item.nameId)}</p>
                                                     <p className="text-sm">Qty: {item.quantity}</p>

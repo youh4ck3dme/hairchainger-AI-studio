@@ -1,25 +1,53 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { useTranslation } from '../hooks/useTranslation';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import { products } from '../constants';
-import { ProductCard } from './ProductCard';
 import { NavigationIntent } from '../App';
 import SectionHeader from './SectionHeader';
-import { SkeletonProductCard } from './skeletons/SkeletonProductCard';
 
 interface FeaturedProductsProps {
     onNavigate: (intent: NavigationIntent) => void;
 }
 
+const ProductSlideshow: React.FC = () => {
+    const { t } = useTranslation();
+
+    const getProductNameParts = (nameId: string) => {
+        const name = t(nameId);
+        const words = name.split(' ');
+        if (words.length > 1) {
+            return {
+                main: words[0],
+                span: words.slice(1).join(' ')
+            };
+        }
+        return { main: name, span: '' };
+    };
+
+    return (
+        <div className="slideshow-container">
+            <div className="slideshow">
+                {products.map((product, index) => {
+                    const { main, span } = getProductNameParts(product.nameId);
+                    return (
+                        <div className="slide" style={{ '--i': index } as React.CSSProperties} key={product.id}>
+                            <h2>
+                                {main}
+                                <span>{span}</span>
+                            </h2>
+                            <img src={product.image} alt={t(product.nameId)} loading="lazy" />
+                        </div>
+                    );
+                })}
+            </div>
+        </div>
+    );
+};
+
+
 const FeaturedProducts: React.FC<FeaturedProductsProps> = ({ onNavigate }) => {
     const { t } = useTranslation();
     const { ref, isVisible } = useScrollAnimation<HTMLElement>();
-    const [isLoading, setIsLoading] = useState(true);
-
-    useEffect(() => {
-        const timer = setTimeout(() => setIsLoading(false), 1400);
-        return () => clearTimeout(timer);
-    }, []);
 
     return (
         <section
@@ -29,15 +57,9 @@ const FeaturedProducts: React.FC<FeaturedProductsProps> = ({ onNavigate }) => {
         >
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                 <SectionHeader title={t('featuredProducts_title')} subtitle={t('featuredProducts_subtitle')} />
-                <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 stagger-children ${isVisible ? 'is-visible' : ''}`}>
-                    {isLoading ? (
-                        Array.from({ length: 4 }).map((_, index) => <SkeletonProductCard key={index} />)
-                    ) : (
-                        products.map(product => (
-                            <ProductCard key={product.id} product={product} />
-                        ))
-                    )}
-                </div>
+                
+                <ProductSlideshow />
+
                 <div className="text-center mt-20">
                     <button
                         onClick={() => onNavigate({ view: 'shop' })}

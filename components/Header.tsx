@@ -24,7 +24,7 @@ const Header: React.FC<HeaderProps> = ({ onNavigate, isMenuOpen, setIsMenuOpen }
         { name: t('navServices'), intent: { view: 'main', sectionId: 'services' } as const },
         { name: t('navEshop'), intent: { view: 'shop' } as const },
         { name: t('navVirtualTryOn'), intent: { view: 'main', sectionId: 'virtual-try-on' } as const },
-        { name: t('navBlog'), intent: { view: 'blog' } as const },
+        { name: t('navBlog'), intent: { view: 'main', sectionId: 'blog' } as const },
         { name: t('navBooking'), intent: { view: 'booking' } as const }
     ];
 
@@ -53,7 +53,10 @@ const Header: React.FC<HeaderProps> = ({ onNavigate, isMenuOpen, setIsMenuOpen }
             // For this project, we'll just simulate a login.
             login();
         }
+        setIsMenuOpen(false);
     }
+    
+    const menuId = "mobile-menu";
 
     return (
         <>
@@ -87,7 +90,13 @@ const Header: React.FC<HeaderProps> = ({ onNavigate, isMenuOpen, setIsMenuOpen }
                                 <Icon id="user" className="w-6 h-6" />
                             </button>
                             <div className="lg:hidden">
-                                <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="nav-icon" aria-label="Toggle menu">
+                                <button 
+                                    onClick={() => setIsMenuOpen(!isMenuOpen)} 
+                                    className="nav-icon" 
+                                    aria-label="Toggle menu"
+                                    aria-controls={menuId}
+                                    aria-expanded={isMenuOpen}
+                                >
                                     <Icon id={isMenuOpen ? 'close' : 'menu'} className="w-6 h-6" />
                                 </button>
                             </div>
@@ -96,15 +105,37 @@ const Header: React.FC<HeaderProps> = ({ onNavigate, isMenuOpen, setIsMenuOpen }
                 </div>
             </header>
 
-            {/* Mobile Nav */}
-            <div className={`fixed inset-0 z-40 bg-black/90 backdrop-blur-lg transition-opacity duration-300 lg:hidden ${isMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible'}`} onClick={() => setIsMenuOpen(false)}>
-                <nav className="flex flex-col items-center justify-center h-full pt-20 space-y-8">
-                    {navLinks.map(link => (
-                        <button key={link.name} onClick={() => handleNavClick(link.intent)} className="text-3xl font-serif text-white hover:text-[var(--color-accent)] transition-colors">
-                            {link.name}
+            {/* Mobile Nav Overlay */}
+             <div 
+                className={`fixed inset-0 z-30 bg-black/60 transition-opacity duration-300 lg:hidden ${isMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible'}`} 
+                onClick={() => setIsMenuOpen(false)}
+                aria-hidden="true"
+            />
+            
+            {/* Mobile Nav Panel */}
+            <div
+                id={menuId}
+                className={`fixed top-0 right-0 bottom-0 z-40 w-full max-w-xs bg-[#0B0B10]/95 backdrop-blur-lg transition-transform duration-300 ease-in-out lg:hidden ${isMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="mobile-menu-title"
+                hidden={!isMenuOpen}
+            >
+                <div className={`h-full flex flex-col`}>
+                     <div className="p-4 flex justify-between items-center border-b border-gray-800 flex-shrink-0">
+                        <h2 id="mobile-menu-title" className="text-xl font-serif text-white">Menu</h2>
+                        <button onClick={() => setIsMenuOpen(false)} className="nav-icon" aria-label="Close menu">
+                             <Icon id="close" className="w-6 h-6" />
                         </button>
-                    ))}
-                </nav>
+                     </div>
+                    <nav className={`flex flex-col items-start p-8 space-y-6 flex-grow stagger-children ${isMenuOpen ? 'is-visible' : ''}`}>
+                        {navLinks.map(link => (
+                            <button key={link.name} onClick={() => handleNavClick(link.intent)} className="text-2xl font-serif text-white hover:text-[var(--color-accent)] transition-colors">
+                                {link.name}
+                            </button>
+                        ))}
+                    </nav>
+                </div>
             </div>
         </>
     );

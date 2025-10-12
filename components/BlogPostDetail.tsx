@@ -51,7 +51,7 @@ const BlogPostDetail: React.FC<BlogPostDetailProps> = ({ postId, onNavigate }) =
         return (
             <div className="text-center py-40 min-h-screen flex flex-col items-center justify-center">
                 <p className="text-xl text-white">Post not found.</p>
-                <button onClick={() => onNavigate({ view: 'blog' })} className="mt-6 text-white hover:underline font-bold">
+                <button onClick={() => onNavigate({ view: 'main', sectionId: 'blog' })} className="mt-6 text-white hover:underline font-bold">
                     {t('blog_backButton')}
                 </button>
             </div>
@@ -65,7 +65,7 @@ const BlogPostDetail: React.FC<BlogPostDetailProps> = ({ postId, onNavigate }) =
     return (
         <div className="animate-fade-in-up py-32 px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl mx-auto">
-                <button onClick={() => onNavigate({ view: 'blog' })} className="inline-flex items-center text-gray-300 hover:text-[var(--color-accent)] transition-colors mb-10 group font-bold">
+                <button onClick={() => onNavigate({ view: 'main', sectionId: 'blog' })} className="inline-flex items-center text-gray-300 hover:text-[var(--color-accent)] transition-colors mb-10 group font-bold">
                      <span className="inline-block transition-transform duration-300 group-hover:-translate-x-1 mr-2">&larr;</span>
                     {t('blog_backButton')}
                 </button>

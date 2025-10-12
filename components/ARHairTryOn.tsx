@@ -212,7 +212,7 @@ const ARHairTryOn: React.FC = () => {
     if (snapshot) {
         return (
              <div className="w-full max-w-4xl mx-auto text-center animate-fade-in-up">
-                <img src={snapshot} alt="AR Hairstyle Snapshot" className="rounded-lg shadow-2xl mx-auto w-full max-w-2xl aspect-video object-cover" />
+                <img src={snapshot} alt="AR Hairstyle Snapshot" className="rounded-lg shadow-2xl mx-auto w-full max-w-2xl aspect-video object-cover" loading="lazy" />
                 <div className="flex flex-wrap justify-center gap-4 mt-8">
                     <button onClick={retakeSnapshot} className="flex items-center gap-2 bg-white text-black font-bold py-2 px-6 rounded-full hover:opacity-80 transition-opacity"><Icon id="refresh" className="w-5 h-5" /> {t('vto_ar_retake_button')}</button>
                     {isAuthenticated && <button onClick={handleSaveLook} className="flex items-center gap-2 bg-white text-black font-bold py-2 px-6 rounded-full hover:opacity-80 transition-opacity"><Icon id="heart" className="w-5 h-5" /> {t('vto_button_saveLook')}</button>}
@@ -224,7 +224,7 @@ const ARHairTryOn: React.FC = () => {
                         <div className="flex flex-wrap justify-center gap-6">
                             {recommendedProducts.map(product => (
                                 <div key={product.id} className="bg-gray-800/50 p-4 rounded-lg flex flex-col items-center gap-4 border border-gray-700 w-full max-w-xs sm:max-w-[200px] text-center">
-                                    <img src={product.image} alt={t(product.nameId)} className="w-24 h-24 object-cover rounded-md" />
+                                    <img src={product.image} alt={t(product.nameId)} className="w-24 h-24 object-cover rounded-md" loading="lazy" />
                                     <div>
                                         <h5 className="font-bold text-white text-sm">{t(product.nameId)}</h5>
                                         <p className="text-sm text-gray-400">{product.price.toFixed(2)} €</p>

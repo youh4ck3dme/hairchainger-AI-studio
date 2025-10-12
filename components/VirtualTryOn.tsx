@@ -37,6 +37,7 @@ const VirtualTryOn: React.FC<VirtualTryOnProps> = ({ onNavigate }) => {
     const [generatedImage, setGeneratedImage] = useState<string | null>(null);
     const [isLoading, setIsLoading] = useState(false);
     const [prompt, setPrompt] = useState('');
+    const [isDraggingOver, setIsDraggingOver] = useState(false);
     const fileInputRef = useRef<HTMLInputElement>(null);
 
     const [faceDetectorStatus, setFaceDetectorStatus] = useState<FaceDetectorStatus>('loading');
@@ -94,10 +95,19 @@ const VirtualTryOn: React.FC<VirtualTryOnProps> = ({ onNavigate }) => {
         };
         loadModels();
     }, [addNotification, t]);
+    
+    const processFile = useCallback(async (file: File) => {
+        if (!file) return;
 
-    const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-        const file = e.target.files?.[0];
-        if (!file || faceDetectorStatus !== 'ready') return;
+        if (!file.type.startsWith('image/')) {
+            addNotification({ type: 'error', title: t('vto_error_title'), message: t('vto_error_invalid_file_type') });
+            return;
+        }
+        
+        if (faceDetectorStatus !== 'ready') {
+             addNotification({ type: 'info', title: 'Moment...', message: t('vto_face_api_loading_models') });
+             return;
+        }
 
         setSourceImage(URL.createObjectURL(file));
         setGeneratedImage(null);
@@ -135,8 +145,43 @@ const VirtualTryOn: React.FC<VirtualTryOnProps> = ({ onNavigate }) => {
             setFaceDetectorStatus('ready');
             URL.revokeObjectURL(img.src);
         };
+    }, [faceDetectorStatus, addNotification, t]);
+
+    const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files?.[0];
+        if (file) {
+            processFile(file);
+        }
     };
     
+    const handleDragEvents = (e: React.DragEvent) => {
+        e.preventDefault();
+        e.stopPropagation();
+    };
+    
+    const handleDragEnter = (e: React.DragEvent) => {
+        handleDragEvents(e);
+        if (!uploaderState.disabled) {
+            setIsDraggingOver(true);
+        }
+    };
+
+    const handleDragLeave = (e: React.DragEvent) => {
+        handleDragEvents(e);
+        setIsDraggingOver(false);
+    };
+
+    const handleDrop = (e: React.DragEvent) => {
+        handleDragEvents(e);
+        setIsDraggingOver(false);
+        if (uploaderState.disabled) return;
+        
+        const file = e.dataTransfer.files?.[0];
+        if (file) {
+            processFile(file);
+        }
+    };
+
     const handleSaveLook = () => {
         if (generatedImage) {
             saveLook(generatedImage);
@@ -168,7 +213,14 @@ const VirtualTryOn: React.FC<VirtualTryOnProps> = ({ onNavigate }) => {
                  <div className="vto-image-panel">
                     <div className="vto-image-container">
                         <h3 className="vto-image-header">{t('vto_source_image_title')}</h3>
-                        <div className="vto-image-box" onClick={() => !uploaderState.disabled && fileInputRef.current?.click()}>
+                        <div 
+                            className={`vto-image-box ${isDraggingOver ? 'dragging-over' : ''}`}
+                            onClick={() => !uploaderState.disabled && fileInputRef.current?.click()}
+                            onDrop={handleDrop}
+                            onDragOver={handleDragEnter}
+                            onDragEnter={handleDragEnter}
+                            onDragLeave={handleDragLeave}
+                        >
                              {faceDetectorStatus === 'checking' && (
                                 <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/60 z-10">
                                     <div className="w-8 h-8 border-2 border-t-transparent border-[var(--color-accent)] rounded-full animate-spin"></div>
@@ -176,7 +228,7 @@ const VirtualTryOn: React.FC<VirtualTryOnProps> = ({ onNavigate }) => {
                                 </div>
                             )}
                             {sourceImage ? (
-                                <img src={sourceImage} alt={t('vto_source_image_alt')} />
+                                <img src={sourceImage} alt={t('vto_source_image_alt')} loading="lazy" />
                             ) : (
                                 <div className="vto-image-placeholder">
                                     <Icon id="camera" className="w-12 h-12 text-gray-500 mb-4" />
@@ -191,7 +243,7 @@ const VirtualTryOn: React.FC<VirtualTryOnProps> = ({ onNavigate }) => {
                         <h3 className="vto-image-header">{t('vto_generated_image_title')}</h3>
                          <div className="vto-image-box">
                             {isLoading && <div className="vto-loader"><div className="spinner"></div></div>}
-                            {generatedImage && !isLoading && <img src={generatedImage} alt={t('vto_generated_image_alt')} />}
+                            {generatedImage && !isLoading && <img src={generatedImage} alt={t('vto_generated_image_alt')} loading="lazy" />}
                             {!generatedImage && !isLoading && <div className="vto-image-placeholder"><Icon id="sparkles" className="w-12 h-12 text-gray-500" /></div>}
                         </div>
                     </div>
@@ -240,7 +292,7 @@ const VirtualTryOn: React.FC<VirtualTryOnProps> = ({ onNavigate }) => {
                     <div className="vto-controls">
                         <p className="vto-controls-title">{t('vto_inspiration_title')}</p>
                         <div className="vto-grid">
-                            {inspirationPromptsData.map(p => <button key={p.id} className="vto-grid-item" onClick={() => handleGenerate(t(p.promptId))} disabled={!sourceImage || isLoading}><img src={p.image} alt={t(p.titleId)} /><span>{t(p.titleId)}</span></button>)}
+                            {inspirationPromptsData.map(p => <button key={p.id} className="vto-grid-item" onClick={() => handleGenerate(t(p.promptId))} disabled={!sourceImage || isLoading}><img src={p.image} alt={t(p.titleId)} loading="lazy" /><span>{t(p.titleId)}</span></button>)}
                         </div>
                     </div>
                 </>
@@ -251,7 +303,7 @@ const VirtualTryOn: React.FC<VirtualTryOnProps> = ({ onNavigate }) => {
                     <div className="vto-controls">
                         <p className="vto-controls-title">{t('vto_alterego_title')}</p>
                         <div className="vto-grid">
-                            {alterEgoPromptsData.map(p => <button key={p.id} className="vto-grid-item" onClick={() => handleGenerate(t(p.promptId))} disabled={!sourceImage || isLoading}><img src={p.image} alt={t(p.titleId)} /><span>{t(p.titleId)}</span></button>)}
+                            {alterEgoPromptsData.map(p => <button key={p.id} className="vto-grid-item" onClick={() => handleGenerate(t(p.promptId))} disabled={!sourceImage || isLoading}><img src={p.image} alt={t(p.titleId)} loading="lazy" /><span>{t(p.titleId)}</span></button>)}
                         </div>
                     </div>
                 </>

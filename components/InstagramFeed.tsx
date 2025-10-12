@@ -1,40 +1,31 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { useTranslation } from '../hooks/useTranslation';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import { siteConfig } from '../config/siteConfig';
 import SectionHeader from './SectionHeader';
-import { Icon } from './Icons';
 
-const SkeletonInstagramPost: React.FC = () => (
-    <div className="aspect-square skeleton-shimmer rounded-lg"></div>
-);
+// Tell TypeScript that instgrm might exist on the window object
+declare global {
+    interface Window {
+        instgrm?: {
+            Embeds: {
+                process: () => void;
+            };
+        };
+    }
+}
 
 const InstagramFeed: React.FC = () => {
     const { t } = useTranslation();
     const { ref, isVisible } = useScrollAnimation<HTMLElement>();
-    const [isLoading, setIsLoading] = useState(true);
 
-    // Simulated posts
-    const posts = [
-        { id: 1, src: '/assets/papi-ig-1.jpg', alt: 'Modelka s elegantným balayage účesom.' },
-        { id: 2, src: '/assets/papi-ig-2.jpg', alt: 'Žena s moderným krátkym bob účesom.' },
-        { id: 3, src: '/assets/papi-ig-3.jpg', alt: 'Muž so štýlovým a upraveným pánskym strihom.' },
-        { id: 4, src: '/assets/papi-ig-4.jpg', alt: 'Detailný záber na elegantný spoločenský účes.' },
-    ];
-    
     useEffect(() => {
-        const timer = setTimeout(() => setIsLoading(false), 1200); // Simulate loading
-        return () => clearTimeout(timer);
-    }, []);
-
-    const InstagramPost: React.FC<{ post: typeof posts[0] }> = ({ post }) => (
-        <a href={siteConfig.socials.instagram} target="_blank" rel="noopener noreferrer" className="instagram-post">
-            <img src={post.src} alt={post.alt} loading="lazy" />
-            <div className="instagram-post-overlay">
-                <Icon id="instagram" className="w-8 h-8" />
-            </div>
-        </a>
-    );
+        // The Instagram embed script is loaded asynchronously.
+        // We need to check if the `instgrm` object is available and then process the embeds.
+        if (isVisible && window.instgrm) {
+            window.instgrm.Embeds.process();
+        }
+    }, [isVisible]);
 
     return (
         <section 
@@ -54,12 +45,29 @@ const InstagramFeed: React.FC = () => {
                         {t('instagram_handle')}
                     </a>
                 </div>
-                <div className={`instagram-grid stagger-children ${isVisible ? 'is-visible' : ''}`}>
-                    {isLoading ? (
-                        Array.from({ length: 4 }).map((_, index) => <SkeletonInstagramPost key={index} />)
-                    ) : (
-                        posts.map(post => <InstagramPost key={post.id} post={post} />)
-                    )}
+                <div className="content-pane">
+                    <div className="ig-grid">
+                        <blockquote 
+                            className="instagram-media"
+                            data-instgrm-permalink="https://www.instagram.com/p/DOEr9LCiIS3/"
+                            data-instgrm-version="14">
+                        </blockquote>
+                        <blockquote 
+                            className="instagram-media"
+                            data-instgrm-permalink="https://www.instagram.com/p/C2Imuq9oPHh/"
+                            data-instgrm-version="14">
+                        </blockquote>
+                        <blockquote 
+                            className="instagram-media"
+                            data-instgrm-permalink="https://www.instagram.com/p/DN-ld-yCICu/"
+                            data-instgrm-version="14">
+                        </blockquote>
+                         <blockquote 
+                            className="instagram-media"
+                            data-instgrm-permalink="https://www.instagram.com/p/C8_XzayI4qN/"
+                            data-instgrm-version="14">
+                        </blockquote>
+                    </div>
                 </div>
             </div>
         </section>

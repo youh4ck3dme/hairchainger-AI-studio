@@ -25,6 +25,7 @@ const ChatAssistant: React.FC<ChatAssistantProps> = ({ onNavigate }) => {
     
     const [inputValue, setInputValue] = useState('');
     const [imagePreview, setImagePreview] = useState<{ data: string, mimeType: string } | null>(null);
+    const [isDraggingOver, setIsDraggingOver] = useState(false);
 
     const messagesEndRef = useRef<HTMLDivElement>(null);
     const inputRef = useRef<HTMLInputElement>(null);
@@ -40,18 +41,27 @@ const ChatAssistant: React.FC<ChatAssistantProps> = ({ onNavigate }) => {
         }
     }, [isOpen]);
 
-    const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-        const file = event.target.files?.[0];
-        if (file) {
+    const processImageFile = (file: File) => {
+        if (file && file.type.startsWith('image/')) {
             const reader = new FileReader();
             reader.onload = (e) => {
                 const dataUrl = e.target?.result as string;
                 setImagePreview({ data: dataUrl, mimeType: file.type });
             };
             reader.readAsDataURL(file);
+        } else if (file) {
+            addNotification({ type: 'error', title: t('vto_error_title'), message: t('vto_error_invalid_file_type') });
         }
     };
 
+    const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+        const file = event.target.files?.[0];
+        if (file) {
+            processImageFile(file);
+        }
+        event.target.value = ''; // Allow re-uploading the same file
+    };
+    
     const handleSendMessage = async (e: React.FormEvent) => {
         e.preventDefault();
         const trimmedInput = inputValue.trim();
@@ -116,8 +126,43 @@ const ChatAssistant: React.FC<ChatAssistantProps> = ({ onNavigate }) => {
         }
     };
     
+    const handleDragEvents = (e: React.DragEvent) => {
+        e.preventDefault();
+        e.stopPropagation();
+    };
+
+    const handleDragEnter = (e: React.DragEvent) => {
+        handleDragEvents(e);
+        if (e.dataTransfer.items && e.dataTransfer.items.length > 0) {
+            setIsDraggingOver(true);
+        }
+    };
+
+    const handleDragLeave = (e: React.DragEvent) => {
+        handleDragEvents(e);
+        setIsDraggingOver(false);
+    };
+
+    const handleDrop = (e: React.DragEvent) => {
+        handleDragEvents(e);
+        setIsDraggingOver(false);
+        const file = e.dataTransfer.files?.[0];
+        if (file) {
+            processImageFile(file);
+        }
+    };
+
     const ChatWindow = () => (
-         <div className={`chat-window ${!isOpen ? 'hidden' : ''}`} role="dialog" aria-modal="true" aria-labelledby="chat-title">
+         <div 
+            className={`chat-window ${!isOpen ? 'hidden' : ''}`} 
+            role="dialog" 
+            aria-modal="true" 
+            aria-labelledby="chat-title"
+            onDrop={handleDrop}
+            onDragOver={handleDragEnter}
+            onDragEnter={handleDragEnter}
+            onDragLeave={handleDragLeave}
+        >
             <div className="flex justify-between items-center p-4 border-b border-gray-700 bg-gray-900/80">
                 <h2 id="chat-title" className="text-xl font-serif font-bold text-white">{t('chat_title')}</h2>
                 <div className="flex items-center gap-2">
@@ -189,6 +234,14 @@ const ChatAssistant: React.FC<ChatAssistantProps> = ({ onNavigate }) => {
                     </button>
                 </form>
             </div>
+            {isDraggingOver && (
+                <div className="chat-drop-overlay">
+                    <div className="chat-drop-indicator">
+                        <Icon id="download" className="w-12 h-12 text-white mb-4" />
+                        <p className="text-white font-bold">{t('chat_drop_image')}</p>
+                    </div>
+                </div>
+            )}
         </div>
     );
 

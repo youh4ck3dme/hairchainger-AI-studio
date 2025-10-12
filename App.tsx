@@ -7,7 +7,7 @@ import WhatWeDo from './components/WhatWeDo';
 import AboutPapiGold from './components/AboutPapiGold';
 import Services from './components/Services';
 import VirtualTryOn from './components/VirtualTryOn';
-import BlogPreview from './components/BlogPreview';
+import Blog from './components/Blog';
 import VipClub from './components/VipClub';
 import InstagramFeed from './components/InstagramFeed';
 import Footer from './components/Footer';
@@ -23,7 +23,6 @@ import Profile from './components/Profile';
 import ChatAssistant from './components/ChatAssistant';
 import Checkout from './components/Checkout';
 import Starfield from './components/Starfield';
-import BlogPage from './components/BlogPage';
 
 
 // Import contexts
@@ -49,7 +48,6 @@ export type NavigationIntent =
     | { view: 'shop' }
     | { view: 'profile' }
     | { view: 'checkout' }
-    | { view: 'blog' }
     | { view: 'blogPost'; postId: string };
 
 const NotificationTrigger: React.FC = () => {
@@ -84,10 +82,9 @@ const AppContent: React.FC = () => {
             case 'shop': return { view: 'shop' };
             case 'profile': return { view: 'profile' };
             case 'checkout': return { view: 'checkout' };
-            case 'blog': return { view: 'blog' };
             case 'blogPost':
                 if (param) return { view: 'blogPost', postId: param };
-                return { view: 'blog' }; // Fallback to blog page
+                return { view: 'main', sectionId: 'blog' }; // Fallback to blog section
             default:
                 // This handles empty hash ('') or section IDs ('services')
                 return { view: 'main', sectionId: path || undefined };
@@ -121,9 +118,6 @@ const AppContent: React.FC = () => {
                 break;
             case 'blogPost':
                 newHash = `blogPost/${intent.postId}`;
-                break;
-            case 'blog':
-                newHash = 'blog';
                 break;
             default:
                 newHash = intent.view;
@@ -186,7 +180,6 @@ const AppContent: React.FC = () => {
             case 'shop': return <Shop />;
             case 'profile': return <Profile onNavigate={handleNavigate} />;
             case 'checkout': return <Checkout onNavigate={handleNavigate} />;
-            case 'blog': return <BlogPage onNavigate={handleNavigate} />;
             case 'blogPost': return <BlogPostDetail postId={navigationIntent.postId} onNavigate={handleNavigate} />;
             case 'main':
             default:
@@ -197,7 +190,7 @@ const AppContent: React.FC = () => {
                         <AboutPapiGold />
                         <Services />
                         <VirtualTryOn onNavigate={handleNavigate} />
-                        <BlogPreview onNavigate={handleNavigate} />
+                        <Blog onNavigate={handleNavigate} />
                         <VipClub />
                         <FeaturedProducts onNavigate={handleNavigate} />
                         <InstagramFeed />
