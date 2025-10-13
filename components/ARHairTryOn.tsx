@@ -206,7 +206,7 @@ const ARHairTryOn: React.FC = () => {
                     <button
                         key={t(color.nameId)}
                         onClick={() => setSelectedColor(color.value.length === 0 ? null : color.value)}
-                        className={`w-10 h-10 rounded-full border-2 transition-transform duration-200 ${selectedColor === color.value ? 'border-[var(--color-accent)] scale-110' : 'border-gray-600'}`}
+                        className={`ar-color-swatch ${selectedColor === color.value ? 'active' : 'inactive'}`}
                         style={{
                             backgroundColor: color.value.length > 0 ? `rgb(${color.value[0]*255}, ${color.value[1]*255}, ${color.value[2]*255})` : 'transparent',
                             backgroundImage: color.value.length === 0 ? 'linear-gradient(to top right, transparent 48%, red 48%, red 52%, transparent 52%)' : 'none',

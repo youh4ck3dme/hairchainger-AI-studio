@@ -251,7 +251,7 @@
         pointer-events: none;
       }
       .entry-text-layer {
-        position: absolute;
+        position: relative;
         font-family: var(--font-sans);
         font-size: clamp(3rem, 10vw, 6rem);
         font-weight: 700;
@@ -261,16 +261,8 @@
         white-space: nowrap;
         z-index: 2;
         padding-left: 0.2em; /* Adjust for letter spacing */
-      }
-      .entry-text-layer.layer-1 {
-        color: rgba(255, 255, 255, 0.8);
+        color: rgba(255, 255, 255, 0.9);
         text-shadow: 0 1px 2px rgba(0,0,0,0.5);
-      }
-      .entry-text-layer.layer-2 {
-        color: rgba(212, 175, 55, 0.6);
-      }
-      .entry-text-layer.layer-3 {
-        color: rgba(255, 255, 255, 0.3);
       }
       .entry-subtitle {
         margin-top: 1rem;
@@ -434,16 +426,17 @@
             overflow: hidden;
         }
         .card.is-hovered .blade-top {
-            transform-origin: 7px 7px;
+            transform-origin: 13px 12px;
             animation: snip-top 0.5s ease-in-out;
         }
         .card.is-hovered .blade-bottom {
-            transform-origin: 7px 7px;
+            transform-origin: 13px 12px;
             animation: snip-bottom 0.5s ease-in-out;
         }
         @keyframes snip-top { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-15deg); } }
         @keyframes snip-bottom { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(15deg); } }
-
+        
+        .sparkle { opacity: 0; }
         .card.is-hovered .sparkle { animation: sparkle-anim 0.7s ease-out; }
         .card.is-hovered .sparkle-1 { animation-delay: 0.1s; }
         .card.is-hovered .sparkle-2 { animation-delay: 0.2s; }
@@ -1125,6 +1118,25 @@
       }
       .accordion-content-inner {
         padding-bottom: 1rem;
+      }
+      
+      /* AR Try-On Color Swatch */
+      .ar-color-swatch {
+        width: 2.5rem; /* 40px */
+        height: 2.5rem; /* 40px */
+        border-radius: 9999px;
+        border-width: 2px;
+        transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.2s ease-in-out;
+      }
+      .ar-color-swatch:hover {
+          transform: scale(1.1);
+      }
+      .ar-color-swatch.active {
+          border-color: var(--color-accent);
+          transform: scale(1.15);
+      }
+      .ar-color-swatch.inactive {
+          border-color: #4b5563; /* gray-600 */
       }
 
     </style>

@@ -3,7 +3,7 @@
  * Copyright 2025 Google LLC
  * SPDX-License-Identifier: Apache-2.0
  */
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { useTranslation } from '../hooks/useTranslation';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import { whatWeDoCards } from '../constants';
@@ -17,6 +17,7 @@ interface CardProps {
 const Card: React.FC<CardProps> = ({ data }) => {
     const { t } = useTranslation();
     const cardRef = useRef<HTMLDivElement>(null);
+    const [isHovered, setIsHovered] = useState(false);
 
     const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
         if (!cardRef.current) return;
@@ -30,8 +31,10 @@ const Card: React.FC<CardProps> = ({ data }) => {
     return (
         <div 
             ref={cardRef} 
-            className="card"
+            className={`card ${isHovered ? 'is-hovered' : ''}`}
             onMouseMove={handleMouseMove}
+            onMouseEnter={() => setIsHovered(true)}
+            onMouseLeave={() => setIsHovered(false)}
             role="group"
             aria-label={`${t(data.titleId)}: ${t(data.subtitleId)}`}
         >

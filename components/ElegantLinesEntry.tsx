@@ -8,9 +8,7 @@ const ElegantLinesEntry: React.FC<ElegantLinesEntryProps> = ({ onEnter }) => {
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const buttonCanvasRef = useRef<HTMLCanvasElement>(null);
     const buttonRef = useRef<HTMLButtonElement>(null);
-    const layer1Ref = useRef<HTMLSpanElement>(null);
-    const layer2Ref = useRef<HTMLSpanElement>(null);
-    const layer3Ref = useRef<HTMLSpanElement>(null);
+    const textRef = useRef<HTMLSpanElement>(null);
 
     const [isExiting, setIsExiting] = useState(false);
     const [isContentVisible, setIsContentVisible] = useState(false);
@@ -179,7 +177,7 @@ const ElegantLinesEntry: React.FC<ElegantLinesEntryProps> = ({ onEnter }) => {
 
     const handleMouseMove = (e: React.MouseEvent<HTMLButtonElement>) => {
         const button = buttonRef.current;
-        if (!button) return;
+        if (!button || !textRef.current) return;
         const rect = button.getBoundingClientRect();
         const x = e.clientX - rect.left;
         const y = e.clientY - rect.top;
@@ -188,15 +186,11 @@ const ElegantLinesEntry: React.FC<ElegantLinesEntryProps> = ({ onEnter }) => {
         const deltaX = (x - centerX) / centerX;
         const deltaY = (y - centerY) / centerY;
 
-        if (layer1Ref.current) layer1Ref.current.style.transform = `translate(${deltaX * 8}px, ${deltaY * 8}px)`;
-        if (layer2Ref.current) layer2Ref.current.style.transform = `translate(${deltaX * 4}px, ${deltaY * 4}px)`;
-        if (layer3Ref.current) layer3Ref.current.style.transform = `translate(${deltaX * 2}px, ${deltaY * 2}px)`;
+        textRef.current.style.transform = `translate(${deltaX * 6}px, ${deltaY * 6}px)`;
     };
 
      const handleMouseLeave = () => {
-        if (layer1Ref.current) layer1Ref.current.style.transform = `translate(0, 0)`;
-        if (layer2Ref.current) layer2Ref.current.style.transform = `translate(0, 0)`;
-        if (layer3Ref.current) layer3Ref.current.style.transform = `translate(0, 0)`;
+        if (textRef.current) textRef.current.style.transform = `translate(0, 0)`;
     };
 
     useEffect(() => {
@@ -232,9 +226,7 @@ const ElegantLinesEntry: React.FC<ElegantLinesEntryProps> = ({ onEnter }) => {
                     aria-label="Enter Papi Hair Design"
                 >
                     <canvas ref={buttonCanvasRef} className="entry-button-canvas" />
-                    <span ref={layer3Ref} className="entry-text-layer layer-3 text-3d">PAPI</span>
-                    <span ref={layer2Ref} className="entry-text-layer layer-2 text-3d">PAPI</span>
-                    <span ref={layer1Ref} className="entry-text-layer layer-1 text-3d">PAPI</span>
+                    <span ref={textRef} className="entry-text-layer text-3d">PAPI</span>
                 </button>
                 <h2 className={`entry-subtitle ${isContentVisible ? 'visible' : ''} ${isExiting ? 'exiting' : ''}`}>
                     Hair Design
