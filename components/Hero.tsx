@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useTranslation } from '../hooks/useTranslation';
 import { siteConfig } from '../config/siteConfig';
 import { NavigationIntent } from '../App';
@@ -10,12 +10,22 @@ interface HeroProps {
 const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
     const { t } = useTranslation();
     const [isVisible, setIsVisible] = useState(false);
+    const titleRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         // Trigger animation shortly after component mounts to ensure it's visible
         const timer = setTimeout(() => setIsVisible(true), 100);
         return () => clearTimeout(timer);
     }, []);
+
+    const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+        if (!titleRef.current) return;
+        const rect = titleRef.current.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        titleRef.current.style.setProperty('--mouse-x', `${x}px`);
+        titleRef.current.style.setProperty('--mouse-y', `${y}px`);
+    };
 
     return (
         <section
@@ -26,9 +36,17 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
             <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="max-w-4xl mx-auto">
                     <div className={`text-center stagger-children ${isVisible ? 'is-visible' : ''}`}>
-                        <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold uppercase mb-4 text-white tracking-widest">
-                            PAPI HAIR DESIGN
-                        </h1>
+                        
+                        <div 
+                            className="mb-8"
+                            ref={titleRef}
+                            onMouseMove={handleMouseMove}
+                        >
+                           <h1 className="hero-title">
+                                PAPI HAIR DESIGN
+                           </h1>
+                        </div>
+
                         <h2 className="text-xl md:text-2xl text-[var(--color-accent)] mb-8">
                             {t('heroSubtitle')}
                         </h2>

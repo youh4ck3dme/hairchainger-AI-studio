@@ -44,7 +44,7 @@
                 200: '#e4e4e7',
                 300: '#d4d4d8',
                 400: '#a1a1aa',
-                500: '#71717a',
+                500: '#7171a',
                 600: '#52525b',
                 700: '#3f3f46',
                 800: '#2727a',
@@ -167,6 +167,24 @@
         color: var(--color-text-primary);
       }
       h1,h2,h3{ letter-spacing:.02em; font-variation-settings:"opsz" 32 }
+      
+      /* Golden Sheen effect for Hero Title */
+      .hero-title {
+          font-size: clamp(2.5rem, 10vw, 6rem);
+          font-weight: 700;
+          font-family: var(--font-sans);
+          letter-spacing: 0.05em;
+          color: transparent;
+          -webkit-background-clip: text;
+          background-clip: text;
+          background-image: 
+              radial-gradient(
+                  circle 250px at var(--mouse-x, -9999px) var(--mouse-y, -9999px), 
+                  var(--color-accent), 
+                  transparent
+              ),
+              linear-gradient(white, white);
+      }
 
       .text-3d {
         text-shadow: 
