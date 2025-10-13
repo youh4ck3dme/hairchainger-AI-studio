@@ -15,8 +15,10 @@ const FeaturedProducts: React.FC<FeaturedProductsProps> = ({ onNavigate }) => {
     const { products } = useProducts();
     const { ref, isVisible } = useScrollAnimation<HTMLElement>();
 
-    // Use the first 9 products as featured
-    const featuredProducts = products.slice(0, 9);
+    // Exclude the 'milkshake_lifestyling_amazing' product from the featured list
+    const featuredProducts = products
+        .filter(p => p.id !== 'milkshake_lifestyling_amazing')
+        .slice(0, 9);
 
     return (
         <section

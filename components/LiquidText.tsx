@@ -42,7 +42,8 @@ const fragmentShaderSource = `
     vec3 ox = floor(x + 0.5);
     vec3 a0 = x - ox;
     m *= 1.79284291400159 - 0.85373472095314 * ( a0*a0 + h*h );
-    vec3 g;
+    // Fix: Initialize vector 'g' to prevent potential GLSL compiler errors on some platforms.
+    vec3 g = vec3(0.0, 0.0, 0.0);
     g.x  = a0.x  * x0.x  + h.x  * x0.y;
     g.yz = a0.yz * x12.xz + h.yz * x12.yw;
     return 130.0 * dot(m, g);

@@ -121,7 +121,7 @@ const ElegantLinesEntry: React.FC<ElegantLinesEntryProps> = ({ onEnter }) => {
                     <canvas ref={buttonCanvasRef} className="entry-button-canvas" />
                     <span ref={textRef} className="entry-text-layer text-3d">PAPI</span>
                 </button>
-                <h2 className={`entry-subtitle ${isContentVisible ? 'visible' : ''} ${isExiting ? 'exiting' : ''}`}>
+                <h2 className={`entry-subtitle sheen-effect ${isContentVisible ? 'visible' : ''} ${isExiting ? 'exiting' : ''}`}>
                     Hair Design
                 </h2>
             </div>

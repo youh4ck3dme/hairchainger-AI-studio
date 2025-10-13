@@ -17,33 +17,44 @@ interface CardProps {
 const Card: React.FC<CardProps> = ({ data }) => {
     const { t } = useTranslation();
     const cardRef = useRef<HTMLDivElement>(null);
-    const [isHovered, setIsHovered] = useState(false);
 
     const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
         if (!cardRef.current) return;
         const rect = cardRef.current.getBoundingClientRect();
         const x = e.clientX - rect.left;
         const y = e.clientY - rect.top;
-        cardRef.current.style.setProperty('--mouse-x', `${x}px`);
-        cardRef.current.style.setProperty('--mouse-y', `${y}px`);
+        const width = rect.width;
+        const height = rect.height;
+
+        const rotateX = (y / height - 0.5) * -20; // Max rotation 10 degrees
+        const rotateY = (x / width - 0.5) * 20;  // Max rotation 10 degrees
+
+        cardRef.current.style.setProperty('--rotate-x', `${rotateX}deg`);
+        cardRef.current.style.setProperty('--rotate-y', `${rotateY}deg`);
+        cardRef.current.style.setProperty('--glow-x', `${(x / width) * 100}%`);
+        cardRef.current.style.setProperty('--glow-y', `${(y / height) * 100}%`);
+    };
+
+    const handleMouseLeave = () => {
+        if (!cardRef.current) return;
+        cardRef.current.style.setProperty('--rotate-x', '0deg');
+        cardRef.current.style.setProperty('--rotate-y', '0deg');
     };
 
     return (
         <div 
             ref={cardRef} 
-            className={`card ${isHovered ? 'is-hovered' : ''}`}
+            className="card"
             onMouseMove={handleMouseMove}
-            onMouseEnter={() => setIsHovered(true)}
-            onMouseLeave={() => setIsHovered(false)}
+            onMouseLeave={handleMouseLeave}
             role="group"
             aria-label={`${t(data.titleId)}: ${t(data.subtitleId)}`}
         >
-            <div className="card-glow" aria-hidden="true"></div>
             <div className="card-content">
                 <div className="card-icon" aria-hidden="true">
                     <Icon id={data.iconId} />
                 </div>
-                <div>
+                <div className="card-text-content">
                     <h3 className="card-title">{t(data.titleId)}</h3>
                     <p className="card-subtitle">{t(data.subtitleId)}</p>
                 </div>

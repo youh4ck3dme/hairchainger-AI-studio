@@ -282,6 +282,21 @@
         transition: opacity 0.5s ease;
         padding-left: 0.5em; /* Adjust for letter spacing */
       }
+      .entry-subtitle.sheen-effect {
+        color: transparent;
+        background: linear-gradient(90deg, #aaa 30%, #fff 50%, #aaa 70%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        background-size: 250% auto;
+        animation: sheen-text 4s linear infinite;
+        animation-delay: 1s;
+      }
+      @keyframes sheen-text {
+        to {
+          background-position: -250% center;
+        }
+      }
+
       .entry-subtitle.visible {
         opacity: 1;
         transition-delay: 0.3s;
@@ -412,14 +427,11 @@
       }
       
       /* Card Component Styles */
-        :root {
-            --mouse-x: 50%;
-            --mouse-y: 50%;
-        }
         .card-container {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 2rem;
+            perspective: 1000px;
         }
         .card {
             position: relative;
@@ -428,48 +440,26 @@
             border-radius: 0.75rem;
             padding: 2rem;
             backdrop-filter: blur(var(--backdrop-blur-amount));
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-            overflow: hidden;
-        }
-        .card.is-hovered .blade-top {
-            transform-origin: 13px 12px;
-            animation: snip-top 0.5s ease-in-out;
-        }
-        .card.is-hovered .blade-bottom {
-            transform-origin: 13px 12px;
-            animation: snip-bottom 0.5s ease-in-out;
-        }
-        @keyframes snip-top { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-15deg); } }
-        @keyframes snip-bottom { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(15deg); } }
-        
-        .sparkle { opacity: 0; }
-        .card.is-hovered .sparkle { animation: sparkle-anim 0.7s ease-out; }
-        .card.is-hovered .sparkle-1 { animation-delay: 0.1s; }
-        .card.is-hovered .sparkle-2 { animation-delay: 0.2s; }
-        @keyframes sparkle-anim {
-            0% { transform: scale(0) rotate(0deg); opacity: 0.5; }
-            50% { transform: scale(1.2) rotate(180deg); opacity: 1; }
-            100% { transform: scale(0) rotate(360deg); opacity: 0; }
+            transition: transform 0.3s ease-out, box-shadow 0.3s ease-out;
+            transform-style: preserve-3d;
+            will-change: transform;
+            transform: rotateX(var(--rotate-x, 0deg)) rotateY(var(--rotate-y, 0deg));
         }
 
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: var(--color-shadow-lg);
-        }
-        .card-glow {
+        .card::after {
+            content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at var(--mouse-x) var(--mouse-y), rgba(212, 175, 55, 0.15) 0%, transparent 40%);
+            inset: 0;
+            border-radius: inherit;
+            background: radial-gradient(circle at var(--glow-x, 50%) var(--glow-y, 50%), rgba(255, 255, 255, 0.1), transparent 40%);
             opacity: 0;
             transition: opacity 0.3s ease;
             pointer-events: none;
         }
-        .card:hover .card-glow {
+        .card:hover::after {
             opacity: 1;
         }
+       
         .card-content {
             position: relative;
             z-index: 1;
@@ -482,6 +472,10 @@
             color: var(--color-accent);
             width: 3rem;
             height: 3rem;
+            transform: translateZ(50px);
+        }
+        .card-text-content {
+             transform: translateZ(20px);
         }
         .card-title {
             font-size: 1.5rem;
