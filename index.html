@@ -47,7 +47,7 @@
                 500: '#71717a',
                 600: '#52525b',
                 700: '#3f3f46',
-                800: '#27272a',
+                800: '#2727a',
                 900: '#18181b',
               }
             }
@@ -1188,6 +1188,40 @@
         backface-visibility: hidden;
         white-space: pre-wrap; /* Allows line breaks if needed */
       }
+
+      /* Blackhole Entry Animation Styles */
+      .entry-animation-container {
+          position: fixed;
+          inset: 0;
+          z-index: 9999;
+          background-color: rgba(25,25,25,1);
+          opacity: 1;
+          transition: opacity 0.5s ease-out;
+      }
+      .entry-animation-container.exiting {
+          opacity: 0;
+          pointer-events: none;
+      }
+      #blackhole-container {
+          height: 100%;
+          width: 100%;
+          position: relative;
+          display: flex;
+          overflow: hidden;
+      }
+      .centerHover {
+          width: 255px; height: 255px; background-color: transparent; border-radius: 50%;
+          position: absolute; left: 50%; top: 50%; margin-top: -128px; margin-left: -128px;
+          z-index: 2; cursor: pointer; line-height: 255px; text-align: center;
+          transition: all 500ms;
+      }
+      .centerHover.open { opacity: 0; pointer-events: none; }
+      .centerHover:hover span { color: #DDD; }
+      .centerHover:hover span:before, .centerHover:hover span:after { background-color: #DDD; }
+      .centerHover span { color: #666; font-family: serif; font-size: 18px; position: relative; transition: all 500ms; }
+      .centerHover span:before { content: ''; display: inline-block; height: 1px; width: 16px; margin-right: 12px; margin-bottom: 4px; background-color: #666; transition: all 500ms; }
+      .centerHover span:after { content: ''; display: inline-block; height: 1px; width: 16px; margin-left: 12px; margin-bottom: 4px; background-color: #666; transition: all 500ms; }
+      #blackhole-container canvas { position: relative; z-index: 1; width: 100%; height: 100%; margin: auto; }
     </style>
   <script type="importmap">
 {

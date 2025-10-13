@@ -26,6 +26,8 @@ import Starfield from './components/Starfield';
 import Contact from './components/Contact';
 import AdminPanel from './components/AdminPanel';
 import AdminLogin from './components/AdminLogin';
+import MetaUpdater from './components/MetaUpdater';
+import EntryAnimation from './components/EntryAnimation';
 
 
 // Import contexts and providers
@@ -35,6 +37,7 @@ import { useProfileNotifications } from './context/ProfileNotificationContext';
 import { useAuth } from './context/AuthContext';
 import { useTranslation } from './hooks/useTranslation';
 import { checkAndTriggerNotifications } from './services/notificationService';
+import { blogPosts } from './constants';
 
 
 export type NavigationIntent =
@@ -67,9 +70,58 @@ const NotificationTrigger: React.FC = () => {
     return null; // This component doesn't render anything
 };
 
+const getPageMetadata = (intent: NavigationIntent, t: (key: string) => string) => {
+    const defaultTitle = 'Papi Hair Design | Luxusné Kaderníctvo Košice';
+    const defaultDescription = t('meta_description_default');
+    const defaultKeywords = t('meta_keywords_default');
+
+    switch (intent.view) {
+        case 'about':
+            return { title: `${t('nav_about')} | Papi Hair Design`, description: t('about_text').substring(0, 160).replace(/\s\S*$/, '...'), keywords: `${t('nav_about')}, ${t('about_title')}, ${defaultKeywords}` };
+        case 'team':
+            return { title: `${t('team_title')} | Papi Hair Design`, description: t('team_subtitle'), keywords: `${t('team_title')}, stylisti, ${defaultKeywords}` };
+        case 'booking':
+            return { title: `${t('booking_title')} | Papi Hair Design`, description: t('booking_subtitle'), keywords: `online booking, ${t('navBooking')}, ${defaultKeywords}` };
+        case 'shop':
+            return { title: `${t('shop_title')} | Papi Hair Design`, description: t('shop_subtitle'), keywords: `e-shop, vlasová kozmetika, ${defaultKeywords}` };
+        case 'profile':
+            return { title: `${t('profile_title')} | Papi Hair Design`, description: t('meta_description_profile'), keywords: `profil, história, VIP, ${defaultKeywords}` };
+        case 'checkout':
+            return { title: `${t('checkout_title')} | Papi Hair Design`, description: t('checkout_subtitle'), keywords: `pokladňa, nákup, ${defaultKeywords}` };
+        case 'contact':
+            return { title: `${t('contact_title')} | Papi Hair Design`, description: t('contact_subtitle'), keywords: `kontakt, adresa, ${defaultKeywords}` };
+        case 'admin':
+            return { title: `Admin | Papi Hair Design`, description: `Administračný panel pre Papi Hair Design.`, keywords: `admin` };
+        case 'blogPost':
+            if (blogPosts.some(p => p.id === intent.postId)) {
+                const postTitle = t(`blog_${intent.postId}_title`);
+                const postExcerpt = t(`blog_${intent.postId}_excerpt`);
+                return { title: `${postTitle} | Papi Hair Design`, description: postExcerpt, keywords: `${postTitle}, blog, ${defaultKeywords}` };
+            }
+            return { title: defaultTitle, description: defaultDescription, keywords: defaultKeywords }; // Fallback for invalid post ID
+        case 'main':
+        default:
+            if (intent.sectionId) {
+                const sectionTitleMap: { [key: string]: string } = {
+                    'services': t('navServices'), 'virtual-try-on': t('vto_title'),
+                    'blog': t('blogTitle'), 'vip-club': t('vip_title'),
+                    'featured-products': t('featuredProducts_title'), 'instagram-feed': t('instagram_title'),
+                    'what-we-do': t('whatWeDoTitle'), 'about-papi-gold': t('papiGoldTitle'),
+                };
+                const sectionTitle = sectionTitleMap[intent.sectionId] || intent.sectionId.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+                
+                return { title: `${sectionTitle} | Papi Hair Design`, description: defaultDescription, keywords: `${sectionTitle}, ${defaultKeywords}` };
+            }
+            return { title: defaultTitle, description: defaultDescription, keywords: defaultKeywords };
+    }
+};
+
 
 const AppContent: React.FC = () => {
     const { isAuthenticated } = useAuth();
+    const { t } = useTranslation();
+    const [isShowingEntry, setIsShowingEntry] = useState(true);
+    
     // Helper to get the current view from the URL hash
     const getIntentFromHash = (): NavigationIntent => {
         const hash = window.location.hash.slice(1);
@@ -96,11 +148,18 @@ const AppContent: React.FC = () => {
     const [navigationIntent, setNavigationIntent] = useState<NavigationIntent>(getIntentFromHash());
     const [isLoading, setIsLoading] = useState(false);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const [metadata, setMetadata] = useState({
+        title: 'Papi Hair Design | Luxusné Kaderníctvo Košice',
+        description: t('meta_description_default'),
+        keywords: t('meta_keywords_default')
+    });
     
     useEffect(() => {
         const handleHashChange = () => {
             setIsLoading(true);
-            setNavigationIntent(getIntentFromHash());
+            const intent = getIntentFromHash();
+            setNavigationIntent(intent);
+            setMetadata(getPageMetadata(intent, t));
             setTimeout(() => {
                 setIsLoading(false);
             }, 300);
@@ -110,7 +169,7 @@ const AppContent: React.FC = () => {
         handleHashChange(); // Initial load
 
         return () => window.removeEventListener('hashchange', handleHashChange);
-    }, []);
+    }, [t]);
 
     const handleNavigate = (intent: NavigationIntent) => {
         let newHash = '';
@@ -159,9 +218,13 @@ const AppContent: React.FC = () => {
            window.scrollTo(0, 0);
         }
     }, [navigationIntent]);
+    
+    const handleEnter = () => {
+        setIsShowingEntry(false);
+    };
 
     const renderMainApp = () => (
-        <div className={`min-h-screen ${isMenuOpen ? 'menu-open' : ''}`}>
+        <div className={`min-h-screen ${isMenuOpen ? 'menu-open' : ''}`} id="page-content">
             <ProgressBar isLoading={isLoading} />
             <Header onNavigate={handleNavigate} isMenuOpen={isMenuOpen} setIsMenuOpen={setIsMenuOpen} />
             <main className="pt-20">
@@ -203,8 +266,13 @@ const AppContent: React.FC = () => {
         }
     };
 
+    if (isShowingEntry) {
+        return <EntryAnimation onEnter={handleEnter} />;
+    }
+
     return (
         <>
+            <MetaUpdater title={metadata.title} description={metadata.description} keywords={metadata.keywords} />
             <Starfield />
             <NotificationTrigger />
             {renderMainApp()}

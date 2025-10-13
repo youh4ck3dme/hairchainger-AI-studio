@@ -428,6 +428,11 @@ export const translations: { [lang: string]: TranslationKeys } = {
     admin_panel_welcome: 'Tu bude obsah administrátorského panelu. Momentálne pracujeme na jeho vylepšení.',
     admin_panel_api_note_title: 'Poznámka k API chybe (429)',
     admin_panel_api_note_text: 'Ak vidíte chybu `429 Quota Exceeded` pri používaní funkcií s umelou inteligenciou, znamená to, že bol prekročený limit bezplatných požiadaviek na API kľúč od Google Gemini. Pre plnú funkčnosť je potrebné skontrolovať nastavenia vášho Google Cloud projektu, aktivovať fakturáciu a prípadne navýšiť kvóty pre "Generative Language API".',
+  
+    // SEO Meta Tags
+    meta_description_default: 'Objavte Papi Hair Design v Košiciach. Prémiové strihy, farbenie, AI virtuálne vyskúšanie účesu, e-shop s exkluzívnymi produktmi a VIP klub.',
+    meta_keywords_default: 'kaderníctvo Košice, pánsky strih, dámsky strih, farbenie vlasov, Papi Hair Design, virtuálny účes, AI kaderník, luxusný salón',
+    meta_description_profile: 'Spravujte svoj profil, históriu návštev, uložené vzhľady a VIP status v Papi Hair Design.',
   },
   en: {
     // Nav
@@ -852,5 +857,10 @@ export const translations: { [lang: string]: TranslationKeys } = {
     admin_panel_welcome: 'Admin panel content will go here. We are currently working on improving it.',
     admin_panel_api_note_title: 'Note on API Error (429)',
     admin_panel_api_note_text: 'If you see a `429 Quota Exceeded` error when using AI features, it means the free request limit on your Google Gemini API key has been exceeded. For full functionality, you need to check your Google Cloud project settings, enable billing, and possibly increase the quotas for the "Generative Language API".',
+  
+    // SEO Meta Tags
+    meta_description_default: 'Discover Papi Hair Design in Košice. Premium cuts, coloring, AI virtual hair try-on, an e-shop with exclusive products, and a VIP club.',
+    meta_keywords_default: 'hair salon Košice, men\'s cut, women\'s cut, hair coloring, Papi Hair Design, virtual hairstyle, AI hairdresser, luxury salon',
+    meta_description_profile: 'Manage your profile, visit history, saved looks, and VIP status at Papi Hair Design.',
   }
 };
