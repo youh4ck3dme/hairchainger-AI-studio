@@ -5,7 +5,7 @@ import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import { NavigationIntent } from '../App';
 import { Icon } from './Icons';
-import Logo from './Logo';
+import AnimatedPapiLogo from './AnimatedPapiLogo';
 
 interface HeaderProps {
     onNavigate: (intent: NavigationIntent) => void;
@@ -66,7 +66,7 @@ const Header: React.FC<HeaderProps> = ({ onNavigate, isMenuOpen, setIsMenuOpen }
                     <div className="flex items-center justify-between h-20">
                         {/* Logo */}
                         <button onClick={() => handleNavClick({ view: 'main' })} className="flex-shrink-0">
-                            <Logo className="h-12 w-auto" />
+                            <AnimatedPapiLogo variant="header" />
                         </button>
 
                         {/* Desktop Nav */}
