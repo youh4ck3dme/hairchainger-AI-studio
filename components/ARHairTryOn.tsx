@@ -24,7 +24,8 @@ const ARHairTryOn: React.FC = () => {
     const [isModelsLoaded, setIsModelsLoaded] = useState(false);
     const [cameraState, setCameraState] = useState<CameraState>('idle');
     const [error, setError] = useState<string | null>(null);
-    const [selectedColor, setSelectedColor] = useState<number[] | null>(null);
+    const [selectedColor, setSelectedColor] = useState<number[] | null>(arHairColors[4].value); // Default to blonde
+    const [colorIntensity, setColorIntensity] = useState(0.7);
 
     useEffect(() => {
         const loadModels = async () => {
@@ -123,14 +124,14 @@ const ARHairTryOn: React.FC = () => {
         
         ctx.clip(headPath);
         ctx.globalCompositeOperation = 'overlay';
-        ctx.fillStyle = `rgba(${selectedColor[0] * 255}, ${selectedColor[1] * 255}, ${selectedColor[2] * 255}, 0.6)`;
+        ctx.fillStyle = `rgba(${selectedColor[0] * 255}, ${selectedColor[1] * 255}, ${selectedColor[2] * 255}, ${colorIntensity})`;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
         
         ctx.globalCompositeOperation = 'destination-out';
         ctx.fill(facePath);
         
         ctx.restore();
-    }, [selectedColor]);
+    }, [selectedColor, colorIntensity]);
 
     useEffect(() => {
         const video = videoRef.current;
@@ -167,7 +168,7 @@ const ARHairTryOn: React.FC = () => {
                 }
             };
         }
-    }, [isModelsLoaded, cameraState, selectedColor, drawHair]);
+    }, [isModelsLoaded, cameraState, selectedColor, colorIntensity, drawHair]);
 
     const handleTakeSnapshot = () => {
         if (canvasRef.current) {
@@ -248,11 +249,26 @@ const ARHairTryOn: React.FC = () => {
                             />
                         ))}
                     </div>
+                    <div className="w-full max-w-xs px-4">
+                        <label htmlFor="intensity-slider" className="text-sm font-medium text-white">{t('vto_ar_intensity_label')}</label>
+                        <input
+                            id="intensity-slider"
+                            type="range"
+                            min="0.1"
+                            max="1.0"
+                            step="0.05"
+                            value={colorIntensity}
+                            onChange={(e) => setColorIntensity(parseFloat(e.target.value))}
+                            className="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-[var(--color-accent)]"
+                            disabled={!selectedColor}
+                            aria-label={t('vto_ar_intensity_label')}
+                        />
+                    </div>
                     {isAuthenticated && (
                         <div className="vto-actions">
                             <button onClick={handleTakeSnapshot} className="vto-action-btn">
                                 <Icon id="camera" className="w-5 h-5"/>
-                                {t('vto_button_saveLook')}
+                                {t('vto_button_takeSnapshot')}
                             </button>
                         </div>
                     )}

@@ -37,6 +37,7 @@ const VirtualTryOn: React.FC<VirtualTryOnProps> = ({ onNavigate }) => {
     const [isDraggingOver, setIsDraggingOver] = useState(false);
     const fileInputRef = useRef<HTMLInputElement>(null);
     const [faceDetectorStatus, setFaceDetectorStatus] = useState<FaceDetectorStatus>('loading');
+    const [lastPrompt, setLastPrompt] = useState<string | null>(null); // State for 'Try Again'
 
     const handleGenerate = useCallback(async (finalPrompt: string) => {
         if (!sourceImage || !finalPrompt) {
@@ -44,6 +45,7 @@ const VirtualTryOn: React.FC<VirtualTryOnProps> = ({ onNavigate }) => {
             return;
         }
 
+        setLastPrompt(finalPrompt); // Store the prompt for 'Try Again'
         setIsLoading(true);
         setGeneratedImage(null);
 
@@ -96,6 +98,7 @@ const VirtualTryOn: React.FC<VirtualTryOnProps> = ({ onNavigate }) => {
 
         setSourceImage(URL.createObjectURL(file));
         setGeneratedImage(null);
+        setLastPrompt(null);
         setFaceDetectorStatus('checking');
 
         const img = document.createElement('img');
@@ -147,6 +150,7 @@ const VirtualTryOn: React.FC<VirtualTryOnProps> = ({ onNavigate }) => {
         setSourceImage(null);
         setSourceImageType(null);
         setGeneratedImage(null);
+        setLastPrompt(null); // Clear the last prompt
         if (fileInputRef.current) {
             fileInputRef.current.value = '';
         }
@@ -174,16 +178,21 @@ const VirtualTryOn: React.FC<VirtualTryOnProps> = ({ onNavigate }) => {
                         </div>
                         <div className="vto-image-container">
                             <h3 className="vto-image-header">{t('vto_generated_image_title')}</h3>
-                            <div className="vto-image-box">
+                            <div className={`vto-image-box ${isLoading ? 'loading' : ''}`}>
                                 {isLoading && <div className="vto-loader"><div className="spinner"></div></div>}
                                 {generatedImage && !isLoading && <img src={generatedImage} alt={t('vto_generated_image_alt')} />}
                                 {!generatedImage && !isLoading && <Icon id="sparkles" className="w-12 h-12 text-gray-500" />}
                             </div>
                         </div>
                         <div className="md:col-span-2 vto-actions">
-                            <button onClick={() => fileInputRef.current?.click()} className="vto-action-btn"><Icon id="refresh" className="w-5 h-5"/>{t('vto_button_changePhoto')}</button>
-                            <button onClick={handleRemoveImage} className="vto-action-btn"><Icon id="trash-2" className="w-5 h-5"/>{t('vto_button_removePhoto')}</button>
-                            {isAuthenticated && generatedImage && <button onClick={handleSaveLook} className="vto-action-btn"><Icon id="heart" className="w-5 h-5"/>{t('vto_button_saveLook')}</button>}
+                            <button onClick={() => fileInputRef.current?.click()} className="vto-action-btn" disabled={isLoading}><Icon id="refresh" className="w-5 h-5"/>{t('vto_button_changePhoto')}</button>
+                            {lastPrompt && (
+                                <button onClick={() => handleGenerate(lastPrompt)} className="vto-action-btn" disabled={isLoading}>
+                                    <Icon id="sparkles" className="w-5 h-5"/>{t('vto_button_tryAgain')}
+                                </button>
+                            )}
+                            {isAuthenticated && generatedImage && <button onClick={handleSaveLook} className="vto-action-btn" disabled={isLoading}><Icon id="heart" className="w-5 h-5"/>{t('vto_button_saveLook')}</button>}
+                            <button onClick={handleRemoveImage} className="vto-action-btn" disabled={isLoading}><Icon id="trash-2" className="w-5 h-5"/>{t('vto_button_removePhoto')}</button>
                         </div>
                     </div>
                     <VtoControlPanel onGenerate={handleGenerate} isLoading={isLoading} sourceImageExists={!!sourceImage} />

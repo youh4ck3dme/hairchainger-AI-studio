@@ -1057,6 +1057,15 @@
         animation: spin 1s linear infinite;
       }
       @keyframes spin { to { transform: rotate(360deg); } }
+      .vto-image-box.loading {
+        animation: pulse-bg 2s infinite ease-in-out;
+      }
+      @keyframes pulse-bg {
+        0%, 100% {
+          background-color: var(--color-input-bg);
+        }
+        50% { background-color: #2a2a33; } /* A slightly lighter, more visible shade */
+      }
 
       .vto-upload-placeholder {
         display: flex;
@@ -1212,5 +1221,17 @@
     <div id="root"></div>
     <script type="module" src="/index.tsx"></script>
     <script async src="https://www.instagram.com/embed.js"></script>
+    <script type="module">
+      import { initInstallBanner } from './install-banner.js';
+      
+      // Initialize the install banner after the main app has had a chance to load.
+      window.addEventListener('load', () => {
+        initInstallBanner({
+          onInstall: (outcome) => console.log('PWA install outcome:', outcome),
+          onShow: () => console.log('Install banner shown.'),
+          onDismiss: () => console.log('Install banner dismissed.'),
+        });
+      });
+    </script>
   </body>
 </html>

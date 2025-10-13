@@ -317,12 +317,20 @@ export const whatWeDoCards = [
 ];
 
 export const arHairColors = [
-    { nameId: 'vto_ar_color_natural', value: [0, 0, 0], relatedProductIds: [] },
-    { nameId: 'vto_ar_color_blonde', value: [0.8, 0.7, 0.4], relatedProductIds: ['shampoo'] },
+    { nameId: 'vto_ar_color_natural', value: [], relatedProductIds: [] },
+    // Natural Shades
+    { nameId: 'vto_ar_color_black', value: [0.1, 0.1, 0.1], relatedProductIds: [] },
     { nameId: 'vto_ar_color_brown', value: [0.3, 0.15, 0.05], relatedProductIds: ['conditioner'] },
-    { nameId: 'vto_ar_color_red', value: [0.7, 0.1, 0.05], relatedProductIds: ['serum'] },
+    { nameId: 'vto_ar_color_ginger', value: [0.7, 0.3, 0.1], relatedProductIds: [] },
+    { nameId: 'vto_ar_color_blonde', value: [0.9, 0.8, 0.6], relatedProductIds: ['shampoo'] },
+    { nameId: 'vto_ar_color_platinum_blonde', value: [0.95, 0.95, 0.85], relatedProductIds: ['shampoo'] },
+    // Vibrant Shades
+    { nameId: 'vto_ar_color_red', value: [0.85, 0.1, 0.05], relatedProductIds: ['serum'] },
     { nameId: 'vto_ar_color_pink', value: [0.9, 0.5, 0.6], relatedProductIds: [] },
-    { nameId: 'vto_ar_color_blue', value: [0.2, 0.4, 0.8], relatedProductIds: [] },
+    { nameId: 'vto_ar_color_royal_purple', value: [0.5, 0.2, 0.8], relatedProductIds: [] },
+    { nameId: 'vto_ar_color_emerald_green', value: [0.1, 0.6, 0.4], relatedProductIds: [] },
+    { nameId: 'vto_ar_color_blue', value: [0.2, 0.4, 0.9], relatedProductIds: [] },
+    { nameId: 'vto_ar_color_sunset_orange', value: [1.0, 0.4, 0.1], relatedProductIds: [] },
 ];
 
 export const userVisitHistory: Visit[] = [

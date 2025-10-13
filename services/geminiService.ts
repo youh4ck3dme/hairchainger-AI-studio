@@ -146,8 +146,10 @@ export const editImageWithGemini = async (
             },
         };
 
+        const fullPrompt = `Photorealistically edit the hairstyle of the person in the image to match the following description: "${prompt}". Focus on a natural look, ensuring the new hair blends seamlessly with the original photo's lighting, head shape, and skin tone. Do not change the person's face or the background.`;
+
         const textPart = {
-            text: prompt,
+            text: fullPrompt,
         };
         
         const response = await ai.models.generateContent({
