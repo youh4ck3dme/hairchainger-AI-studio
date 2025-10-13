@@ -1,5 +1,3 @@
-
-
 export interface TranslationKeys {
   [key: string]: string | any[];
 }
@@ -146,7 +144,11 @@ export const translations: { [lang: string]: TranslationKeys } = {
     vto_face_api_error_title: 'Chyba pri načítaní',
     vto_face_api_error_message: 'Nepodarilo sa načítať AI model pre detekciu tváre.',
     vto_ar_camera_error_title: 'Chyba Kamery',
-    vto_ar_camera_error_message: 'Nepodarilo sa získať prístup ku kamere. Uistite sa, že ste povolili prístup v nastaveniach prehliadača.',
+    vto_ar_camera_error_message: 'Prístup ku kamere bol zamietnutý. Pre použitie tejto funkcie, prosím, povoľte prístup ku kamere v nastaveniach vášho prehliadača (často cez ikonu zámku v adresnom riadku).',
+    vto_ar_idle_title: 'Živá Farba na Vlasoch',
+    vto_ar_idle_description: 'Pozrite sa, ako na vás vyzerajú rôzne farby vlasov v reálnom čase. Táto funkcia vyžaduje prístup ku kamere.',
+    vto_ar_start_camera_button: 'Spustiť Kameru',
+    vto_ar_retry_camera_button: 'Skúsiť znova',
     vto_ar_color_natural: 'Prirodzená',
     vto_ar_color_blonde: 'Blond',
     vto_ar_color_brown: 'Hnedá',
@@ -578,7 +580,11 @@ export const translations: { [lang: string]: TranslationKeys } = {
     vto_face_api_error_title: 'Loading Error',
     vto_face_api_error_message: 'Failed to load the AI model for face detection.',
     vto_ar_camera_error_title: 'Camera Error',
-    vto_ar_camera_error_message: 'Could not access the camera. Please ensure you have granted permission in your browser settings.',
+    vto_ar_camera_error_message: 'Camera access was denied. To use this feature, please allow camera access in your browser\'s settings (often via the lock icon in the address bar).',
+    vto_ar_idle_title: 'Live Hair Color',
+    vto_ar_idle_description: 'See how different hair colors look on you in real-time. This feature requires camera access.',
+    vto_ar_start_camera_button: 'Start Camera',
+    vto_ar_retry_camera_button: 'Try Again',
     vto_ar_color_natural: 'Natural',
     vto_ar_color_blonde: 'Blonde',
     vto_ar_color_brown: 'Brown',

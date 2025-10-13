@@ -221,6 +221,8 @@ const AppContent: React.FC = () => {
     
     const handleEnter = () => {
         setIsShowingEntry(false);
+        // Explicitly navigate to the main page to override any initial hash like #checkout
+        handleNavigate({ view: 'main' });
     };
 
     const renderMainApp = () => (

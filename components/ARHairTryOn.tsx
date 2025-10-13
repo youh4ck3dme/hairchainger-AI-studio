@@ -8,6 +8,8 @@ import { arHairColors } from '../constants';
 
 declare const faceapi: any;
 
+type CameraState = 'idle' | 'requesting' | 'active' | 'error';
+
 const ARHairTryOn: React.FC = () => {
     const { t } = useTranslation();
     const { addNotification } = useNotification();
@@ -20,16 +22,14 @@ const ARHairTryOn: React.FC = () => {
     const streamRef = useRef<MediaStream | null>(null);
 
     const [isModelsLoaded, setIsModelsLoaded] = useState(false);
-    const [isCameraReady, setIsCameraReady] = useState(false);
+    const [cameraState, setCameraState] = useState<CameraState>('idle');
     const [error, setError] = useState<string | null>(null);
     const [selectedColor, setSelectedColor] = useState<number[] | null>(null);
 
-    // Effect to load face-api models on component mount
     useEffect(() => {
         const loadModels = async () => {
             if (typeof faceapi === 'undefined') {
-                setTimeout(loadModels, 100);
-                return;
+                setTimeout(loadModels, 100); return;
             }
             try {
                 const MODEL_URL = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api/model/';
@@ -41,14 +41,15 @@ const ARHairTryOn: React.FC = () => {
             } catch (err) {
                 console.error("Error loading face-api models:", err);
                 setError(t('vto_face_api_error_message'));
+                setCameraState('error'); // If models fail, camera can't work
             }
         };
         loadModels();
     }, [t]);
 
-    // Function to start the camera stream
     const startCamera = useCallback(async () => {
-        setError(null); // Clear previous errors on retry
+        setError(null);
+        setCameraState('requesting');
         if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
             try {
                 const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } });
@@ -59,15 +60,16 @@ const ARHairTryOn: React.FC = () => {
             } catch (err) {
                 console.error("Error accessing camera:", err);
                 setError(t('vto_ar_camera_error_message'));
+                setCameraState('error');
             }
         } else {
             setError("getUserMedia not supported in this browser.");
+            setCameraState('error');
         }
     }, [t]);
 
-    // Effect to manage camera lifecycle
     useEffect(() => {
-        startCamera();
+        // Cleanup function
         return () => {
             if (streamRef.current) {
                 streamRef.current.getTracks().forEach(track => track.stop());
@@ -76,14 +78,11 @@ const ARHairTryOn: React.FC = () => {
                 cancelAnimationFrame(animationFrameRef.current);
             }
         };
-    }, [startCamera]);
+    }, []);
 
-    // Hair drawing logic
     const drawHair = useCallback((landmarks: any, ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement) => {
         if (!selectedColor) return;
-        
         ctx.save();
-        
         const jaw = landmarks.getJawOutline();
         const nose = landmarks.getNose();
         const leftEyebrow = landmarks.getLeftEyebrow();
@@ -107,7 +106,6 @@ const ARHairTryOn: React.FC = () => {
         headPath.ellipse(headCenterX, headTopY + headHeight / 2, headWidth / 2, headHeight / 2, 0, 0, 2 * Math.PI);
         
         ctx.clip(headPath);
-        
         ctx.globalCompositeOperation = 'overlay';
         ctx.fillStyle = `rgba(${selectedColor[0] * 255}, ${selectedColor[1] * 255}, ${selectedColor[2] * 255}, 0.6)`;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -118,19 +116,17 @@ const ARHairTryOn: React.FC = () => {
         ctx.restore();
     }, [selectedColor]);
 
-    // Effect to start the detection loop when both models and camera are ready
     useEffect(() => {
         const video = videoRef.current;
         const canvas = canvasRef.current;
-
-        if (isModelsLoaded && isCameraReady && video && canvas) {
+        if (isModelsLoaded && cameraState === 'active' && video && canvas) {
             const displaySize = { width: video.videoWidth, height: video.videoHeight };
             faceapi.matchDimensions(canvas, displaySize);
             const context = canvas.getContext('2d');
             if (!context) return;
 
             const processFrame = async () => {
-                if (video.paused || video.ended) return;
+                if (video.paused || video.ended || cameraState !== 'active') return;
                 const detections = await faceapi.detectSingleFace(video, new faceapi.SsdMobilenetv1Options({minConfidence: 0.4})).withFaceLandmarks();
                 
                 context.clearRect(0, 0, canvas.width, canvas.height);
@@ -147,7 +143,6 @@ const ARHairTryOn: React.FC = () => {
                 }
                 animationFrameRef.current = requestAnimationFrame(processFrame);
             };
-
             processFrame();
 
             return () => {
@@ -156,7 +151,7 @@ const ARHairTryOn: React.FC = () => {
                 }
             };
         }
-    }, [isModelsLoaded, isCameraReady, selectedColor, drawHair]);
+    }, [isModelsLoaded, cameraState, selectedColor, drawHair]);
 
     const handleTakeSnapshot = () => {
         if (canvasRef.current) {
@@ -167,64 +162,85 @@ const ARHairTryOn: React.FC = () => {
     };
     
     const renderContent = () => {
-        if (error) {
-            return (
-                <div className="flex flex-col items-center justify-center h-full min-h-[400px] text-center text-red-400 p-8">
-                    <Icon id="alert-triangle" className="w-12 h-12 mb-4" />
-                    <p>{error}</p>
-                    <button onClick={startCamera} className="vto-action-btn mt-6">
-                        Skúsiť znova
-                    </button>
-                </div>
-            );
-        }
-
-        if (!isModelsLoaded || !isCameraReady) {
+        if (!isModelsLoaded && cameraState !== 'error') {
             return (
                 <div className="flex flex-col items-center justify-center h-full min-h-[400px]">
                     <Icon id="loader" className="w-12 h-12 text-gray-500 animate-spin" />
-                    <p className="mt-4 text-white">
-                        {!isModelsLoaded ? t('vto_face_api_loading_models') : 'Spúšťam kameru...'}
-                    </p>
+                    <p className="mt-4 text-white">{t('vto_face_api_loading_models')}</p>
                 </div>
             );
         }
 
-        return (
-            <div className="relative w-full max-w-lg mx-auto aspect-[4/5] rounded-lg overflow-hidden bg-[var(--color-input-bg)]">
-                <video ref={videoRef} autoPlay playsInline muted className="absolute opacity-0" onLoadedData={() => { videoRef.current?.play(); setIsCameraReady(true); }} />
-                <canvas ref={canvasRef} className="w-full h-full" />
-            </div>
-        );
+        switch (cameraState) {
+            case 'idle':
+                return (
+                    <div className="flex flex-col items-center justify-center h-full min-h-[400px] text-center p-8">
+                        <Icon id="camera" className="w-16 h-16 text-gray-500 mb-4" />
+                        <h3 className="text-2xl font-bold text-white mb-2">{t('vto_ar_idle_title')}</h3>
+                        <p className="text-gray-400 mb-6 max-w-sm">{t('vto_ar_idle_description')}</p>
+                        <button onClick={startCamera} className="btn-primary">
+                            {t('vto_ar_start_camera_button')}
+                        </button>
+                    </div>
+                );
+            case 'requesting':
+                return (
+                    <div className="flex flex-col items-center justify-center h-full min-h-[400px]">
+                        <Icon id="loader" className="w-12 h-12 text-gray-500 animate-spin" />
+                        <p className="mt-4 text-white">Spúšťam kameru...</p>
+                    </div>
+                );
+            case 'error':
+                return (
+                    <div className="flex flex-col items-center justify-center h-full min-h-[400px] text-center text-red-400 p-8">
+                        <Icon id="alert-triangle" className="w-12 h-12 mb-4" />
+                        <p>{error || t('api_unexpectedError')}</p>
+                        <button onClick={startCamera} className="vto-action-btn mt-6 !text-white !border-white hover:!bg-white/10">
+                            {t('vto_ar_retry_camera_button')}
+                        </button>
+                    </div>
+                );
+            case 'active':
+                return (
+                    <div className="relative w-full max-w-lg mx-auto aspect-[4/5] rounded-lg overflow-hidden bg-[var(--color-input-bg)]">
+                        <video ref={videoRef} autoPlay playsInline muted className="absolute opacity-0" onLoadedData={() => videoRef.current?.play()} onPlay={() => setCameraState('active')} />
+                        <canvas ref={canvasRef} className="w-full h-full" />
+                    </div>
+                );
+        }
     };
 
     return (
-        <div className="flex flex-col items-center gap-8 animate-fade-in-up">
+        <div className="p-4 sm:p-6 flex flex-col items-center gap-8 animate-fade-in-up">
             {renderContent()}
-            <div className="flex flex-wrap justify-center gap-3">
-                {arHairColors.map(color => (
-                    <button
-                        key={t(color.nameId)}
-                        onClick={() => setSelectedColor(color.value.length === 0 ? null : color.value)}
-                        className={`ar-color-swatch ${selectedColor === color.value ? 'active' : 'inactive'}`}
-                        style={{
-                            backgroundColor: color.value.length > 0 ? `rgb(${color.value[0]*255}, ${color.value[1]*255}, ${color.value[2]*255})` : 'transparent',
-                            backgroundImage: color.value.length === 0 ? 'linear-gradient(to top right, transparent 48%, red 48%, red 52%, transparent 52%)' : 'none',
-                            backgroundPosition: 'center',
-                            backgroundRepeat: 'no-repeat',
-                            backgroundSize: '100% 100%'
-                        }}
-                        aria-label={t(color.nameId)}
-                    />
-                ))}
-            </div>
-            {isCameraReady && (
-                 <div className="vto-actions">
-                    <button onClick={handleTakeSnapshot} className="vto-action-btn" disabled={!isAuthenticated}>
-                        <Icon id="camera" className="w-5 h-5"/>
-                        {isAuthenticated ? t('vto_button_saveLook') : t('vto_button_takeSnapshot')}
-                    </button>
-                </div>
+            {cameraState === 'active' && (
+                <>
+                    <div className="flex flex-wrap justify-center gap-3">
+                        {arHairColors.map(color => (
+                            <button
+                                key={t(color.nameId)}
+                                onClick={() => setSelectedColor(color.value.length === 0 ? null : color.value)}
+                                className={`ar-color-swatch ${JSON.stringify(selectedColor) === JSON.stringify(color.value) ? 'active' : 'inactive'}`}
+                                style={{
+                                    backgroundColor: color.value.length > 0 ? `rgb(${color.value[0]*255}, ${color.value[1]*255}, ${color.value[2]*255})` : 'transparent',
+                                    backgroundImage: color.value.length === 0 ? 'linear-gradient(to top right, transparent 48%, red 48%, red 52%, transparent 52%)' : 'none',
+                                    backgroundPosition: 'center',
+                                    backgroundRepeat: 'no-repeat',
+                                    backgroundSize: '100% 100%'
+                                }}
+                                aria-label={t(color.nameId)}
+                            />
+                        ))}
+                    </div>
+                    {isAuthenticated && (
+                        <div className="vto-actions">
+                            <button onClick={handleTakeSnapshot} className="vto-action-btn">
+                                <Icon id="camera" className="w-5 h-5"/>
+                                {t('vto_button_saveLook')}
+                            </button>
+                        </div>
+                    )}
+                </>
             )}
         </div>
     );
