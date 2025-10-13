@@ -112,38 +112,38 @@ export const teamMembers: TeamMember[] = [
 
 export const products: Product[] = [
     {
-        id: 'gold_repair_shampoo',
-        nameId: 'product_gold_repair_shampoo_name',
-        descriptionId: 'product_gold_repair_shampoo_desc',
-        price: 25.90,
+        id: 'kerastase_resistance_shampoo',
+        nameId: 'product_kerastase_resistance_shampoo_name',
+        descriptionId: 'product_kerastase_resistance_shampoo_desc',
+        price: 29.90,
         image: '/assets/papi-product-shampoo.jpg'
     },
     {
-        id: 'kerastase_genesis_shampoo',
-        nameId: 'product_kerastase_genesis_shampoo_name',
-        descriptionId: 'product_kerastase_genesis_shampoo_desc',
-        price: 28.50,
-        image: '/assets/papi-product-milkshake-icy-blond.jpg'
+        id: 'gold_true_softening_shampoo',
+        nameId: 'product_gold_true_softening_shampoo_name',
+        descriptionId: 'product_gold_true_softening_shampoo_desc',
+        price: 26.50,
+        image: '/assets/papi-product-milkshake-colour-maintainer.jpg'
     },
     {
-        id: 'olaplex_4c_shampoo',
-        nameId: 'product_olaplex_4c_shampoo_name',
-        descriptionId: 'product_olaplex_4c_shampoo_desc',
+        id: 'olaplex_no4c_shampoo',
+        nameId: 'product_olaplex_no4c_shampoo_name',
+        descriptionId: 'product_olaplex_no4c_shampoo_desc',
         price: 32.00,
         image: '/assets/papi-product-milkshake-silver-shine.jpg'
     },
     {
-        id: 'gold_repair_mask',
-        nameId: 'product_gold_repair_mask_name',
-        descriptionId: 'product_gold_repair_mask_desc',
-        price: 31.50,
+        id: 'kerastase_nutritive_mask',
+        nameId: 'product_kerastase_nutritive_mask_name',
+        descriptionId: 'product_kerastase_nutritive_mask_desc',
+        price: 48.00,
         image: '/assets/papi-product-conditioner.jpg'
     },
     {
-        id: 'kerastase_therapiste_mask',
-        nameId: 'product_kerastase_therapiste_mask_name',
-        descriptionId: 'product_kerastase_therapiste_mask_desc',
-        price: 45.00,
+        id: 'olaplex_no8_mask',
+        nameId: 'product_olaplex_no8_mask_name',
+        descriptionId: 'product_olaplex_no8_mask_desc',
+        price: 32.00,
         image: '/assets/papi-product-behair-polar-blond.jpg'
     },
     {
@@ -154,18 +154,18 @@ export const products: Product[] = [
         image: '/assets/papi-product-serum.jpg'
     },
     {
-        id: 'kerastase_elixir_oil',
-        nameId: 'product_kerastase_elixir_oil_name',
-        descriptionId: 'product_kerastase_elixir_oil_desc',
-        price: 49.90,
-        image: '/assets/papi-product-serum.jpg'
+        id: 'milkshake_thermo_protector',
+        nameId: 'product_milkshake_thermo_protector_name',
+        descriptionId: 'product_milkshake_thermo_protector_desc',
+        price: 18.90,
+        image: '/assets/papi-product-mousse.jpg'
     },
     {
         id: 'olaplex_no9_serum',
         nameId: 'product_olaplex_no9_serum_name',
         descriptionId: 'product_olaplex_no9_serum_desc',
         price: 32.00,
-        image: '/assets/papi-product-milkshake-colour-maintainer.jpg'
+        image: '/assets/papi-product-milkshake-icy-blond.jpg'
     },
     {
         id: 'milkshake_lifestyling_amazing',
