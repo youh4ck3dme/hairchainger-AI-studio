@@ -22,12 +22,12 @@ import FeaturedProducts from './components/FeaturedProducts';
 import Profile from './components/Profile';
 import ChatAssistant from './components/ChatAssistant';
 import Checkout from './components/Checkout';
-import Starfield from './components/Starfield';
 import Contact from './components/Contact';
 import AdminPanel from './components/AdminPanel';
 import AdminLogin from './components/AdminLogin';
 import MetaUpdater from './components/MetaUpdater';
 import ElegantLinesEntry from './components/ElegantLinesEntry';
+import FlowingParticlesBackground from './components/FlowingParticlesBackground';
 
 
 // Import contexts and providers
@@ -275,7 +275,7 @@ const AppContent: React.FC = () => {
     return (
         <>
             <MetaUpdater title={metadata.title} description={metadata.description} keywords={metadata.keywords} />
-            <Starfield />
+            <FlowingParticlesBackground />
             <NotificationTrigger />
             {renderMainApp()}
         </>
