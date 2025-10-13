@@ -1,0 +1,233 @@
+import React, { useState, useRef, useEffect, useCallback } from 'react';
+import { useTranslation } from '../hooks/useTranslation';
+import { useNotification } from '../hooks/useNotification';
+import { useAuth } from '../context/AuthContext';
+import { useSavedLooks } from '../context/SavedLooksContext';
+import { Icon } from './Icons';
+import { arHairColors } from '../constants';
+
+declare const faceapi: any;
+
+const ARHairTryOn: React.FC = () => {
+    const { t } = useTranslation();
+    const { addNotification } = useNotification();
+    const { isAuthenticated } = useAuth();
+    const { saveLook } = useSavedLooks();
+
+    const videoRef = useRef<HTMLVideoElement>(null);
+    const canvasRef = useRef<HTMLCanvasElement>(null);
+    const animationFrameRef = useRef<number | null>(null);
+    const streamRef = useRef<MediaStream | null>(null);
+
+    const [isModelsLoaded, setIsModelsLoaded] = useState(false);
+    const [isCameraReady, setIsCameraReady] = useState(false);
+    const [error, setError] = useState<string | null>(null);
+    const [selectedColor, setSelectedColor] = useState<number[] | null>(null);
+
+    // Effect to load face-api models on component mount
+    useEffect(() => {
+        const loadModels = async () => {
+            if (typeof faceapi === 'undefined') {
+                setTimeout(loadModels, 100);
+                return;
+            }
+            try {
+                const MODEL_URL = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api/model/';
+                await Promise.all([
+                    faceapi.nets.ssdMobilenetv1.loadFromUri(MODEL_URL),
+                    faceapi.nets.faceLandmark68Net.loadFromUri(MODEL_URL),
+                ]);
+                setIsModelsLoaded(true);
+            } catch (err) {
+                console.error("Error loading face-api models:", err);
+                setError(t('vto_face_api_error_message'));
+            }
+        };
+        loadModels();
+    }, [t]);
+
+    // Function to start the camera stream
+    const startCamera = useCallback(async () => {
+        setError(null); // Clear previous errors on retry
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } });
+                streamRef.current = stream;
+                if (videoRef.current) {
+                    videoRef.current.srcObject = stream;
+                }
+            } catch (err) {
+                console.error("Error accessing camera:", err);
+                setError(t('vto_ar_camera_error_message'));
+            }
+        } else {
+            setError("getUserMedia not supported in this browser.");
+        }
+    }, [t]);
+
+    // Effect to manage camera lifecycle
+    useEffect(() => {
+        startCamera();
+        return () => {
+            if (streamRef.current) {
+                streamRef.current.getTracks().forEach(track => track.stop());
+            }
+            if (animationFrameRef.current) {
+                cancelAnimationFrame(animationFrameRef.current);
+            }
+        };
+    }, [startCamera]);
+
+    // Hair drawing logic
+    const drawHair = useCallback((landmarks: any, ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement) => {
+        if (!selectedColor) return;
+        
+        ctx.save();
+        
+        const jaw = landmarks.getJawOutline();
+        const nose = landmarks.getNose();
+        const leftEyebrow = landmarks.getLeftEyebrow();
+        const rightEyebrow = landmarks.getRightEyebrow();
+        
+        const facePath = new Path2D();
+        facePath.moveTo(jaw[0].x, jaw[0].y);
+        for (let i = 1; i < jaw.length; i++) { facePath.lineTo(jaw[i].x, jaw[i].y); }
+        const rightEyebrowUpper = rightEyebrow.slice(0, 5).reverse();
+        const leftEyebrowUpper = leftEyebrow.slice(0, 5).reverse();
+        facePath.lineTo(rightEyebrowUpper[0].x, rightEyebrowUpper[0].y);
+        for (let i = 1; i < rightEyebrowUpper.length; i++) { facePath.lineTo(rightEyebrowUpper[i].x, rightEyebrowUpper[i].y); }
+        for (let i = 0; i < leftEyebrowUpper.length; i++) { facePath.lineTo(leftEyebrowUpper[i].x, leftEyebrowUpper[i].y); }
+        facePath.closePath();
+
+        const headPath = new Path2D();
+        const headTopY = Math.min(...leftEyebrow.map((p: any) => p.y), ...rightEyebrow.map((p: any) => p.y)) - (jaw[16].x - jaw[0].x) * 0.9;
+        const headCenterX = nose[3].x;
+        const headWidth = (jaw[16].x - jaw[0].x) * 1.2;
+        const headHeight = (jaw[8].y - headTopY) * 1.1;
+        headPath.ellipse(headCenterX, headTopY + headHeight / 2, headWidth / 2, headHeight / 2, 0, 0, 2 * Math.PI);
+        
+        ctx.clip(headPath);
+        
+        ctx.globalCompositeOperation = 'overlay';
+        ctx.fillStyle = `rgba(${selectedColor[0] * 255}, ${selectedColor[1] * 255}, ${selectedColor[2] * 255}, 0.6)`;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.fill(facePath);
+        
+        ctx.restore();
+    }, [selectedColor]);
+
+    // Effect to start the detection loop when both models and camera are ready
+    useEffect(() => {
+        const video = videoRef.current;
+        const canvas = canvasRef.current;
+
+        if (isModelsLoaded && isCameraReady && video && canvas) {
+            const displaySize = { width: video.videoWidth, height: video.videoHeight };
+            faceapi.matchDimensions(canvas, displaySize);
+            const context = canvas.getContext('2d');
+            if (!context) return;
+
+            const processFrame = async () => {
+                if (video.paused || video.ended) return;
+                const detections = await faceapi.detectSingleFace(video, new faceapi.SsdMobilenetv1Options({minConfidence: 0.4})).withFaceLandmarks();
+                
+                context.clearRect(0, 0, canvas.width, canvas.height);
+                context.save();
+                context.scale(-1, 1);
+                context.translate(-canvas.width, 0);
+                context.drawImage(video, 0, 0, displaySize.width, displaySize.height);
+                context.restore();
+
+                if (detections && selectedColor) {
+                    const mirroredDetections = faceapi.resizeResults(detections, displaySize);
+                    mirroredDetections.landmarks.positions.forEach((p: any) => { p.x = canvas.width - p.x; });
+                    drawHair(mirroredDetections.landmarks, context, canvas);
+                }
+                animationFrameRef.current = requestAnimationFrame(processFrame);
+            };
+
+            processFrame();
+
+            return () => {
+                if (animationFrameRef.current) {
+                    cancelAnimationFrame(animationFrameRef.current);
+                }
+            };
+        }
+    }, [isModelsLoaded, isCameraReady, selectedColor, drawHair]);
+
+    const handleTakeSnapshot = () => {
+        if (canvasRef.current) {
+            const imageDataUrl = canvasRef.current.toDataURL('image/jpeg');
+            saveLook(imageDataUrl);
+            addNotification({ type: 'success', title: t('vto_lookSaved_title'), message: t('vto_lookSaved_message') });
+        }
+    };
+    
+    const renderContent = () => {
+        if (error) {
+            return (
+                <div className="flex flex-col items-center justify-center h-full min-h-[400px] text-center text-red-400 p-8">
+                    <Icon id="alert-triangle" className="w-12 h-12 mb-4" />
+                    <p>{error}</p>
+                    <button onClick={startCamera} className="vto-action-btn mt-6">
+                        Skúsiť znova
+                    </button>
+                </div>
+            );
+        }
+
+        if (!isModelsLoaded || !isCameraReady) {
+            return (
+                <div className="flex flex-col items-center justify-center h-full min-h-[400px]">
+                    <Icon id="loader" className="w-12 h-12 text-gray-500 animate-spin" />
+                    <p className="mt-4 text-white">
+                        {!isModelsLoaded ? t('vto_face_api_loading_models') : 'Spúšťam kameru...'}
+                    </p>
+                </div>
+            );
+        }
+
+        return (
+            <div className="relative w-full max-w-lg mx-auto aspect-[4/5] rounded-lg overflow-hidden bg-[var(--color-input-bg)]">
+                <video ref={videoRef} autoPlay playsInline muted className="absolute opacity-0" onLoadedData={() => { videoRef.current?.play(); setIsCameraReady(true); }} />
+                <canvas ref={canvasRef} className="w-full h-full" />
+            </div>
+        );
+    };
+
+    return (
+        <div className="flex flex-col items-center gap-8 animate-fade-in-up">
+            {renderContent()}
+            <div className="flex flex-wrap justify-center gap-3">
+                {arHairColors.map(color => (
+                    <button
+                        key={t(color.nameId)}
+                        onClick={() => setSelectedColor(color.value.length === 0 ? null : color.value)}
+                        className={`w-10 h-10 rounded-full border-2 transition-transform duration-200 ${selectedColor === color.value ? 'border-[var(--color-accent)] scale-110' : 'border-gray-600'}`}
+                        style={{
+                            backgroundColor: color.value.length > 0 ? `rgb(${color.value[0]*255}, ${color.value[1]*255}, ${color.value[2]*255})` : 'transparent',
+                            backgroundImage: color.value.length === 0 ? 'linear-gradient(to top right, transparent 48%, red 48%, red 52%, transparent 52%)' : 'none',
+                            backgroundPosition: 'center',
+                            backgroundRepeat: 'no-repeat',
+                            backgroundSize: '100% 100%'
+                        }}
+                        aria-label={t(color.nameId)}
+                    />
+                ))}
+            </div>
+            {isCameraReady && (
+                 <div className="vto-actions">
+                    <button onClick={handleTakeSnapshot} className="vto-action-btn" disabled={!isAuthenticated}>
+                        <Icon id="camera" className="w-5 h-5"/>
+                        {isAuthenticated ? t('vto_button_saveLook') : t('vto_button_takeSnapshot')}
+                    </button>
+                </div>
+            )}
+        </div>
+    );
+};
+
+export default ARHairTryOn;

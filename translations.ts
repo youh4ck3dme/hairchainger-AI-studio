@@ -106,6 +106,7 @@ export const translations: { [lang: string]: TranslationKeys } = {
     vto_title: 'Virtuálne Zrkadlo',
     vto_subtitle: 'Experimentujte s novými účesmi a farbami pomocou umelej inteligencie. Nahrajte svoju fotku a objavte svoje nové ja.',
     vto_tab_ai_edit: 'AI Editácia Fotky',
+    vto_tab_ar_color: 'Živá Farba',
     vto_tab_hairchanger: 'Knižnica Štýlov',
     vto_tab_inspiration: 'Kreatívne Štúdio',
     vto_tab_sos: 'Vlasové SOS',
@@ -143,6 +144,14 @@ export const translations: { [lang: string]: TranslationKeys } = {
     vto_face_not_detected_message: 'Pre najlepší výsledok prosím nahrajte jasnú, dobre osvetlenú portrétnu fotku, kde sa pozeráte priamo do kamery.',
     vto_face_api_error_title: 'Chyba pri načítaní',
     vto_face_api_error_message: 'Nepodarilo sa načítať AI model pre detekciu tváre.',
+    vto_ar_camera_error_title: 'Chyba Kamery',
+    vto_ar_camera_error_message: 'Nepodarilo sa získať prístup ku kamere. Uistite sa, že ste povolili prístup v nastaveniach prehliadača.',
+    vto_ar_color_natural: 'Prirodzená',
+    vto_ar_color_blonde: 'Blond',
+    vto_ar_color_brown: 'Hnedá',
+    vto_ar_color_red: 'Červená',
+    vto_ar_color_pink: 'Ružová',
+    vto_ar_color_blue: 'Modrá',
     
     // Inspiration Prompts
     inspiration_gatsby_title: 'Gatsby Glamour',
@@ -205,13 +214,6 @@ export const translations: { [lang: string]: TranslationKeys } = {
        { type: 'p', content: 'Svet módy a krásy je v neustálom pohybe a vlasové trendy nie sú výnimkou. Pre rok 2025 sa pripravte na fascinujúcu zmes prirodzenosti a odvahy. Naši stylisti analyzovali prehliadkové móla a sociálne siete, aby vám priniesli prehľad tých najhorúcejších farebných trendov.' }
     ],
 
-    blog_classicReimagined_title: 'Klasické Účesy v Novom Šate: Moderný Bob a Iné',
-    blog_classicReimagined_category: 'Styling',
-    blog_classicReimagined_excerpt: 'Bob, pixie, alebo dlhé vlny – tieto účesy nikdy nevyjdú z módy. Ukážeme vám, ako im dodať moderný nádych a prispôsobiť ich vašej osobnosti.',
-    blog_classicReimagined_content: [
-        { type: 'p', content: 'Niektoré veci sú večné. Vlasové účesy ako bob alebo pixie cut sú toho dôkazom. Ale aj klasika potrebuje z času na čas oživiť. V tomto článku sa pozrieme na to, ako môžete ikonickým strihom vdýchnuť nový život pomocou textúry, farby a moderných stylingových techník.' }
-    ],
-
     blog_5steps_title: '5 Krokov k Dokonale Zdravým Vlasom Doma',
     blog_5steps_category: 'Starostlivosť',
     blog_5steps_excerpt: 'Profesionálna starostlivosť nemusí končiť odchodom zo salónu. Odhaľte 5 jednoduchých krokov, ktoré zmenia vašu domácu rutinu.',
@@ -255,24 +257,24 @@ export const translations: { [lang: string]: TranslationKeys } = {
     notification_productRecommended_message: 'Odporúčaný produkt {productName} bol pridaný do vášho košíka.',
     
     // Products
-    product_kerastase_resistance_shampoo_name: 'Kérastase Résistance Bain Force Architecte',
-    product_kerastase_resistance_shampoo_desc: 'Obnovujúci šampón pre oslabené a poškodené vlasy. Posilňuje vlasové vlákno zvnútra.',
-    product_gold_true_softening_shampoo_name: 'Gold True Softening Shampoo',
-    product_gold_true_softening_shampoo_desc: 'Vyživujúci šampón pre suché a farbené vlasy. Dodáva hydratáciu a zamatovú hebkosť.',
-    product_olaplex_no4c_shampoo_name: 'Olaplex No.4C Clarifying Shampoo',
-    product_olaplex_no4c_shampoo_desc: 'Hĺbkovo čistiaci šampón, ktorý odstraňuje nečistoty a nánosy produktov bez vysušenia.',
-    product_kerastase_nutritive_mask_name: 'Kérastase Nutritive Masquintense',
-    product_kerastase_nutritive_mask_desc: 'Bohatá maska pre intenzívnu výživu suchých a jemných vlasov. Zanecháva ich jemné a lesklé.',
-    product_olaplex_no8_mask_name: 'Olaplex No.8 Bond Intense Moisture Mask',
-    product_olaplex_no8_mask_desc: 'Vysoko koncentrovaná maska, ktorá dodáva objem, lesk a intenzívnu hydratáciu.',
+    product_milkshake_integrity_shampoo_name: 'Milk_Shake Integrity Nourishing Shampoo',
+    product_milkshake_integrity_shampoo_desc: 'Vyživujúci šampón pre všetky typy vlasov. Jemne čistí a vďaka organickému maslu Muru Muru hĺbkovo hydratuje.',
+    product_kerastase_resistance_architecte_shampoo_name: 'Kérastase Résistance Bain Force Architecte',
+    product_kerastase_resistance_architecte_shampoo_desc: 'Obnovujúci šampón pre oslabené a poškodené vlasy. Posilňuje vlasové vlákno zvnútra a chráni pred lámaním.',
+    product_olaplex_no4c_clarifying_shampoo_name: 'Olaplex No.4C Clarifying Shampoo',
+    product_olaplex_no4c_clarifying_shampoo_desc: 'Hĺbkovo čistiaci šampón, ktorý odstraňuje nánosy produktov a nečistoty bez vysušenia vlasov.',
+    product_kerastase_nutritive_masquintense_riche_name: 'Kérastase Nutritive Masquintense Riche',
+    product_kerastase_nutritive_masquintense_riche_desc: 'Bohatá maska pre intenzívnu výživu veľmi suchých a silných vlasov. Zanecháva ich jemné a lesklé.',
+    product_olaplex_no8_moisture_mask_name: 'Olaplex No.8 Bond Intense Moisture Mask',
+    product_olaplex_no8_moisture_mask_desc: 'Vysoko koncentrovaná maska, ktorá dodáva objem, lesk a intenzívnu hydratáciu poškodeným vlasom.',
     product_gold_argan_oil_name: 'Gold Argan Oil',
-    product_gold_argan_oil_desc: 'Luxusný arganový olej pre lesk, hydratáciu a ochranu pred krepatením.',
+    product_gold_argan_oil_desc: 'Luxusný arganový olej pre lesk, hydratáciu a ochranu pred krepatením. Rýchlo sa vstrebáva a nezanecháva vlasy mastné.',
     product_milkshake_thermo_protector_name: 'Milk_shake Lifestyling Thermo-Protector',
     product_milkshake_thermo_protector_desc: 'Sprej s ultra ľahkou formulou, ktorý chráni vlasy pred poškodením teplom zo stylingu.',
     product_olaplex_no9_serum_name: 'Olaplex No.9 Bond Protector Serum',
-    product_olaplex_no9_serum_desc: 'Bezoplachové antioxidačné sérum, ktoré chráni vlasy pred znečistením a teplom.',
+    product_olaplex_no9_serum_desc: 'Bezoplachové antioxidačné sérum, ktoré chráni vlasy pred znečistením a teplom až do 232°C.',
     product_milkshake_lifestyling_amazing_name: 'Milk_shake Lifestyling Amazing',
-    product_milkshake_lifestyling_amazing_desc: 'Sprej proti vlhkosti a krepovateniu, ktorý zanecháva vlasy hladké a lesklé po dlhú dobu.',
+    product_milkshake_lifestyling_amazing_desc: 'Sprej proti vlhkosti a krepovateniu, ktorý zanecháva vlasy hladké a lesklé s efektom zrkadlového lesku.',
 
     // Instagram
     instagram_title: 'Sledujte Nás',
@@ -535,6 +537,7 @@ export const translations: { [lang: string]: TranslationKeys } = {
     vto_title: 'Virtual Mirror',
     vto_subtitle: 'Experiment with new hairstyles and colors using artificial intelligence. Upload your photo and discover your new self.',
     vto_tab_ai_edit: 'AI Photo Edit',
+    vto_tab_ar_color: 'Live Color',
     vto_tab_hairchanger: 'Style Library',
     vto_tab_inspiration: 'Creative Studio',
     vto_tab_sos: 'Hair SOS',
@@ -572,6 +575,14 @@ export const translations: { [lang: string]: TranslationKeys } = {
     vto_face_not_detected_message: 'For the best results, please upload a clear, well-lit portrait photo where you are looking directly at the camera.',
     vto_face_api_error_title: 'Loading Error',
     vto_face_api_error_message: 'Failed to load the AI model for face detection.',
+    vto_ar_camera_error_title: 'Camera Error',
+    vto_ar_camera_error_message: 'Could not access the camera. Please ensure you have granted permission in your browser settings.',
+    vto_ar_color_natural: 'Natural',
+    vto_ar_color_blonde: 'Blonde',
+    vto_ar_color_brown: 'Brown',
+    vto_ar_color_red: 'Red',
+    vto_ar_color_pink: 'Pink',
+    vto_ar_color_blue: 'Blue',
     
     // Inspiration Prompts
     inspiration_gatsby_title: 'Gatsby Glamour',
@@ -634,13 +645,6 @@ export const translations: { [lang: string]: TranslationKeys } = {
        { type: 'p', content: 'The world of fashion and beauty is in constant motion, and hair trends are no exception. For 2025, get ready for a fascinating mix of naturalness and boldness. Our stylists have analyzed the runways and social media to bring you an overview of the hottest color trends.' }
     ],
 
-    blog_classicReimagined_title: 'Classic Hairstyles Reimagined: The Modern Bob and More',
-    blog_classicReimagined_category: 'Styling',
-    blog_classicReimagined_excerpt: 'Bob, pixie, or long waves – these hairstyles never go out of style. We\'ll show you how to give them a modern twist and adapt them to your personality.',
-    blog_classicReimagined_content: [
-        { type: 'p', content: 'Some things are timeless. Hairstyles like the bob or pixie cut are proof. But even classics need a refresh from time to time. In this article, we look at how you can breathe new life into iconic cuts using texture, color, and modern styling techniques.' }
-    ],
-
     blog_5steps_title: '5 Steps to Perfectly Healthy Hair at Home',
     blog_5steps_category: 'Care',
     blog_5steps_excerpt: 'Professional care doesn\'t have to end when you leave the salon. Discover 5 simple steps that will transform your home routine.',
@@ -684,24 +688,24 @@ export const translations: { [lang: string]: TranslationKeys } = {
     notification_productRecommended_message: 'Recommended product {productName} has been added to your cart.',
     
     // Products
-    product_kerastase_resistance_shampoo_name: 'Kérastase Résistance Bain Force Architecte',
-    product_kerastase_resistance_shampoo_desc: 'Reconstructing shampoo for weakened and damaged hair. Strengthens the hair fiber from within.',
-    product_gold_true_softening_shampoo_name: 'Gold True Softening Shampoo',
-    product_gold_true_softening_shampoo_desc: 'Nourishing shampoo for dry and colored hair. Provides hydration and a velvety softness.',
-    product_olaplex_no4c_shampoo_name: 'Olaplex No.4C Clarifying Shampoo',
-    product_olaplex_no4c_shampoo_desc: 'Deeply clarifying shampoo that removes impurities and product buildup without drying.',
-    product_kerastase_nutritive_mask_name: 'Kérastase Nutritive Masquintense',
-    product_kerastase_nutritive_mask_desc: 'A rich mask for intense nourishment of dry and fine hair. Leaves it soft and shiny.',
-    product_olaplex_no8_mask_name: 'Olaplex No.8 Bond Intense Moisture Mask',
-    product_olaplex_no8_mask_desc: 'A highly concentrated mask that adds volume, shine, and intense moisture.',
+    product_milkshake_integrity_shampoo_name: 'Milk_Shake Integrity Nourishing Shampoo',
+    product_milkshake_integrity_shampoo_desc: 'Nourishing shampoo for all hair types. Gently cleanses and deeply hydrates thanks to organic Muru Muru butter.',
+    product_kerastase_resistance_architecte_shampoo_name: 'Kérastase Résistance Bain Force Architecte',
+    product_kerastase_resistance_architecte_shampoo_desc: 'Reconstructing shampoo for weakened and damaged hair. Strengthens the hair fiber from within and protects against breakage.',
+    product_olaplex_no4c_clarifying_shampoo_name: 'Olaplex No.4C Clarifying Shampoo',
+    product_olaplex_no4c_clarifying_shampoo_desc: 'A deep cleansing shampoo that removes product buildup and impurities without drying out the hair.',
+    product_kerastase_nutritive_masquintense_riche_name: 'Kérastase Nutritive Masquintense Riche',
+    product_kerastase_nutritive_masquintense_riche_desc: 'A rich mask for intense nourishment of very dry, medium to thick hair. Leaves it soft and shiny.',
+    product_olaplex_no8_moisture_mask_name: 'Olaplex No.8 Bond Intense Moisture Mask',
+    product_olaplex_no8_moisture_mask_desc: 'A highly concentrated mask that adds volume, shine, and intense moisture to damaged hair.',
     product_gold_argan_oil_name: 'Gold Argan Oil',
-    product_gold_argan_oil_desc: 'Luxurious argan oil for shine, hydration, and protection against frizz.',
+    product_gold_argan_oil_desc: 'Luxurious argan oil for shine, hydration, and protection against frizz. Absorbs quickly and does not leave hair greasy.',
     product_milkshake_thermo_protector_name: 'Milk_shake Lifestyling Thermo-Protector',
     product_milkshake_thermo_protector_desc: 'An ultra-light formula spray that protects hair from heat damage during styling.',
     product_olaplex_no9_serum_name: 'Olaplex No.9 Bond Protector Serum',
-    product_olaplex_no9_serum_desc: 'A leave-in antioxidant serum that protects hair from pollution and heat.',
+    product_olaplex_no9_serum_desc: 'A leave-in antioxidant serum that protects hair from pollution and heat up to 232°C.',
     product_milkshake_lifestyling_amazing_name: 'Milk_shake Lifestyling Amazing',
-    product_milkshake_lifestyling_amazing_desc: 'Anti-humidity and anti-frizz spray that leaves hair smooth and shiny for a long time.',
+    product_milkshake_lifestyling_amazing_desc: 'Anti-humidity and anti-frizz spray that leaves hair smooth and shiny with a mirror-like effect.',
 
     // Instagram
     instagram_title: 'Follow Us',

@@ -112,67 +112,67 @@ export const teamMembers: TeamMember[] = [
 
 export const products: Product[] = [
     {
-        id: 'kerastase_resistance_shampoo',
-        nameId: 'product_kerastase_resistance_shampoo_name',
-        descriptionId: 'product_kerastase_resistance_shampoo_desc',
-        price: 29.90,
-        image: '/assets/papi-product-shampoo.jpg'
+        id: 'milkshake_integrity_shampoo',
+        nameId: 'product_milkshake_integrity_shampoo_name',
+        descriptionId: 'product_milkshake_integrity_shampoo_desc',
+        price: 15.80,
+        image: '/assets/product-milkshake-integrity-shampoo.jpg'
     },
     {
-        id: 'gold_true_softening_shampoo',
-        nameId: 'product_gold_true_softening_shampoo_name',
-        descriptionId: 'product_gold_true_softening_shampoo_desc',
-        price: 26.50,
-        image: '/assets/papi-product-milkshake-colour-maintainer.jpg'
+        id: 'kerastase_resistance_architecte_shampoo',
+        nameId: 'product_kerastase_resistance_architecte_shampoo_name',
+        descriptionId: 'product_kerastase_resistance_architecte_shampoo_desc',
+        price: 24.50,
+        image: '/assets/product-kerastase-resistance-shampoo.jpg'
     },
     {
-        id: 'olaplex_no4c_shampoo',
-        nameId: 'product_olaplex_no4c_shampoo_name',
-        descriptionId: 'product_olaplex_no4c_shampoo_desc',
-        price: 32.00,
-        image: '/assets/papi-product-milkshake-silver-shine.jpg'
+        id: 'olaplex_no4c_clarifying_shampoo',
+        nameId: 'product_olaplex_no4c_clarifying_shampoo_name',
+        descriptionId: 'product_olaplex_no4c_clarifying_shampoo_desc',
+        price: 28.90,
+        image: '/assets/product-olaplex-4c.jpg'
     },
     {
-        id: 'kerastase_nutritive_mask',
-        nameId: 'product_kerastase_nutritive_mask_name',
-        descriptionId: 'product_kerastase_nutritive_mask_desc',
-        price: 48.00,
-        image: '/assets/papi-product-conditioner.jpg'
+        id: 'kerastase_nutritive_masquintense_riche',
+        nameId: 'product_kerastase_nutritive_masquintense_riche_name',
+        descriptionId: 'product_kerastase_nutritive_masquintense_riche_desc',
+        price: 45.00,
+        image: '/assets/product-kerastase-nutritive-mask.jpg'
     },
     {
-        id: 'olaplex_no8_mask',
-        nameId: 'product_olaplex_no8_mask_name',
-        descriptionId: 'product_olaplex_no8_mask_desc',
-        price: 32.00,
-        image: '/assets/papi-product-behair-polar-blond.jpg'
+        id: 'olaplex_no8_moisture_mask',
+        nameId: 'product_olaplex_no8_moisture_mask_name',
+        descriptionId: 'product_olaplex_no8_moisture_mask_desc',
+        price: 28.90,
+        image: '/assets/product-olaplex-8-mask.jpg'
     },
     {
         id: 'gold_argan_oil',
         nameId: 'product_gold_argan_oil_name',
         descriptionId: 'product_gold_argan_oil_desc',
-        price: 35.00,
-        image: '/assets/papi-product-serum.jpg'
+        price: 31.00,
+        image: '/assets/product-gold-argan-oil.jpg'
     },
     {
         id: 'milkshake_thermo_protector',
         nameId: 'product_milkshake_thermo_protector_name',
         descriptionId: 'product_milkshake_thermo_protector_desc',
-        price: 18.90,
-        image: '/assets/papi-product-mousse.jpg'
+        price: 14.50,
+        image: '/assets/product-milkshake-thermo-protector.jpg'
     },
     {
         id: 'olaplex_no9_serum',
         nameId: 'product_olaplex_no9_serum_name',
         descriptionId: 'product_olaplex_no9_serum_desc',
-        price: 32.00,
-        image: '/assets/papi-product-milkshake-icy-blond.jpg'
+        price: 28.90,
+        image: '/assets/product-olaplex-9-serum.jpg'
     },
     {
         id: 'milkshake_lifestyling_amazing',
         nameId: 'product_milkshake_lifestyling_amazing_name',
         descriptionId: 'product_milkshake_lifestyling_amazing_desc',
         price: 21.80,
-        image: '/assets/papi-product-mousse.jpg'
+        image: '/assets/product-milkshake-amazing.jpg'
     }
 ];
 
@@ -296,10 +296,6 @@ export const blogPosts = [
     {
         id: 'colors2025',
         image: '/assets/papi-blog-colors.jpg'
-    },
-    {
-        id: 'classicReimagined',
-        image: '/assets/papi-blog-classic.jpg'
     },
     {
         id: '5steps',
