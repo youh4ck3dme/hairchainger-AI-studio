@@ -2,10 +2,11 @@ import React, { useState, useMemo } from 'react';
 import { useTranslation } from '../hooks/useTranslation';
 import { useAuth } from '../context/AuthContext';
 import { useSavedLooks } from '../context/SavedLooksContext';
-import { userVisitHistory, userPurchaseHistory, userVipStatus, teamMembers, products, womensServices, mensServices } from '../constants';
+import { userVisitHistory, userPurchaseHistory, userVipStatus, teamMembers, womensServices, mensServices } from '../constants';
+import { useProducts } from '../context/ProductContext';
 import { Icon, IconId } from './Icons';
 import { NavigationIntent } from '../App';
-import { Visit, Purchase, Product } from '../types';
+import { Visit, Purchase } from '../types';
 import { useProfileNotifications, ProfileNotification } from '../context/ProfileNotificationContext';
 
 type ProfileTab = 'history' | 'looks' | 'purchases' | 'vip' | 'notifications';
@@ -84,6 +85,7 @@ const SavedLooks: React.FC = () => {
 
 const PurchaseHistory: React.FC = () => {
     const { t } = useTranslation();
+    const { products } = useProducts();
     const getProductName = (id: string) => t(products.find(p => p.id === id)?.nameId || 'Unknown Product');
 
     return (

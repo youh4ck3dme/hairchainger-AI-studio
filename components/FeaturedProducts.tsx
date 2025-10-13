@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from '../hooks/useTranslation';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
-import { products } from '../constants';
+import { useProducts } from '../context/ProductContext';
 import { NavigationIntent } from '../App';
 import SectionHeader from './SectionHeader';
 import { ProductCard } from './ProductCard';
@@ -12,9 +12,10 @@ interface FeaturedProductsProps {
 
 const FeaturedProducts: React.FC<FeaturedProductsProps> = ({ onNavigate }) => {
     const { t } = useTranslation();
+    const { products } = useProducts();
     const { ref, isVisible } = useScrollAnimation<HTMLElement>();
 
-    // Use the first 9 products as featured, as per the request
+    // Use the first 9 products as featured
     const featuredProducts = products.slice(0, 9);
 
     return (

@@ -27,7 +27,7 @@ import Contact from './components/Contact';
 import AdminPanel from './components/AdminPanel';
 import AdminLogin from './components/AdminLogin';
 import MetaUpdater from './components/MetaUpdater';
-import EntryAnimation from './components/EntryAnimation';
+import ElegantLinesEntry from './components/ElegantLinesEntry';
 
 
 // Import contexts and providers
@@ -267,7 +267,7 @@ const AppContent: React.FC = () => {
     };
 
     if (isShowingEntry) {
-        return <EntryAnimation onEnter={handleEnter} />;
+        return <ElegantLinesEntry onEnter={handleEnter} />;
     }
 
     return (

@@ -143,6 +143,15 @@ const VirtualTryOn: React.FC<VirtualTryOnProps> = ({ onNavigate }) => {
         }
     };
     
+    const handleRemoveImage = () => {
+        setSourceImage(null);
+        setSourceImageType(null);
+        setGeneratedImage(null);
+        if (fileInputRef.current) {
+            fileInputRef.current.value = '';
+        }
+    };
+
     const uploaderStateText = faceDetectorStatus === 'loading' ? t('vto_face_api_loading_models') : t('vto_upload_cta');
     
     const renderAiEdit = () => (
@@ -171,10 +180,11 @@ const VirtualTryOn: React.FC<VirtualTryOnProps> = ({ onNavigate }) => {
                                 {!generatedImage && !isLoading && <Icon id="sparkles" className="w-12 h-12 text-gray-500" />}
                             </div>
                         </div>
-                        {generatedImage && <div className="md:col-span-2 vto-actions">
+                        <div className="md:col-span-2 vto-actions">
                             <button onClick={() => fileInputRef.current?.click()} className="vto-action-btn"><Icon id="refresh" className="w-5 h-5"/>{t('vto_button_changePhoto')}</button>
-                            {isAuthenticated && <button onClick={handleSaveLook} className="vto-action-btn"><Icon id="heart" className="w-5 h-5"/>{t('vto_button_saveLook')}</button>}
-                        </div>}
+                            <button onClick={handleRemoveImage} className="vto-action-btn"><Icon id="trash-2" className="w-5 h-5"/>{t('vto_button_removePhoto')}</button>
+                            {isAuthenticated && generatedImage && <button onClick={handleSaveLook} className="vto-action-btn"><Icon id="heart" className="w-5 h-5"/>{t('vto_button_saveLook')}</button>}
+                        </div>
                     </div>
                     <VtoControlPanel onGenerate={handleGenerate} isLoading={isLoading} sourceImageExists={!!sourceImage} />
                 </div>

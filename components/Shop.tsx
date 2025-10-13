@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from '../hooks/useTranslation';
-import { products } from '../constants';
+import { useProducts } from '../context/ProductContext';
 import { ProductCard } from './ProductCard';
 import SectionHeader from './SectionHeader';
 import { SkeletonProductCard } from './skeletons/SkeletonProductCard';
 
 const Shop: React.FC = () => {
     const { t } = useTranslation();
+    const { products } = useProducts();
     const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
@@ -21,7 +22,7 @@ const Shop: React.FC = () => {
                 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
                     {isLoading ? (
-                        Array.from({ length: 4 }).map((_, index) => <SkeletonProductCard key={index} />)
+                        Array.from({ length: 8 }).map((_, index) => <SkeletonProductCard key={index} />)
                     ) : (
                         products.map(product => (
                             <ProductCard key={product.id} product={product} />

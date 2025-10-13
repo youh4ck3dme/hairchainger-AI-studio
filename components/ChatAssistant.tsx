@@ -6,7 +6,7 @@ import { ChatAction, ChatMessage } from '../types';
 import { Icon } from './Icons';
 import { chatWithGemini } from '../services/geminiService';
 import { NavigationIntent } from '../App';
-import { products } from '../constants';
+import { useProducts } from '../context/ProductContext';
 import { useCart } from '../context/CartContext';
 
 interface ChatAssistantProps {
@@ -15,6 +15,7 @@ interface ChatAssistantProps {
 
 const ChatAssistant: React.FC<ChatAssistantProps> = ({ onNavigate }) => {
     const { t } = useTranslation();
+    const { products } = useProducts();
     const { 
         isOpen, setIsOpen, messages, addMessage, updateLastMessage, 
         isLoading, setIsLoading, clearChat,
