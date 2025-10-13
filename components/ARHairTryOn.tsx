@@ -59,11 +59,27 @@ const ARHairTryOn: React.FC = () => {
                 }
             } catch (err) {
                 console.error("Error accessing camera:", err);
-                setError(t('vto_ar_camera_error_message'));
+                if (err instanceof DOMException) {
+                    switch (err.name) {
+                        case 'NotAllowedError':
+                            setError(t('vto_ar_camera_error_message_denied'));
+                            break;
+                        case 'NotFoundError':
+                            setError(t('vto_ar_camera_error_message_not_found'));
+                            break;
+                        case 'NotReadableError':
+                            setError(t('vto_ar_camera_error_message_in_use'));
+                            break;
+                        default:
+                            setError(t('vto_ar_camera_error_message_generic'));
+                    }
+                } else {
+                    setError(t('vto_ar_camera_error_message_generic'));
+                }
                 setCameraState('error');
             }
         } else {
-            setError("getUserMedia not supported in this browser.");
+            setError(t('vto_ar_camera_error_unsupported'));
             setCameraState('error');
         }
     }, [t]);
