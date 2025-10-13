@@ -75,7 +75,8 @@ const LiquidText: React.FC<LiquidTextProps> = ({ text }) => {
   const programRef = useRef<WebGLProgram | null>(null);
   const textureRef = useRef<WebGLTexture | null>(null);
   const mouseRef = useRef({ x: 0.5, y: 0.5 });
-  const requestRef = useRef<number>();
+  // FIX: Initialize useRef with null to provide an argument and correctly type the ref.
+  const requestRef = useRef<number | null>(null);
 
   const createTextTexture = (gl: WebGLRenderingContext, text: string, canvasWidth: number) => {
     const textCanvas = document.createElement('canvas');
@@ -194,7 +195,10 @@ const LiquidText: React.FC<LiquidTextProps> = ({ text }) => {
     render();
 
     return () => {
-      cancelAnimationFrame(requestRef.current!);
+      // FIX: Safely cancel animation frame to prevent errors on unmount.
+      if (requestRef.current) {
+        cancelAnimationFrame(requestRef.current);
+      }
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('mousemove', handleMouseMove);
     };

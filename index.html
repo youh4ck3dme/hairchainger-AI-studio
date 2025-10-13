@@ -154,6 +154,30 @@
       }
       h1,h2,h3{ letter-spacing:.02em; font-variation-settings:"opsz" 32 }
       
+      .category-title {
+        font-size: clamp(2rem, 5vw, 2.5rem);
+        font-weight: 700;
+        font-family: var(--font-sans);
+        
+        /* Animated gradient sheen effect */
+        color: transparent;
+        background-image: linear-gradient(
+          90deg, 
+          var(--color-accent) 30%, 
+          #ffffff 50%, 
+          var(--color-accent) 70%
+        );
+        background-size: 250% auto;
+        -webkit-background-clip: text;
+        background-clip: text;
+        animation: sheen-text 5s linear infinite;
+        
+        text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+        border-bottom: 1px solid var(--color-border-primary);
+        padding-bottom: 1rem;
+        margin-bottom: 2rem;
+      }
+
       /* Golden Sheen effect for Hero Title */
       .hero-title {
           font-size: clamp(2.5rem, 10vw, 6rem);
@@ -307,40 +331,71 @@
 
 
       /* General App Styles */
-      .btn-primary {
+      .btn-primary, .btn-secondary {
+          position: relative;
+          padding: 3px;
+          border-radius: 9999px;
+          font-weight: 600;
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
+          background: transparent;
+          overflow: hidden;
+          transition: transform 0.2s ease;
+          border: none;
+      }
+      .btn-primary > span, .btn-secondary > span {
+          display: block;
+          padding: 0.75rem 2rem;
+          border-radius: 9999px;
+          background: #0a0a0a;
+          color: var(--color-text-primary);
+          transition: background-color 0.2s ease;
+          position: relative;
+          z-index: 2;
+      }
+       .btn-primary:hover, .btn-secondary:hover {
+        transform: translateY(-2px);
+      }
+      .btn-primary:hover > span {
+        background: #1a1a1a;
+      }
+       .btn-secondary:hover > span {
         background-color: var(--color-accent);
         color: var(--color-accent-text);
-        padding: 0.75rem 2rem;
-        border-radius: 9999px;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
-        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-      }
-      .btn-primary:hover {
-        background-color: var(--color-accent-dark);
-        transform: translateY(-2px);
-        box-shadow: 0 7px 10px rgba(0,0,0,0.15);
       }
 
-      .btn-secondary {
-        background-color: transparent;
-        border: 2px solid var(--color-accent);
-        color: var(--color-accent);
-        padding: 0.75rem 2rem;
-        border-radius: 9999px;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+      .btn-primary::before, .btn-primary::after,
+      .btn-secondary::before, .btn-secondary::after {
+          content: '';
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          width: 200%;
+          aspect-ratio: 1 / 1;
+          transform: translate(-50%, -50%);
+          border-radius: 50%;
+          z-index: 1;
+          background-image: conic-gradient(
+              from var(--angle),
+              var(--color-accent), 
+              #b87333,
+              #e0e0e0,
+              #ffeb3b,
+              #ff8c00,
+              var(--color-accent)
+          );
+          animation: orbit 4s linear infinite;
       }
-      .btn-secondary:hover {
-        background-color: var(--color-accent);
-        color: var(--color-accent-text);
-        transform: translateY(-2px);
+      .btn-primary::after, .btn-secondary::after {
+          animation-duration: 6s;
+          animation-direction: reverse;
       }
-      
+
+      @keyframes orbit {
+          from { --angle: 0deg; }
+          to { --angle: 360deg; }
+      }
+
       .stagger-children.is-visible > * {
         animation: fade-in-up 0.8s ease-out forwards;
         opacity: 0;
@@ -473,6 +528,7 @@
             width: 3rem;
             height: 3rem;
             transform: translateZ(50px);
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.5));
         }
         .card-text-content {
              transform: translateZ(20px);

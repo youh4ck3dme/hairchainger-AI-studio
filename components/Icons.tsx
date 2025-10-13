@@ -40,14 +40,18 @@ export type IconId =
   | 'loader'
   | 'settings'
   | 'facebook'
-  | 'chevron-down';
+  | 'chevron-down'
+  | 'cloud'
+  | 'cloud-rain'
+  | 'cloud-lightning'
+  | 'cloud-snow';
 
 interface IconProps extends React.SVGProps<SVGSVGElement> {
   id: IconId;
 }
 
 const iconPaths: Record<IconId, React.ReactNode> = {
-  // --- Professionally redesigned header icons ---
+  // --- Header & General UI ---
   menu: <path d="M3 12h18M6 6h12M6 18h12" />,
   close: <path d="M18 6L6 18M6 6l12 12" />,
   globe: <>
@@ -59,39 +63,66 @@ const iconPaths: Record<IconId, React.ReactNode> = {
   'shopping-cart': <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18m-5 4a4 4 0 1 1-8 0" />,
   user: <><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></>,
   
-  // --- Animated Icons ---
+  // --- Redesigned Realistic Icons ---
   scissors: (
-    <>
-      <g className="blade-bottom">
-          <circle cx="6" cy="18" r="3" />
-          <path d="M8.5,16.5 L13,12" />
-          <path d="M14,11 L20,3" />
-      </g>
-      <g className="blade-top">
-          <circle cx="6" cy="6" r="3" />
-          <path d="M8.5,7.5 L13,12" />
-          <path d="M14,13 L20,21" />
-      </g>
-    </>
+    <g stroke="none" fill="currentColor">
+      <path d="M15.83,8.17L23,1H17.41l-4.24,4.24,1.41,1.41,4.25-4.24V8.17z M1,23L8.17,15.83l-1.41-1.41L1,20.59V23z" fillOpacity="0.8" />
+      <path d="M10,14L4,20" stroke="currentColor" strokeWidth="1" />
+      <path d="M20,4L14,10" stroke="currentColor" strokeWidth="1" />
+      <circle cx="6.5" cy="6.5" r="3" stroke="currentColor" strokeWidth="1.5" fill="none" />
+      <circle cx="6.5" cy="17.5" r="3" stroke="currentColor" strokeWidth="1.5" fill="none" />
+    </g>
   ),
   palette: (
-    <>
-      <path d="M13.5,6.5 C15.5,6.5 16.5,8 16.5,9.5 C16.5,11 15.5,12.5 13.5,12.5 C11.5,12.5 10.5,11 10.5,9.5 C10.5,8 11.5,6.5 13.5,6.5 Z M2,12 C2,12 3,21 12,21 C21,21 22,12 22,12 C22,6 17,2 12,2 C7,2 2,6 2,12 Z M4,12 C4,12 5,19 12,19 C19,19 20,12 20,12 C20,7 16,4 12,4 C8,4 4,7 4,12 Z"/>
-      <circle cx="8" cy="9" r="1"/>
-      <circle cx="12" cy="8" r="1"/>
-      <circle cx="16" cy="9" r="1"/>
-      {/* Sparkles for animation */}
-      <path className="sparkle sparkle-1" transform="translate(18, 5)" d="M2.5 0L3.5 2.5L5 3.5L3.5 4.5L2.5 7L1.5 4.5L0 3.5L1.5 2.5Z" />
-      <path className="sparkle sparkle-2" transform="translate(5, 5)" d="M2 0L2.8 2.8L5 4L2.8 5.2L2 8L1.2 5.2L0 4L1.2 2.8Z" />
-    </>
+    <g stroke="currentColor" strokeWidth="1.5" fill="none">
+        <path d="M13.23,3.44C15.1,2.5 17.5,2.78 18.95,4.23s1.73,3.85.78,5.72L12,17.29,4.71,10,13.23,3.44z" />
+        <path d="M16,14.29l-2.3,2.3a2.43,2.43,0,0,1-3.43,0L3.44,9.77" />
+        <circle cx="16" cy="7" r="1.5" fill="currentColor" stroke="none" />
+        <circle cx="13" cy="10" r="1.5" fill="currentColor" stroke="none" />
+        <circle cx="9" cy="6" r="1.5" fill="currentColor" stroke="none" />
+    </g>
   ),
-  
+  swirl: (
+    <g fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+        <path d="M12 21c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6" />
+        <path d="M12 15c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6" opacity="0.7"/>
+        <path d="M12 9c-3.31 0-6-2.69-6-6" opacity="0.4"/>
+    </g>
+  ),
+  calendar: (
+    <g fill="none" stroke="currentColor" strokeWidth="1.5">
+        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+        <line x1="16" y1="2" x2="16" y2="6"/>
+        <line x1="8" y1="2" x2="8" y2="6"/>
+        <line x1="3" y1="10" x2="21" y2="10"/>
+        <rect x="7" y="14" width="2" height="2" fill="currentColor" stroke="none" />
+        <rect x="11" y="14" width="2" height="2" fill="currentColor" stroke="none" />
+    </g>
+  ),
+  wand: (
+    <g fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+        <path d="M16 3L21 8 13 16 8 11 16 3z" fill="currentColor" fillOpacity="0.8" />
+        <path d="M14.5 17.5L3 6" />
+        <path d="M21 3l-6 6" />
+        <path d="M3,12a9,9,0,0,0,9,9" />
+        <path d="M17 21l2 -2" />
+        <path d="M19 17l2 2" />
+    </g>
+  ),
+  gift: (
+    <g fill="none" stroke="currentColor" strokeWidth="1.5">
+      <rect x="3" y="8" width="18" height="13" rx="2"/>
+      <path d="M12,3v18" strokeLinecap="round"/>
+      <path d="M3.5,8L12,12l8.5-4"/>
+      <path d="M3.5,13L12,17l8.5-4"/>
+      <path d="M12,3a4,4,0,0,0-4,4" strokeLinecap="round"/>
+      <path d="M12,3a4,4,0,0,1,4,4" strokeLinecap="round"/>
+    </g>
+  ),
+
   // --- Other existing icons ---
-  instagram: <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.85s-.011 3.584-.069 4.85c-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07s-3.584-.012-4.85-.07c-3.252-.148-4.771-1.691-4.919-4.919-.058-1.265-.069-1.645-.069-4.85s.011-3.584.069-4.85c.149-3.225 1.664 4.771 4.919-4.919 1.266.058 1.644.07 4.85.07m0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948s.014 3.667.072 4.947c.2 4.359 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072s3.667-.014 4.947-.072c4.359-.2 6.78-2.618 6.98-6.98.058-1.281.072-1.689.072-4.948s-.014-3.667-.072-4.947c-.2-4.359-2.618-6.78-6.98-6.98C15.667.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.88 1.44 1.44 0 000-2.88z" />,
-  swirl: <path d="M12 3a9 9 0 100 18 9 9 0 000-18zm-1.2 3.22a7 7 0 010 8.56m2.4-8.56a7 7 0 010 8.56" />,
   'bar-chart': <path d="M3 12l2-2m0 0l4-4m-4 4v6m4-10l4-4m0 0l4 4m-4-4v12" />,
-  calendar: <path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />,
-  wand: <path d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />,
+  instagram: <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.85s-.011 3.584-.069 4.85c-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07s-3.584-.012-4.85-.07c-3.252-.148-4.771-1.691-4.919-4.919-.058-1.265-.069-1.645-.069-4.85s.011-3.584.069-4.85c.149-3.225 1.664 4.771 4.919-4.919 1.266.058 1.644.07 4.85.07m0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948s.014 3.667.072 4.947c.2 4.359 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072s3.667-.014 4.947-.072c4.359-.2 6.78-2.618 6.98-6.98.058-1.281.072-1.689.072-4.948s-.014-3.667-.072-4.947c-.2-4.359-2.618-6.78-6.98-6.98C15.667.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.88 1.44 1.44 0 000-2.88z" />,
   trash: <path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />,
   'trash-2': <path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />,
   refresh: <path d="M4 4v5h5M20 20v-5h-5M20 4s-1.5 5-6 5-6-5-6-5s1.5-5 6-5 6 5 6 5z" />,
@@ -107,7 +138,6 @@ const iconPaths: Record<IconId, React.ReactNode> = {
   'alert-triangle': <path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />,
   'alert-circle': <path d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />,
   'credit-card': <path d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />,
-  gift: <path d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4H5z" />,
   'calendar-check': <><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /><path d="M9 16l2 2 4-4" /></>,
   'map-pin': <><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></>,
   phone: <path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />,
@@ -120,6 +150,12 @@ const iconPaths: Record<IconId, React.ReactNode> = {
   settings: <><path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.44,0.17-0.48,0.41L9.2,5.77C8.61,6.01,8.08,6.33,7.58,6.71L5.2,5.75C4.98,5.68,4.73,5.75,4.61,5.95l-1.92,3.32 c-0.12,0.22-0.07,0.47,0.12,0.61l2.03,1.58C4.82,11.36,4.8,11.68,4.8,12s0.02,0.64,0.07,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.04,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.48-0.41l0.36-2.54c0.59-0.24,1.12-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0.01,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94z M12,15c-1.66,0-3-1.34-3-3s1.34-3,3-3 s3,1.34,3,3S13.66,15,12,15z" /></>,
   facebook: <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />,
   'chevron-down': <path d="M6 9l6 6 6-6" />,
+
+  // Weather Icons
+  cloud: <><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path></>,
+  'cloud-rain': <><path d="M16 13v8"></path><path d="M8 13v8"></path><path d="M12 15v8"></path><path d="M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25"></path></>,
+  'cloud-lightning': <><path d="M13 11l-4 6h6l-4 6"></path><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path></>,
+  'cloud-snow': <><path d="M20 17.58A5 5 0 0 0 18 8h-1.26A8 8 0 1 0 4 16.25"></path><path d="M8 15h0"></path><path d="M8 19h0"></path><path d="M12 17h0"></path><path d="M12 21h0"></path><path d="M16 15h0"></path><path d="M16 19h0"></path></>,
 };
 
 export const Icon: React.FC<IconProps> = ({ id, className, ...props }) => {
@@ -130,7 +166,7 @@ export const Icon: React.FC<IconProps> = ({ id, className, ...props }) => {
       fill={id === 'instagram' || id === 'settings' || id === 'moon' || id === 'facebook' ? 'currentColor' : 'none'}
       viewBox="0 0 24 24"
       stroke="currentColor"
-      strokeWidth={id === 'instagram' || id === 'settings' || id === 'moon' || id === 'facebook' ? 0 : 1.5}
+      strokeWidth={id === 'instagram' || id === 'settings' || id === 'moon' || id === 'facebook' || (iconPaths[id] as any)?.props?.stroke === 'none' ? 0 : 1.5}
       aria-hidden="true"
       strokeLinecap="round"
       strokeLinejoin="round"

@@ -64,7 +64,7 @@ const Services: React.FC = () => {
                 <div className={`max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-12 stagger-children ${isVisible ? 'is-visible' : ''}`}>
                     {servicesToDisplay.map((category) => (
                         <div key={category.categoryId}>
-                            <h3 className="text-3xl font-serif font-semibold text-white mb-8 border-b border-gray-700 pb-4">
+                            <h3 className="category-title">
                                 {t(`services_${category.categoryId}_title`)}
                             </h3>
                             <ul className="space-y-5">
