@@ -1,5 +1,22 @@
 import { Visit, Purchase, Product, TeamMember } from './types';
 
+export interface ServiceDetail {
+  id: string;
+  images: string[];
+  processDescriptionTextId: string;
+  durationTextId: string;
+  bestForTextId: string;
+}
+
+export interface ProductDetail {
+  id: string;
+  images: string[];
+  longDescriptionId: string;
+  keyBenefitsId: string;
+  howToUseId: string;
+  suitableForId: string;
+}
+
 export const womensServices = [
     {
         categoryId: "womens_cut_styling",
@@ -83,6 +100,37 @@ export const mensServices = [
             { id: "ear_candles", price: 15.00 },
             { id: "peel_black_mask", price: 12.00 },
         ],
+    }
+];
+
+export const serviceDetails: ServiceDetail[] = [
+    {
+        id: 'balayage_full',
+        images: ['/assets/papi-ig-2.jpg', '/assets/papi-blog-colors.jpg', '/assets/papi-inspiration-rockstar.jpg'],
+        processDescriptionTextId: 'service_process_balayage_full',
+        durationTextId: 'service_duration_3_5_hours',
+        bestForTextId: 'service_best_for_balayage_full'
+    },
+    {
+        id: 'highlights_full',
+        images: ['/assets/papi-inspiration-gatsby.jpg', '/assets/papi-alterego-popdiva.jpg', '/assets/papi-ig-4.jpg'],
+        processDescriptionTextId: 'service_process_highlights_full',
+        durationTextId: 'service_duration_3_4_hours',
+        bestForTextId: 'service_best_for_highlights_full'
+    },
+    {
+        id: 'color_stripping',
+        images: ['/assets/papi-blog-5steps.jpg', '/assets/papi-blog-colors.jpg'],
+        processDescriptionTextId: 'service_process_color_stripping',
+        durationTextId: 'service_duration_4_plus_hours',
+        bestForTextId: 'service_best_for_color_stripping'
+    },
+    {
+        id: 'brazilian_keratin',
+        images: ['/assets/papi-blog-gold.jpg', '/assets/papi-blog-5steps.jpg'],
+        processDescriptionTextId: 'service_process_brazilian_keratin',
+        durationTextId: 'service_duration_2_3_hours',
+        bestForTextId: 'service_best_for_brazilian_keratin'
     }
 ];
 
@@ -175,6 +223,16 @@ export const products: Product[] = [
         image: '/assets/product-milkshake-amazing.jpg'
     }
 ];
+
+export const productDetails: ProductDetail[] = products.map(p => ({
+    id: p.id,
+    images: [p.image],
+    longDescriptionId: `${p.id}_long_desc`,
+    keyBenefitsId: `${p.id}_benefits`,
+    howToUseId: `${p.id}_usage`,
+    suitableForId: `${p.id}_suitable_for`
+}));
+
 
 export const inspirationPromptsData = [
     {
@@ -288,23 +346,17 @@ export const hairchangerStyles = [
     { id: 'm6', name: 'Quiff', image: '/assets/papi-style-m-quiff.jpg', category: 'men' as const },
 ];
 
-export const blogPosts = [
-    {
-        id: 'myStory',
-        image: '/assets/robert-papacun-portrait.jpg'
-    },
-    {
-        id: 'colors2025',
-        image: '/assets/papi-blog-colors.jpg'
-    },
-    {
-        id: '5steps',
-        image: '/assets/papi-blog-5steps.jpg'
-    },
-    {
-        id: 'goldHaircare',
-        image: '/assets/papi-blog-gold.jpg'
-    }
+export const galleryImages: { src: string; alt: string }[] = [
+    { src: '/assets/papi-inspiration-gatsby.jpg', alt: 'Elegantná modelka s retro vlnami v štýle 20. rokov.' },
+    { src: '/assets/papi-alterego-popdiva.jpg', alt: 'Modelka s extravagantným vysokým copom v platinovej blond farbe.' },
+    { src: '/assets/papi-style-w-longwavy.jpg', alt: 'Modelka s dlhými, vlnitými a vrstvenými vlasmi.' },
+    { src: '/assets/papi-ig-2.jpg', alt: 'Detailný záber na vlasy s technikou balayage.' },
+    { src: '/assets/papi-inspiration-rockstar.jpg', alt: 'Modelka s rebelským, strapatým rockovým účesom.' },
+    { src: '/assets/papi-style-w-curtainbangs.jpg', alt: 'Žena s moderným účesom a ofinou typu "curtain bangs".' },
+    { src: '/assets/papi-ig-4.jpg', alt: 'Modelka s dokonalou blond farbou a jemnými vlnami.' },
+    { src: '/assets/papi-alterego-elf.jpg', alt: 'Modelka s dlhými, dokonale rovnými striebornými vlasmi v štýle elfa.' },
+    { src: '/assets/papi-inspiration-cyberpunk.jpg', alt: 'Futuristický cyberpunkový účes s neónovými farbami.' },
+    { src: '/assets/papi-alterego-romantic.jpg', alt: 'Žena s jemným, romantickým účesom s voľnými vlnami.' },
 ];
 
 export const whatWeDoCards = [

@@ -1,7 +1,12 @@
+
 import React from 'react';
 import { useTranslation } from '../hooks/useTranslation';
-import { blogPosts } from '../constants';
 import { NavigationIntent } from '../App';
+
+// Fix: The 'blogPosts' constant was removed from constants.ts.
+// As this component appears to be unused, providing an empty array
+// to resolve the reference error and allow the component to compile.
+const blogPosts: any[] = [];
 
 interface BlogPostDetailProps {
     postId: string;

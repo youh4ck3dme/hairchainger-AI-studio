@@ -44,18 +44,26 @@ const Header: React.FC<HeaderProps> = ({ onNavigate, isMenuOpen, setIsMenuOpen }
     const { language, setLanguage } = useLanguage();
     const { cartCount, setIsCartOpen } = useCart();
     const { isAuthenticated } = useAuth();
-    const [isScrolled, setIsScrolled] = useState(false);
     const headerRef = useRef<HTMLElement>(null);
+    const [currentTime, setCurrentTime] = useState('');
 
     useEffect(() => {
-        const handleScroll = () => {
-            setIsScrolled(window.scrollY > 20);
+        const updateClock = () => {
+             const now = new Date();
+             setCurrentTime(now.toLocaleTimeString('sk-SK', {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: false
+            }));
         };
-        window.addEventListener('scroll', handleScroll, { passive: true });
-        return () => window.removeEventListener('scroll', handleScroll);
+        updateClock();
+        const timerId = setInterval(updateClock, 1000);
+        return () => clearInterval(timerId);
     }, []);
 
-    const navLinks = [
+    // FIX: Add an explicit type annotation to `navLinks` to prevent TypeScript from widening the `view` property to `string`.
+    const navLinks: { intent: NavigationIntent; labelKey: string }[] = [
         { intent: { view: 'about' }, labelKey: 'nav_about' },
         { intent: { view: 'main', sectionId: 'services' }, labelKey: 'navServices' },
         { intent: { view: 'shop' }, labelKey: 'navEshop' },
@@ -68,9 +76,9 @@ const Header: React.FC<HeaderProps> = ({ onNavigate, isMenuOpen, setIsMenuOpen }
          <div className={`mobile-menu ${isMenuOpen ? 'open' : ''}`}>
              <div className="flex justify-between items-center p-4 h-20 border-b border-gray-800">
                 <button onClick={() => { onNavigate({ view: 'main' }); setIsMenuOpen(false); }} className="flex items-center gap-2" aria-label="Home">
-                    <Logo className="h-10 w-auto" />
-                     <span className="text-xl font-bold font-serif text-white tracking-wider">
-                        PAPI HAIR DESIGN
+                    <Logo className="h-12 w-auto" />
+                     <span className="text-2xl font-mono text-white tracking-widest mt-1">
+                        {currentTime}
                     </span>
                 </button>
                  <button onClick={() => setIsMenuOpen(false)} aria-label="Close menu" className="icon-btn">
@@ -94,15 +102,15 @@ const Header: React.FC<HeaderProps> = ({ onNavigate, isMenuOpen, setIsMenuOpen }
         <>
         <header
             ref={headerRef}
-            className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'header-scrolled' : 'bg-transparent'}`}
+            className="absolute top-0 left-0 right-0 z-50"
         >
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex items-center justify-between h-20">
                     {/* Logo */}
                     <button onClick={() => onNavigate({ view: 'main' })} className="flex items-center gap-2" aria-label="Home">
-                        <Logo className="h-10 w-auto" />
-                        <span className="hidden sm:block text-xl font-bold font-serif text-white tracking-wider">
-                            PAPI HAIR DESIGN
+                        <Logo className="h-12 w-auto" />
+                        <span className="hidden sm:block text-2xl font-mono text-white tracking-widest mt-1">
+                            {currentTime}
                         </span>
                     </button>
 

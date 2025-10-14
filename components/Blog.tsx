@@ -1,77 +1,30 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { useTranslation } from '../hooks/useTranslation';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
-import { blogPosts as staticBlogPosts } from '../constants';
-import { NavigationIntent } from '../App';
+import { galleryImages } from '../constants';
 import SectionHeader from './SectionHeader';
 
-interface BlogProps {
-    onNavigate: (intent: NavigationIntent) => void;
-}
-
-interface BlogPostCardProps {
-    id: string;
-    image: string;
-    onNavigate: (intent: NavigationIntent) => void;
-}
-
-const BlogPostCard: React.FC<BlogPostCardProps> = ({ id, image, onNavigate }) => {
-    const { t } = useTranslation();
-    const title = t(`blog_${id}_title`);
-    return (
-        <div className="group relative flex flex-col rounded-lg overflow-hidden border border-gray-800 bg-gray-900/50 backdrop-blur-sm shadow-lg transition-all duration-300 hover:shadow-2xl hover:-translate-y-2">
-            <div className="aspect-[16/9] overflow-hidden">
-                <img src={image} alt={title} loading="lazy" className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
-            </div>
-            <div className="p-8 flex flex-col flex-grow">
-                <p className="text-sm font-semibold text-gray-400 uppercase tracking-widest mb-3">{t(`blog_${id}_category`)}</p>
-                <h3 className="text-2xl font-serif font-bold text-white mb-4 flex-grow">{title}</h3>
-                <p className="text-gray-300 text-base mb-6 h-24 overflow-hidden">{t(`blog_${id}_excerpt`)}</p>
-                <button onClick={() => onNavigate({ view: 'blogPost', postId: id })} className="inline-block mt-auto text-white font-bold group-hover:text-[var(--color-accent)] transition-colors text-left self-start">
-                    {t('blogReadMore')}
-                    <span className="inline-block transition-transform duration-300 group-hover:translate-x-1 ml-1">&rarr;</span>
-                </button>
-            </div>
-        </div>
-    );
-};
-
-const SkeletonBlogPostCard: React.FC = () => {
-    return (
-        <div className="flex flex-col rounded-lg overflow-hidden border border-gray-800 bg-gray-900/50">
-            <div className="aspect-[16/9] skeleton-shimmer"></div>
-            <div className="p-8 flex flex-col flex-grow">
-                <div className="h-4 skeleton-shimmer rounded w-1/3 mb-3"></div>
-                <div className="space-y-3 mb-4 flex-grow">
-                    <div className="h-6 skeleton-shimmer rounded w-full"></div>
-                    <div className="h-6 skeleton-shimmer rounded w-3/4"></div>
-                </div>
-                <div className="space-y-2 mb-6 h-24">
-                    <div className="h-4 skeleton-shimmer rounded"></div>
-                    <div className="h-4 skeleton-shimmer rounded"></div>
-                    <div className="h-4 skeleton-shimmer rounded w-5/6"></div>
-                </div>
-                <div className="mt-auto h-5 skeleton-shimmer rounded w-1/4 self-start"></div>
-            </div>
-        </div>
-    );
-};
-
-
-const Blog: React.FC<BlogProps> = ({ onNavigate }) => {
+const Blog: React.FC = () => {
     const { t } = useTranslation();
     const { ref, isVisible } = useScrollAnimation<HTMLElement>();
-    const [isLoading, setIsLoading] = useState(true);
-    const [posts, setPosts] = useState<(typeof staticBlogPosts)>([]);
 
-    useEffect(() => {
-        // Simulate an API call to fetch posts
-        const timer = setTimeout(() => {
-            setPosts(staticBlogPosts);
-            setIsLoading(false);
-        }, 1500); // A 1.5-second delay
-        return () => clearTimeout(timer);
-    }, []);
+    const generatePlaceholder = (width = 400, height = 500) => {
+        const svg = `
+        <svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">
+          <rect width="100%" height="100%" fill="#111827"/>
+          <defs>
+            <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:rgba(212, 175, 55, 0.1);stop-opacity:1" />
+              <stop offset="100%" style="stop-color:rgba(212, 175, 55, 0);stop-opacity:1" />
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="${width}" height="${height}" fill="url(#grad1)" />
+          <line x1="0" y1="0" x2="${width}" y2="${height}" stroke="rgba(212, 175, 55, 0.05)" stroke-width="2" />
+          <line x1="${width}" y1="0" x2="0" y2="${height}" stroke="rgba(212, 175, 55, 0.05)" stroke-width="2" />
+        </svg>
+        `;
+        return `data:image/svg+xml;base64,${window.btoa(svg)}`;
+    };
 
     return (
         <section 
@@ -80,24 +33,16 @@ const Blog: React.FC<BlogProps> = ({ onNavigate }) => {
             className={`min-h-screen flex flex-col items-center justify-center py-20 transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'}`}
         >
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-                <SectionHeader title={t('blogTitle')} subtitle={t('blogSubtitle')} />
-                <div className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 stagger-children ${isVisible ? 'is-visible' : ''}`}>
-                    {isLoading ? (
-                         Array.from({ length: 3 }).map((_, index) => <SkeletonBlogPostCard key={index} />)
-                    ) : (
-                        posts.map((post) => (
-                            <BlogPostCard key={post.id} {...post} onNavigate={onNavigate} />
-                        ))
-                    )}
-                </div>
-                <div className="text-center mt-20">
-                     <button 
-                        className="btn-primary"
-                        disabled
-                        title={t('blogComingSoon')}
-                     >
-                        <span className="text-base">{t('blogViewAll')}</span>
-                    </button>
+                <SectionHeader title={t('gallery_title')} subtitle={t('gallery_subtitle')} />
+                <div className={`gallery-grid stagger-children ${isVisible ? 'is-visible' : ''}`}>
+                    {galleryImages.map((image, index) => {
+                        const imageSrc = image.src || generatePlaceholder();
+                        return (
+                            <div key={index} className="gallery-item" style={{ animationDelay: `${index * 50}ms` }}>
+                               <img src={imageSrc} alt={image.alt} loading="lazy" />
+                            </div>
+                        );
+                    })}
                 </div>
             </div>
         </section>

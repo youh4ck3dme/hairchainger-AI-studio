@@ -36,21 +36,4 @@
     <loc>https://papi-hair-design.sk/#shop</loc>
     <priority>0.90</priority>
   </url>
-   <!-- Blog Posts -->
-  <url>
-    <loc>https://papi-hair-design.sk/#blogPost/myStory</loc>
-    <priority>0.70</priority>
-  </url>
-   <url>
-    <loc>https://papi-hair-design.sk/#blogPost/colors2025</loc>
-    <priority>0.70</priority>
-  </url>
-   <url>
-    <loc>https://papi-hair-design.sk/#blogPost/5steps</loc>
-    <priority>0.70</priority>
-  </url>
-   <url>
-    <loc>https://papi-hair-design.sk/#blogPost/goldHaircare</loc>
-    <priority>0.70</priority>
-  </url>
 </urlset>

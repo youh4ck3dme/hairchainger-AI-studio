@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react';
+
+import React, { useState, useEffect, useRef } from 'react';
 
 // Import all components
 import Header from './components/Header';
@@ -14,7 +15,8 @@ import Footer from './components/Footer';
 import About from './components/About';
 import Team from './components/Team';
 import Booking from './components/Booking';
-import BlogPostDetail from './components/BlogPostDetail';
+// Fix: Commented out unused import for BlogPostDetail as the component is not rendered.
+// import BlogPostDetail from './components/BlogPostDetail';
 import ProgressBar from './components/ProgressBar';
 import Shop from './components/Shop';
 import Cart from './components/Cart';
@@ -38,7 +40,6 @@ import { useProfileNotifications } from './context/ProfileNotificationContext';
 import { useAuth } from './context/AuthContext';
 import { useTranslation } from './hooks/useTranslation';
 import { checkAndTriggerNotifications } from './services/notificationService';
-import { blogPosts } from './constants';
 
 
 export type NavigationIntent =
@@ -50,8 +51,7 @@ export type NavigationIntent =
     | { view: 'profile' }
     | { view: 'checkout' }
     | { view: 'contact' }
-    | { view: 'admin' }
-    | { view: 'blogPost'; postId: string };
+    | { view: 'admin' };
 
 const NotificationTrigger: React.FC = () => {
     const { isAuthenticated } = useAuth();
@@ -93,19 +93,12 @@ const getPageMetadata = (intent: NavigationIntent, t: (key: string) => string) =
             return { title: `${t('contact_title')} | Papi Hair Design`, description: t('contact_subtitle'), keywords: `kontakt, adresa, ${defaultKeywords}` };
         case 'admin':
             return { title: `Admin | Papi Hair Design`, description: `Administračný panel pre Papi Hair Design.`, keywords: `admin` };
-        case 'blogPost':
-            if (blogPosts.some(p => p.id === intent.postId)) {
-                const postTitle = t(`blog_${intent.postId}_title`);
-                const postExcerpt = t(`blog_${intent.postId}_excerpt`);
-                return { title: `${postTitle} | Papi Hair Design`, description: postExcerpt, keywords: `${postTitle}, blog, ${defaultKeywords}` };
-            }
-            return { title: defaultTitle, description: defaultDescription, keywords: defaultKeywords }; // Fallback for invalid post ID
         case 'main':
         default:
             if (intent.sectionId) {
                 const sectionTitleMap: { [key: string]: string } = {
                     'services': t('navServices'), 'virtual-try-on': t('vto_title'),
-                    'blog': t('blogTitle'), 'vip-club': t('vip_title'),
+                    'blog': t('gallery_title'), 'vip-club': t('vip_title'),
                     'featured-products': t('featuredProducts_title'), 'instagram-feed': t('instagram_title'),
                     'what-we-do': t('whatWeDoTitle'), 'about-papi-gold': t('papiGoldTitle'),
                 };
@@ -137,9 +130,6 @@ const AppContent: React.FC = () => {
             case 'checkout': return { view: 'checkout' };
             case 'contact': return { view: 'contact' };
             case 'admin': return { view: 'admin' };
-            case 'blogPost':
-                if (param) return { view: 'blogPost', postId: param };
-                return { view: 'main', sectionId: 'blog' }; // Fallback to blog section
             default:
                 // This handles empty hash ('') or section IDs ('services')
                 return { view: 'main', sectionId: path || undefined };
@@ -149,56 +139,7 @@ const AppContent: React.FC = () => {
     const [navigationIntent, setNavigationIntent] = useState<NavigationIntent>(getIntentFromHash());
     const [isLoading, setIsLoading] = useState(false);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
-    const [metadata, setMetadata] = useState({
-        title: 'Papi Hair Design | Luxusné Kaderníctvo Košice',
-        description: t('meta_description_default'),
-        keywords: t('meta_keywords_default')
-    });
-    
-    useEffect(() => {
-        const handleHashChange = () => {
-            setIsLoading(true);
-            const intent = getIntentFromHash();
-            setNavigationIntent(intent);
-            setMetadata(getPageMetadata(intent, t));
-            setTimeout(() => {
-                setIsLoading(false);
-            }, 300);
-        };
-
-        window.addEventListener('hashchange', handleHashChange);
-        handleHashChange(); // Initial load
-
-        return () => window.removeEventListener('hashchange', handleHashChange);
-    }, [t]);
-
-    const handleNavigate = (intent: NavigationIntent) => {
-        let newHash = '';
-        switch (intent.view) {
-            case 'main':
-                newHash = intent.sectionId || '';
-                break;
-            case 'blogPost':
-                newHash = `blogPost/${intent.postId}`;
-                break;
-            default:
-                newHash = intent.view;
-        }
-        
-        const currentHash = window.location.hash.slice(1);
-        
-        if (currentHash !== newHash) {
-             window.location.hash = newHash;
-        } else {
-            // If hash is the same, the hashchange event won't fire.
-            // Manually handle actions like scrolling to top or to a section.
-            if (intent.view === 'main' && intent.sectionId) {
-                 scrollToSection(intent.sectionId);
-            } else {
-                 window.scrollTo(0, 0);
-            }
-        }
-    };
+    const [metadata, setMetadata] = useState(getPageMetadata(navigationIntent, t));
     
     const scrollToSection = (sectionId: string) => {
          setTimeout(() => {
@@ -210,15 +151,55 @@ const AppContent: React.FC = () => {
                 window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
             }
         }, 100);
-    }
+    };
 
+    // Handles popstate event for browser back/forward buttons
+    useEffect(() => {
+        const handlePopState = () => {
+            setNavigationIntent(getIntentFromHash());
+        };
+        window.addEventListener('popstate', handlePopState);
+        return () => {
+            window.removeEventListener('popstate', handlePopState);
+        };
+    }, []); // Empty dependency array means this runs once on mount
+
+    const handleNavigate = (intent: NavigationIntent) => {
+        let newHash = '';
+        switch (intent.view) {
+            case 'main': newHash = intent.sectionId || ''; break;
+            default: newHash = intent.view;
+        }
+        
+        const currentHash = window.location.hash.slice(1);
+        
+        if (currentHash === newHash) {
+            // If hash is the same, just perform the scroll action
+            if (intent.view === 'main' && intent.sectionId) {
+                 scrollToSection(intent.sectionId);
+            } else {
+                 window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        } else {
+            // Update state and push to history, letting the effect handle the scroll
+            setIsLoading(true);
+            history.pushState(null, '', `#${newHash}`);
+            setNavigationIntent(intent);
+            setTimeout(() => {
+                setIsLoading(false);
+            }, 300);
+        }
+    };
+    
+    // This effect runs whenever navigationIntent changes, handling scrolling and metadata
     useEffect(() => {
         if (navigationIntent.view === 'main' && navigationIntent.sectionId) {
            scrollToSection(navigationIntent.sectionId);
-        } else if (navigationIntent.view !== 'main') {
-           window.scrollTo(0, 0);
+        } else if (navigationIntent.view !== 'main' || (navigationIntent.view === 'main' && !navigationIntent.sectionId)) {
+           window.scrollTo({ top: 0, behavior: 'smooth' });
         }
-    }, [navigationIntent]);
+        setMetadata(getPageMetadata(navigationIntent, t));
+    }, [navigationIntent, t]);
     
     const handleEnter = () => {
         setIsShowingEntry(false);
@@ -230,7 +211,7 @@ const AppContent: React.FC = () => {
         <div className={`min-h-screen ${isMenuOpen ? 'menu-open' : ''}`} id="page-content">
             <ProgressBar isLoading={isLoading} />
             <Header onNavigate={handleNavigate} isMenuOpen={isMenuOpen} setIsMenuOpen={setIsMenuOpen} />
-            <main className="pt-20">
+            <main>
                 {renderContent()}
             </main>
             <Footer onNavigate={handleNavigate} />
@@ -251,7 +232,6 @@ const AppContent: React.FC = () => {
             case 'checkout': return <Checkout onNavigate={handleNavigate} />;
             case 'contact': return <Contact onNavigate={handleNavigate} />;
             case 'admin': return isAuthenticated ? <AdminPanel /> : <AdminLogin />;
-            case 'blogPost': return <BlogPostDetail postId={navigationIntent.postId} onNavigate={handleNavigate} />;
             case 'main':
             default:
                 return (
@@ -261,7 +241,7 @@ const AppContent: React.FC = () => {
                         <AboutPapiGold />
                         <Services />
                         <VirtualTryOn onNavigate={handleNavigate} />
-                        <Blog onNavigate={handleNavigate} />
+                        <Blog />
                         <VipClub />
                         <FeaturedProducts onNavigate={handleNavigate} />
                         <InstagramFeed />

@@ -44,7 +44,8 @@ export type IconId =
   | 'cloud'
   | 'cloud-rain'
   | 'cloud-lightning'
-  | 'cloud-snow';
+  | 'cloud-snow'
+  | 'eye';
 
 interface IconProps extends React.SVGProps<SVGSVGElement> {
   id: IconId;
@@ -62,6 +63,7 @@ const iconPaths: Record<IconId, React.ReactNode> = {
   </>,
   'shopping-cart': <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18m-5 4a4 4 0 1 1-8 0" />,
   user: <><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></>,
+  eye: <><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></>,
   
   // --- Redesigned Realistic Icons ---
   scissors: (
@@ -163,7 +165,7 @@ export const Icon: React.FC<IconProps> = ({ id, className, ...props }) => {
     <svg
       xmlns="http://www.w3.org/2000/svg"
       className={className}
-      fill={id === 'instagram' || id === 'settings' || id === 'moon' || id === 'facebook' ? 'currentColor' : 'none'}
+      fill={id === 'instagram' || id === 'settings' || id === 'moon' || id === 'facebook' || id === 'info' ? 'currentColor' : 'none'}
       viewBox="0 0 24 24"
       stroke="currentColor"
       strokeWidth={id === 'instagram' || id === 'settings' || id === 'moon' || id === 'facebook' || (iconPaths[id] as any)?.props?.stroke === 'none' ? 0 : 1.5}

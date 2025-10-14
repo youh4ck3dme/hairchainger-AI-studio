@@ -57,6 +57,13 @@ const ARHairTryOn: React.FC = () => {
                 streamRef.current = stream;
                 if (videoRef.current) {
                     videoRef.current.srcObject = stream;
+                    videoRef.current.play().then(() => {
+                         setCameraState('active');
+                    }).catch(playErr => {
+                        console.error("Video play failed:", playErr);
+                        setError(t('vto_ar_camera_error_message_generic'));
+                        setCameraState('error');
+                    });
                 }
             } catch (err) {
                 console.error("Error accessing camera:", err);
@@ -220,7 +227,7 @@ const ARHairTryOn: React.FC = () => {
             case 'active':
                 return (
                     <div className="relative w-full max-w-lg mx-auto aspect-[4/5] rounded-lg overflow-hidden bg-[var(--color-input-bg)]">
-                        <video ref={videoRef} autoPlay playsInline muted className="absolute opacity-0" onLoadedData={() => videoRef.current?.play()} onPlay={() => setCameraState('active')} />
+                        <video ref={videoRef} autoPlay playsInline muted className="absolute opacity-0" />
                         <canvas ref={canvasRef} className="w-full h-full" />
                     </div>
                 );

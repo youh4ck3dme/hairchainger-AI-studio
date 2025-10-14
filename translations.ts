@@ -11,7 +11,7 @@ export const translations: { [lang: string]: TranslationKeys } = {
     navServices: 'Služby',
     navEshop: 'E-shop',
     navVirtualTryOn: 'Virtuálne Skúšanie',
-    navBlog: 'Blog',
+    navBlog: 'Galéria',
     navBooking: 'Booking',
     nav_admin: 'Admin',
 
@@ -99,6 +99,31 @@ export const translations: { [lang: string]: TranslationKeys } = {
     service_ear_waxing_name: 'Voskovanie uší',
     service_ear_candles_name: 'Ušné sviečky',
     service_peel_black_mask_name: 'Čierna zlupovacia maska',
+    
+    // Service Detail Modal
+    modal_what_to_expect: 'Čo môžete očakávať',
+    modal_duration: 'Odhadovaný čas',
+    modal_best_for: 'Najvhodnejšie pre',
+    service_duration_3_5_hours: '3 - 5 hodín',
+    service_duration_3_4_hours: '3 - 4 hodiny',
+    service_duration_4_plus_hours: '4+ hodiny',
+    service_duration_2_3_hours: '2 - 3 hodiny',
+    service_process_balayage_full: [
+      { type: 'p', content: 'Technika "voľnej ruky", kde stylista maľuje zosvetľovač priamo na vlasy, čím vytvára prirodzene vyzerajúci, slnkom pobozkaný efekt s jemnými prechodmi a minimálnymi odrastami.' }
+    ],
+    service_best_for_balayage_full: 'Klientky, ktoré hľadajú nenáročnú údržbu, prirodzený vzhľad a jemné zosvetlenie s plynulými prechodmi.',
+    service_process_highlights_full: [
+        { type: 'p', content: 'Klasická technika, pri ktorej sa jednotlivé pramienky vlasov oddeľujú a zosvetľujú pomocou fólií. Výsledkom je rovnomernejšie a definovanejšie zosvetlenie od korienkov po končeky.' }
+    ],
+    service_best_for_highlights_full: 'Tie, ktoré túžia po výraznejšom a rovnomernejšom zosvetlení po celej dĺžke vlasov.',
+    service_process_color_stripping: [
+        { type: 'p', content: 'Intenzívny proces, ktorý odstraňuje nahromadené umelé pigmenty z predchádzajúcich farbení. Je to prvý krok k dosiahnutiu výrazne svetlejšieho odtieňa alebo k zmene farby.' }
+    ],
+    service_best_for_color_stripping: 'Klientky, ktoré chcú radikálnu zmenu farby, najmä prechod z tmavej na svetlú, alebo majú nerovnomernú farbu.',
+    service_process_brazilian_keratin: [
+        { type: 'p', content: 'Hĺbková regeneračná kúra, ktorá dopĺňa keratín do vlasovej štruktúry. Vlasy sú po aplikácii uhladené, lesklé, bez krepovatenia a ľahšie sa upravujú. Efekt vydrží niekoľko mesiacov.' }
+    ],
+    service_best_for_brazilian_keratin: 'Nepoddajné, krepovité alebo poškodené vlasy, ktoré potrebujú hĺbkovú regeneráciu a uhladenie.',
 
     // Virtual Try On (VTO)
     vto_title: 'Virtuálne Zrkadlo',
@@ -167,6 +192,8 @@ export const translations: { [lang: string]: TranslationKeys } = {
     vto_ar_color_royal_purple: 'Kráľovská Fialová',
     vto_ar_color_emerald_green: 'Smaragdová Zelená',
     vto_ar_color_sunset_orange: 'Oranžová Západu Slnka',
+    vto_my_looks_title: 'Moje Uložené Vzhľady',
+    vto_view_look: 'Zobraziť tento vzhľad',
     
     // Inspiration Prompts
     inspiration_gatsby_title: 'Gatsby Glamour',
@@ -204,44 +231,9 @@ export const translations: { [lang: string]: TranslationKeys } = {
     vto_sos_damaged_title: 'Oživiť Poškodené Vlasy',
     vto_sos_damaged_desc: 'Zdravý a silný vzhľad.',
     
-    // Blog
-    blogTitle: 'Náš Blog',
-    blogSubtitle: 'Tipy, trendy a príbehy zo sveta Papi Hair Design. Zostaňte v obraze s najnovšími novinkami v starostlivosti o vlasy.',
-    blogReadMore: 'Čítať Viac',
-    blogViewAll: 'Zobraziť Všetky Články',
-    blogComingSoon: 'Už čoskoro...',
-    blog_backButton: 'Späť na Blog',
-
-    // Blog Posts
-    blog_myStory_title: 'Môj Príbeh: Cesta od Nožničiek k Vlastnému Salónu',
-    blog_myStory_category: 'Príbeh',
-    blog_myStory_excerpt: 'Každý sen sa začína prvým krokom. Pre mňa to bol zvuk nožničiek v ruke a túžba tvoriť. Prečítajte si o mojej ceste...',
-    blog_myStory_content: [
-      { type: 'p', content: 'Vždy som veril, že kaderníctvo je viac než len remeslo – je to umenie. Moja cesta začala pred mnohými rokmi, nie v luxusnom salóne, ale s obrovskou dávkou zvedavosti a odhodlania. Tento blogový príspevok je o tom, ako sa z chlapca s nožničkami stal majiteľ salónu, ktorý dnes s hrdosťou nesie meno Papi Hair Design.' },
-      { type: 'h3', content: 'Prvé Strihy a Veľké Sny' },
-      { type: 'p', content: 'Pamätám si na to, ako som prvýkrát strihal vlasy – bola to zmes strachu a vzrušenia. Ale s každým ďalším strihom rástla moja sebadôvera a vášeň. Vedel som, že toto je to, čomu sa chcem venovať. Nešlo len o techniku, ale o schopnosť vidieť potenciál v každom človeku a pomôcť mu ho vyjadriť prostredníctvom účesu.' }
-    ],
-
-    blog_colors2025_title: 'Farby Vlasov 2025: Aké Odtieňe Budú Dominovať?',
-    blog_colors2025_category: 'Trendy',
-    blog_colors2025_excerpt: 'Odvážne medené tóny, jemné pastelové odtiene a návrat prirodzenosti. Zistite, ktoré farby budú vládnuť nasledujúcej sezóne.',
-    blog_colors2025_content: [
-       { type: 'p', content: 'Svet módy a krásy je v neustálom pohybe a vlasové trendy nie sú výnimkou. Pre rok 2025 sa pripravte na fascinujúcu zmes prirodzenosti a odvahy. Naši stylisti analyzovali prehliadkové móla a sociálne siete, aby vám priniesli prehľad tých najhorúcejších farebných trendov.' }
-    ],
-
-    blog_5steps_title: '5 Krokov k Dokonale Zdravým Vlasom Doma',
-    blog_5steps_category: 'Starostlivosť',
-    blog_5steps_excerpt: 'Profesionálna starostlivosť nemusí končiť odchodom zo salónu. Odhaľte 5 jednoduchých krokov, ktoré zmenia vašu domácu rutinu.',
-    blog_5steps_content: [
-        { type: 'p', content: 'Krásne vlasy začínajú správnou starostlivosťou. Aj keď návšteva salónu je kľúčová, každodenná rutina doma má obrovský vplyv na zdravie a vzhľad vašich vlasov. Pripravili sme pre vás 5 základných krokov, ktoré by mal poznať každý.' }
-    ],
-
-    blog_goldHaircare_title: 'Prečo Sme Stavili na Gold Haircare? Tajomstvo Našich Produktov',
-    blog_goldHaircare_category: 'Produkty',
-    blog_goldHaircare_excerpt: 'Na trhu je nespočetné množstvo značiek. My sme si vybrali Gold Haircare. Zistite, prečo táto dánska značka dokonale dopĺňa našu filozofiu.',
-    blog_goldHaircare_content: [
-      { type: 'p', content: 'Pri výbere produktov pre náš salón a e-shop sme nekompromisní. Hľadali sme značku, ktorá spája luxus, udržateľnosť a viditeľné výsledky. Našli sme ju v Gold Haircare. V tomto článku vám prezradíme, čím nás táto značka presvedčila a ktoré produkty sú našimi absolútnymi favoritmi.' }
-    ],
+    // Gallery (Replaces Blog)
+    gallery_title: 'Galéria Inšpirácie',
+    gallery_subtitle: 'Nechajte sa inšpirovať našou prácou a najnovšími trendmi zo sveta vlasového stylingu.',
 
     // VIP Club
     vip_title: 'Vstúpte do VIP Klubu',
@@ -290,6 +282,58 @@ export const translations: { [lang: string]: TranslationKeys } = {
     product_olaplex_no9_serum_desc: 'Bezoplachové antioxidačné sérum, ktoré chráni vlasy pred znečistením a teplom až do 232°C.',
     product_milkshake_lifestyling_amazing_name: 'Milk_shake Lifestyling Amazing',
     product_milkshake_lifestyling_amazing_desc: 'Sprej proti vlhkosti a krepovateniu, ktorý zanecháva vlasy hladké a lesklé s efektom zrkadlového lesku.',
+    
+    // Product Detail Modal
+    modal_product_details: 'Detaily produktu',
+    modal_key_benefits: 'Kľúčové výhody',
+    modal_how_to_use: 'Návod na použitie',
+    modal_suitable_for: 'Vhodné pre',
+    
+    milkshake_integrity_shampoo_long_desc: 'Tento šampón je navrhnutý tak, aby jemne čistil a zároveň poskytoval hĺbkovú výživu. Jeho zloženie bez sulfátov a parabénov je ideálne pre zachovanie farby a zdravia vlasov.',
+    milkshake_integrity_shampoo_benefits: '<ul><li>Intenzívne hydratuje a vyživuje</li><li>Chráni farbu vlasov pred vyblednutím</li><li>Zanecháva vlasy jemné a lesklé</li><li>Bez sulfátov a parabénov</li></ul>',
+    milkshake_integrity_shampoo_usage: '<p>Naneste na mokré vlasy, jemne vmasírujte a potom dôkladne opláchnite. V prípade potreby proces zopakujte.</p>',
+    milkshake_integrity_shampoo_suitable_for: 'Všetky typy vlasov, obzvlášť suché a poškodené.',
+    
+    kerastase_resistance_architecte_shampoo_long_desc: 'Šampónový kúpeľ pre rekonštrukciu oslabených a poškodených vlasov na úrovni erózie 1-2. Pomáha obnoviť vlasové vlákno a posilňuje ho zvnútra.',
+    kerastase_resistance_architecte_shampoo_benefits: '<ul><li>Opravuje vlasové vlákno do hĺbky</li><li>Zvyšuje odolnosť vlasov proti lámaniu</li><li>Vlasy sú na dotyk pevnejšie a hladšie</li><li>Dodáva vlasom lesk a vitalitu</li></ul>',
+    kerastase_resistance_architecte_shampoo_usage: '<p>Aplikujte na mokré vlasy, vytvorte penu a dôkladne opláchnite. Pre optimálny výsledok pokračujte s kondicionérom alebo maskou z rovnakého radu.</p>',
+    kerastase_resistance_architecte_shampoo_suitable_for: 'Oslabené, poškodené a lámavé vlasy.',
+    
+    olaplex_no4c_clarifying_shampoo_long_desc: 'Inovatívny čistiaci šampón, ktorý odstraňuje nánosy produktov, nečistoty, chlór a ťažké kovy z vody, a to všetko bez narušenia hydratácie vlasov.',
+    olaplex_no4c_clarifying_shampoo_benefits: '<ul><li>Hĺbkovo čistí a detoxikuje vlasy a pokožku hlavy</li><li>Obnovuje objem a lesk</li><li>Pripravuje vlasy na ďalšiu starostlivosť (napr. Olaplex No.3)</li><li>Nevysušuje a je šetrný k farbe</li></ul>',
+    olaplex_no4c_clarifying_shampoo_usage: '<p>Používajte raz týždenne namiesto bežného šampónu. Naneste na mokré vlasy, sústreďte sa na pokožku hlavy a postupujte ku končekom. Nechajte pôsobiť až 5 minút a dôkladne opláchnite.</p>',
+    olaplex_no4c_clarifying_shampoo_suitable_for: 'Všetky typy vlasov, najmä pre tých, ktorí používajú veľa stylingových produktov alebo žijú v oblasti s tvrdou vodou.',
+    
+    kerastase_nutritive_masquintense_riche_long_desc: 'Vysoko koncentrovaná a bohatá maska, ktorá poskytuje intenzívnu výživu pre veľmi suché, stredne silné až silné vlasy. Dodáva im hebkosť, lesk a uľahčuje rozčesávanie.',
+    kerastase_nutritive_masquintense_riche_benefits: '<ul><li>Poskytuje dlhotrvajúcu hydratáciu a výživu</li><li>Zlepšuje elasticitu vlasov</li><li>Zanecháva vlasy neuveriteľne jemné a poddajné</li><li>Chráni pred vysušením</li></ul>',
+    kerastase_nutritive_masquintense_riche_usage: '<p>Po umytí šampónom naneste do uterákom vysušených vlasov. Vmasírujte do dĺžok a končekov, nechajte pôsobiť 5-10 minút a dôkladne opláchnite.</p>',
+    kerastase_nutritive_masquintense_riche_suitable_for: 'Veľmi suché, silné a nepoddajné vlasy.',
+    
+    olaplex_no8_moisture_mask_long_desc: 'Intenzívna hydratačná maska s patentovanou technológiou Olaplex, ktorá opravuje poškodené vlasy, dodáva im lesk, objem a potrebnú vlhkosť.',
+    olaplex_no8_moisture_mask_benefits: '<ul><li>2x viac lesku, 4x viac hydratácie</li><li>Posilňuje a opravuje poškodené vlasové väzby</li><li>Zvyšuje objem a plnosť</li><li>Rýchle pôsobenie za 10 minút</li></ul>',
+    olaplex_no8_moisture_mask_usage: '<p>Aplikujte na čisté, vlhké vlasy od stredu dĺžok ku končekom. Nechajte pôsobiť 10 minút a dôkladne opláchnite. Používajte raz týždenne.</p>',
+    olaplex_no8_moisture_mask_suitable_for: 'Všetky typy vlasov, najmä tie, ktoré sú poškodené, farbené alebo suché.',
+    
+    gold_argan_oil_long_desc: 'Tento luxusný vlasový olej je obohatený o čistý arganový olej, ktorý sa okamžite vstrebáva, dodáva vlasom brilantný lesk, hydratáciu a chráni ich pred vonkajšími vplyvmi.',
+    gold_argan_oil_benefits: '<ul><li>Okamžite dodáva lesk a hebkosť</li><li>Bojuje proti krepateniu a statickej elektrine</li><li>Poskytuje tepelnú ochranu</li><li>Nezanecháva mastný pocit</li></ul>',
+    gold_argan_oil_usage: '<p>Naneste malé množstvo do vlhkých alebo suchých vlasov od stredu dĺžok ku končekom. Neoplachujte. Upravte ako zvyčajne.</p>',
+    gold_argan_oil_suitable_for: 'Všetky typy vlasov, ideálny pre suché a krepaté vlasy.',
+    
+    milkshake_thermo_protector_long_desc: 'Nevyhnutný pomocník pri každom tepelnom stylingu. Vytvára na vlasoch neviditeľný ochranný film, ktorý ich chráni pred poškodením z fénov, žehličiek a kuliem.',
+    milkshake_thermo_protector_benefits: '<ul><li>Efektívna ochrana pred vysokými teplotami</li><li>Ultra ľahká formula, ktorá nezaťažuje vlasy</li><li>Pomáha predchádzať lámaniu a štiepeniu končekov</li><li>Uľahčuje styling</li></ul>',
+    milkshake_thermo_protector_usage: '<p>Nastriekajte rovnomerne na vlhké alebo suché vlasy zo vzdialenosti 20-30 cm pred použitím tepelných stylingových nástrojov.</p>',
+    milkshake_thermo_protector_suitable_for: 'Všetky typy vlasov pri použití tepelného stylingu.',
+    
+    olaplex_no9_serum_long_desc: 'Prvé svojho druhu, toto antioxidačné sérum chráni vlasy pred znečistením z ovzdušia po dobu 48 hodín a poskytuje tepelnú ochranu. Vlasy sú lesklejšie, ľahšie sa upravujú a majú pamäťový efekt stylingu.',
+    olaplex_no9_serum_benefits: '<ul><li>Antioxidačná ochrana pred voľnými radikálmi</li><li>Tepelná ochrana až do 232°C</li><li>Zvyšuje lesk a eliminuje statickú elektrinu</li><li>Bez silikónov a s ľahkou textúrou</li></ul>',
+    olaplex_no9_serum_usage: '<p>Aplikujte malé množstvo na vlhké, uterákom vysušené vlasy, od končekov smerom ku korienkom. Použite pred ďalšími stylingovými produktmi.</p>',
+    olaplex_no9_serum_suitable_for: 'Všetky typy vlasov, najmä pre obyvateľov miest a pre matné, nepoddajné vlasy.',
+    
+    milkshake_lifestyling_amazing_long_desc: 'Revolučný sprej, ktorý využíva tepelnú aktiváciu na vytvorenie vodeodolného filmu okolo vlasu. Výsledkom sú dokonale hladké, lesklé vlasy, chránené pred vlhkosťou a krepatením.',
+    milkshake_lifestyling_amazing_benefits: '<ul><li>Eliminuje krepovatenie a odpudzuje vlhkosť</li><li>Vytvára zrkadlový lesk</li><li>Predlžuje trvácnosť stylingu</li><li>Tepelne aktivovaný pre maximálny účinok</li></ul>',
+    milkshake_lifestyling_amazing_usage: '<p>Nastriekajte hojne na čisté, vlhké vlasy a rozdeľte do sekcií. Neaplikujte žiadne ďalšie produkty. Upravte pomocou fénu a kefy pre aktiváciu produktu.</p>',
+    milkshake_lifestyling_amazing_suitable_for: 'Všetky typy vlasov, najmä pre tých, ktorí bojujú s krepatením a vlhkosťou.',
+
 
     // Instagram
     instagram_title: 'Sledujte Nás',
@@ -307,7 +351,7 @@ export const translations: { [lang: string]: TranslationKeys } = {
     footer_company_about: 'Príbeh Salónu',
     footer_company_team: 'Náš Tím',
     footer_company_contact: 'Kontakt',
-    footer_company_blog: 'Blog',
+    footer_company_blog: 'Galéria',
     footer_support_title: 'Podpora',
     footer_support_faq: 'Časté otázky (FAQ)',
     footer_support_booking: 'Rezervácia',
@@ -474,7 +518,7 @@ export const translations: { [lang: string]: TranslationKeys } = {
     navServices: 'Services',
     navEshop: 'E-shop',
     navVirtualTryOn: 'Virtual Try-On',
-    navBlog: 'Blog',
+    navBlog: 'Gallery',
     navBooking: 'Booking',
     nav_admin: 'Admin',
 
@@ -563,6 +607,31 @@ export const translations: { [lang: string]: TranslationKeys } = {
     service_ear_candles_name: 'Ear Candles',
     service_peel_black_mask_name: 'Peel-off Black Mask',
     
+    // Service Detail Modal
+    modal_what_to_expect: 'What to Expect',
+    modal_duration: 'Estimated Time',
+    modal_best_for: 'Best For',
+    service_duration_3_5_hours: '3 - 5 hours',
+    service_duration_3_4_hours: '3 - 4 hours',
+    service_duration_4_plus_hours: '4+ hours',
+    service_duration_2_3_hours: '2 - 3 hours',
+    service_process_balayage_full: [
+      { type: 'p', content: 'A "freehand" technique where the stylist paints lightener directly onto the hair, creating a natural, sun-kissed effect with soft transitions and minimal regrowth lines.' }
+    ],
+    service_best_for_balayage_full: 'Clients looking for low-maintenance, natural-looking, and subtle lightening with seamless blending.',
+    service_process_highlights_full: [
+        { type: 'p', content: 'A classic technique where individual strands of hair are separated and lightened using foils. The result is more uniform and defined lightening from roots to ends.' }
+    ],
+    service_best_for_highlights_full: 'Those who desire more pronounced and even lightening throughout the entire length of their hair.',
+    service_process_color_stripping: [
+        { type: 'p', content: 'An intensive process that removes accumulated artificial pigments from previous colorings. It is the first step towards achieving a significantly lighter shade or changing the color.' }
+    ],
+    service_best_for_color_stripping: 'Clients who want a radical color change, especially from dark to light, or have uneven color.',
+    service_process_brazilian_keratin: [
+        { type: 'p', content: 'A deep conditioning treatment that replenishes keratin in the hair structure. After application, hair is smooth, shiny, frizz-free, and easier to manage. The effect lasts for several months.' }
+    ],
+    service_best_for_brazilian_keratin: 'Unruly, frizzy, or damaged hair that needs deep regeneration and smoothing.',
+
     // Virtual Try On (VTO)
     vto_title: 'Virtual Mirror',
     vto_subtitle: 'Experiment with new hairstyles and colors using artificial intelligence. Upload your photo and discover your new self.',
@@ -630,6 +699,8 @@ export const translations: { [lang: string]: TranslationKeys } = {
     vto_ar_color_royal_purple: 'Royal Purple',
     vto_ar_color_emerald_green: 'Emerald Green',
     vto_ar_color_sunset_orange: 'Sunset Orange',
+    vto_my_looks_title: 'My Saved Looks',
+    vto_view_look: 'View this look',
     
     // Inspiration Prompts
     inspiration_gatsby_title: 'Gatsby Glamour',
@@ -667,44 +738,9 @@ export const translations: { [lang: string]: TranslationKeys } = {
     vto_sos_damaged_title: 'Revive Damaged Hair',
     vto_sos_damaged_desc: 'A healthy and strong look.',
     
-    // Blog
-    blogTitle: 'Our Blog',
-    blogSubtitle: 'Tips, trends, and stories from the world of Papi Hair Design. Stay up to date with the latest in hair care.',
-    blogReadMore: 'Read More',
-    blogViewAll: 'View All Articles',
-    blogComingSoon: 'Coming soon...',
-    blog_backButton: 'Back to Blog',
-
-    // Blog Posts
-    blog_myStory_title: 'My Story: The Journey from Scissors to a Salon of My Own',
-    blog_myStory_category: 'Story',
-    blog_myStory_excerpt: 'Every dream begins with a first step. For me, it was the sound of scissors in my hand and a desire to create. Read about my journey...',
-    blog_myStory_content: [
-        { type: 'p', content: 'I always believed that hairdressing is more than just a craft – it\'s an art. My journey began many years ago, not in a luxury salon, but with a huge dose of curiosity and determination. This blog post is about how a boy with scissors became the owner of a salon that proudly bears the name Papi Hair Design today.' },
-        { type: 'h3', content: 'First Cuts and Big Dreams' },
-        { type: 'p', content: 'I remember cutting hair for the first time – it was a mix of fear and excitement. But with each subsequent cut, my confidence and passion grew. I knew this was what I wanted to dedicate myself to. It wasn\'t just about technique, but about the ability to see the potential in each person and help them express it through their hairstyle.' }
-    ],
-
-    blog_colors2025_title: 'Hair Colors 2025: Which Shades Will Dominate?',
-    blog_colors2025_category: 'Trends',
-    blog_colors2025_excerpt: 'Bold copper tones, soft pastel shades, and a return to naturalness. Find out which colors will rule the next season.',
-    blog_colors2025_content: [
-       { type: 'p', content: 'The world of fashion and beauty is in constant motion, and hair trends are no exception. For 2025, get ready for a fascinating mix of naturalness and boldness. Our stylists have analyzed the runways and social media to bring you an overview of the hottest color trends.' }
-    ],
-
-    blog_5steps_title: '5 Steps to Perfectly Healthy Hair at Home',
-    blog_5steps_category: 'Care',
-    blog_5steps_excerpt: 'Professional care doesn\'t have to end when you leave the salon. Discover 5 simple steps that will transform your home routine.',
-    blog_5steps_content: [
-        { type: 'p', content: 'Beautiful hair starts with proper care. While a salon visit is key, the daily routine at home has a huge impact on the health and appearance of your hair. We have prepared 5 essential steps that everyone should know.' }
-    ],
-
-    blog_goldHaircare_title: 'Why We Bet on Gold Haircare? The Secret of Our Products',
-    blog_goldHaircare_category: 'Products',
-    blog_goldHaircare_excerpt: 'There are countless brands on the market. We chose Gold Haircare. Find out why this Danish brand perfectly complements our philosophy.',
-    blog_goldHaircare_content: [
-      { type: 'p', content: 'When choosing products for our salon and e-shop, we are uncompromising. We were looking for a brand that combines luxury, sustainability, and visible results. We found it in Gold Haircare. In this article, we\'ll reveal what convinced us about this brand and which products are our absolute favorites.' }
-    ],
+    // Gallery (Replaces Blog)
+    gallery_title: 'Inspiration Gallery',
+    gallery_subtitle: 'Be inspired by our work and the latest trends from the world of hair styling.',
 
     // VIP Club
     vip_title: 'Join the VIP Club',
@@ -754,6 +790,57 @@ export const translations: { [lang: string]: TranslationKeys } = {
     product_milkshake_lifestyling_amazing_name: 'Milk_shake Lifestyling Amazing',
     product_milkshake_lifestyling_amazing_desc: 'Anti-humidity and anti-frizz spray that leaves hair smooth and shiny with a mirror-like effect.',
 
+    // Product Detail Modal
+    modal_product_details: 'Product Details',
+    modal_key_benefits: 'Key Benefits',
+    modal_how_to_use: 'How to Use',
+    modal_suitable_for: 'Suitable For',
+    
+    milkshake_integrity_shampoo_long_desc: 'This shampoo is designed to gently cleanse while providing deep nourishment. Its sulfate and paraben-free formula is ideal for maintaining color and hair health.',
+    milkshake_integrity_shampoo_benefits: '<ul><li>Intensively hydrates and nourishes</li><li>Protects hair color from fading</li><li>Leaves hair soft and shiny</li><li>Sulfate and paraben-free</li></ul>',
+    milkshake_integrity_shampoo_usage: '<p>Apply to wet hair, massage gently, and then rinse thoroughly. Repeat the process if necessary.</p>',
+    milkshake_integrity_shampoo_suitable_for: 'All hair types, especially dry and damaged.',
+
+    kerastase_resistance_architecte_shampoo_long_desc: 'A rebuilding shampoo bath for weakened and damaged hair at erosion level 1-2. It helps to restore the hair fiber and strengthens it from within.',
+    kerastase_resistance_architecte_shampoo_benefits: '<ul><li>Repairs the hair fiber deeply</li><li>Increases hair\'s resistance to breakage</li><li>Hair feels firmer and smoother to the touch</li><li>Adds shine and vitality to hair</li></ul>',
+    kerastase_resistance_architecte_shampoo_usage: '<p>Apply to wet hair, create a lather, and rinse thoroughly. For optimal results, follow with a conditioner or mask from the same range.</p>',
+    kerastase_resistance_architecte_shampoo_suitable_for: 'Weakened, damaged, and brittle hair.',
+
+    olaplex_no4c_clarifying_shampoo_long_desc: 'An innovative clarifying shampoo that removes product buildup, impurities, chlorine, and heavy metals from water, all without stripping hair of its moisture.',
+    olaplex_no4c_clarifying_shampoo_benefits: '<ul><li>Deeply cleanses and detoxifies hair and scalp</li><li>Restores volume and shine</li><li>Prepares hair for further treatment (e.g., Olaplex No.3)</li><li>Non-drying and color-safe</li></ul>',
+    olaplex_no4c_clarifying_shampoo_usage: '<p>Use once a week in place of your regular shampoo. Apply to wet hair, focusing on the scalp and working through to the ends. Leave on for up to 5 minutes and rinse thoroughly.</p>',
+    olaplex_no4c_clarifying_shampoo_suitable_for: 'All hair types, especially for those who use a lot of styling products or live in an area with hard water.',
+
+    kerastase_nutritive_masquintense_riche_long_desc: 'A highly concentrated and rich mask that provides intense nourishment for very dry, medium to thick hair. It adds softness, shine, and makes detangling easier.',
+    kerastase_nutritive_masquintense_riche_benefits: '<ul><li>Provides long-lasting hydration and nutrition</li><li>Improves hair elasticity</li><li>Leaves hair incredibly soft and manageable</li><li>Protects against dryness</li></ul>',
+    kerastase_nutritive_masquintense_riche_usage: '<p>After shampooing, apply to towel-dried hair. Massage into lengths and ends, leave on for 5-10 minutes, and rinse thoroughly.</p>',
+    kerastase_nutritive_masquintense_riche_suitable_for: 'Very dry, thick, and unruly hair.',
+
+    olaplex_no8_moisture_mask_long_desc: 'An intensive moisturizing mask with patented Olaplex technology that repairs damaged hair, adding shine, body, and necessary moisture.',
+    olaplex_no8_moisture_mask_benefits: '<ul><li>2x more shine, 4x more hydration</li><li>Strengthens and repairs damaged hair bonds</li><li>Increases volume and fullness</li><li>Fast-acting in 10 minutes</li></ul>',
+    olaplex_no8_moisture_mask_usage: '<p>Apply to clean, damp hair from mid-lengths to ends. Leave on for 10 minutes and rinse thoroughly. Use once a week.</p>',
+    olaplex_no8_moisture_mask_suitable_for: 'All hair types, especially those that are damaged, colored, or dry.',
+
+    gold_argan_oil_long_desc: 'This luxurious hair oil is enriched with pure argan oil that absorbs instantly, giving hair brilliant shine, hydration, and protecting it from external aggressors.',
+    gold_argan_oil_benefits: '<ul><li>Instantly adds shine and softness</li><li>Fights frizz and static</li><li>Provides thermal protection</li><li>Does not leave a greasy feeling</li></ul>',
+    gold_argan_oil_usage: '<p>Apply a small amount to damp or dry hair from mid-lengths to ends. Do not rinse. Style as usual.</p>',
+    gold_argan_oil_suitable_for: 'All hair types, ideal for dry and frizzy hair.',
+
+    milkshake_thermo_protector_long_desc: 'An essential assistant for any heat styling. It creates an invisible protective film on the hair, shielding it from damage from blow dryers, flat irons, and curling wands.',
+    milkshake_thermo_protector_benefits: '<ul><li>Effective protection against high temperatures</li><li>Ultra-light formula that does not weigh down the hair</li><li>Helps prevent breakage and split ends</li><li>Makes styling easier</li></ul>',
+    milkshake_thermo_protector_usage: '<p>Spray evenly onto damp or dry hair from a distance of 20-30 cm before using heat styling tools.</p>',
+    milkshake_thermo_protector_suitable_for: 'All hair types when using heat styling.',
+
+    olaplex_no9_serum_long_desc: 'The first of its kind, this antioxidant serum protects hair from air pollution for 48 hours and provides heat protection. Hair is shinier, easier to manage, and has style memory.',
+    olaplex_no9_serum_benefits: '<ul><li>Antioxidant protection against free radicals</li><li>Heat protection up to 232°C</li><li>Increases shine and eliminates static</li><li>Silicone-free with a lightweight texture</li></ul>',
+    olaplex_no9_serum_usage: '<p>Apply a small amount to damp, towel-dried hair, from ends towards the roots. Use before other styling products.</p>',
+    olaplex_no9_serum_suitable_for: 'All hair types, especially for city dwellers and for dull, unmanageable hair.',
+
+    milkshake_lifestyling_amazing_long_desc: 'A revolutionary spray that uses heat activation to create a waterproof film around the hair. The result is perfectly smooth, shiny hair, protected from humidity and frizz.',
+    milkshake_lifestyling_amazing_benefits: '<ul><li>Eliminates frizz and repels humidity</li><li>Creates a mirror-like shine</li><li>Extends the life of your style</li><li>Heat-activated for maximum effect</li></ul>',
+    milkshake_lifestyling_amazing_usage: '<p>Spray generously on clean, damp hair, dividing it into sections. Do not apply any other products. Style with a blow dryer and brush to activate the product.</p>',
+    milkshake_lifestyling_amazing_suitable_for: 'All hair types, especially for those struggling with frizz and humidity.',
+
     // Instagram
     instagram_title: 'Follow Us',
     instagram_handle: '@papi_hair_design',
@@ -770,7 +857,7 @@ export const translations: { [lang: string]: TranslationKeys } = {
     footer_company_about: 'Our Story',
     footer_company_team: 'Our Team',
     footer_company_contact: 'Contact',
-    footer_company_blog: 'Blog',
+    footer_company_blog: 'Gallery',
     footer_support_title: 'Support',
     footer_support_faq: 'FAQ',
     footer_support_booking: 'Booking',

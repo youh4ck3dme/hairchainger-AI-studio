@@ -26,7 +26,7 @@ const VirtualTryOn: React.FC<VirtualTryOnProps> = ({ onNavigate }) => {
     const { ref, isVisible } = useScrollAnimation<HTMLElement>();
     const { addNotification } = useNotification();
     const { isAuthenticated } = useAuth();
-    const { saveLook } = useSavedLooks();
+    const { savedLooks, saveLook, removeLook } = useSavedLooks();
     const { userImageForTryOn, setUserImageForTryOn, userImageMimeType, setUserImageMimeType, stylePromptForTryOn, setStylePromptForTryOn } = useChat();
 
     const [vtoMode, setVtoMode] = useState<VtoMode>('aiEdit');
@@ -194,6 +194,38 @@ const VirtualTryOn: React.FC<VirtualTryOnProps> = ({ onNavigate }) => {
                             {isAuthenticated && generatedImage && <button onClick={handleSaveLook} className="vto-action-btn" disabled={isLoading}><Icon id="heart" className="w-5 h-5"/>{t('vto_button_saveLook')}</button>}
                             <button onClick={handleRemoveImage} className="vto-action-btn" disabled={isLoading}><Icon id="trash-2" className="w-5 h-5"/>{t('vto_button_removePhoto')}</button>
                         </div>
+
+                        {isAuthenticated && savedLooks.length > 0 && (
+                            <div className="md:col-span-2 mt-8 animate-fade-in-up">
+                                <h4 className="text-xl font-bold text-white mb-4 text-center">{t('vto_my_looks_title')}</h4>
+                                <div 
+                                    className="saved-looks-grid pr-2" 
+                                    style={{gridTemplateColumns: 'repeat(auto-fill, minmax(100px, 1fr))', maxHeight: '260px', overflowY: 'auto' }}
+                                >
+                                    {savedLooks.map((look, index) => (
+                                        <div key={index} className="saved-look-card group">
+                                            <img src={look} alt={`${t('profile_looks_savedLook')} ${index + 1}`} loading="lazy" />
+                                            <div className="saved-look-overlay !bg-black/60 flex items-center justify-center gap-4">
+                                                <button 
+                                                    onClick={() => setGeneratedImage(look)} 
+                                                    className="text-white hover:text-[var(--color-accent)] transition-colors p-2 bg-black/40 rounded-full backdrop-blur-sm" 
+                                                    aria-label={t('vto_view_look')}
+                                                >
+                                                    <Icon id="eye" className="w-6 h-6" />
+                                                </button>
+                                                <button 
+                                                    onClick={() => removeLook(look)} 
+                                                    className="text-white hover:text-red-500 transition-colors p-2 bg-black/40 rounded-full backdrop-blur-sm" 
+                                                    aria-label={t('profile_looks_remove')}
+                                                >
+                                                    <Icon id="trash-2" className="w-6 h-6" />
+                                                </button>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
                     </div>
                     <VtoControlPanel onGenerate={handleGenerate} isLoading={isLoading} sourceImageExists={!!sourceImage} />
                 </div>

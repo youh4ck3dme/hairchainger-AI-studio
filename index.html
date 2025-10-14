@@ -1,3 +1,13 @@
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.24.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
+  }
+}
+</script>
 <!DOCTYPE html>
 <html lang="sk" class="dark">
   <head>
@@ -5,28 +15,28 @@
     <link rel="icon" type="image/webp" href="/assets/logo.webp" />
     <link rel="preload" href="/assets/logo.webp" as="image">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Papi Hair Design | Luxusné Kaderníctvo Košice</title>
+    <title>Papi Hair Design® | Luxusné Kaderníctvo Košice</title>
 
     <!-- PWA & SEO Meta Tags -->
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#000000">
 
     <!-- Primary Meta Tags -->
-    <meta name="description" content="Objavte Papi Hair Design v Košiciach. Prémiové strihy, farbenie, AI virtuálne vyskúšanie účesu, e-shop s exkluzívnymi produktmi a VIP klub.">
-    <meta name="keywords" content="kaderníctvo Košice, pánsky strih, dámsky strih, farbenie vlasov, Papi Hair Design, virtuálny účes, AI kaderník, luxusný salón">
+    <meta name="description" content="Objavte Papi Hair Design® v Košiciach. Prémiové strihy, farbenie, AI virtuálne vyskúšanie účesu, e-shop s exkluzívnymi produktmi a VIP klub.">
+    <meta name="keywords" content="kaderníctvo Košice, pánsky strih, dámsky strih, farbenie vlasov, Papi Hair Design®, virtuálny účes, AI kaderník, luxusný salón">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://papi-hair-design.sk/">
-    <meta property="og:title" content="Papi Hair Design | Luxusné Kaderníctvo Košice">
-    <meta property="og:description" content="Objavte Papi Hair Design v Košiciach. Prémiové strihy, farbenie, AI virtuálne vyskúšanie účesu, e-shop s exkluzívnymi produktmi a VIP klub.">
+    <meta property="og:title" content="Papi Hair Design® | Luxusné Kaderníctvo Košice">
+    <meta property="og:description" content="Objavte Papi Hair Design® v Košiciach. Prémiové strihy, farbenie, AI virtuálne vyskúšanie účesu, e-shop s exkluzívnymi produktmi a VIP klub.">
     <meta property="og:image" content="https://papi-hair-design.sk/assets/og-image.jpg">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://papi-hair-design.sk/">
-    <meta property="twitter:title" content="Papi Hair Design | Luxusné Kaderníctvo Košice">
-    <meta property="twitter:description" content="Objavte Papi Hair Design v Košiciach. Prémiové strihy, farbenie, AI virtuálne vyskúšanie účesu, e-shop s exkluzívnymi produktmi a VIP klub.">
+    <meta property="twitter:title" content="Papi Hair Design® | Luxusné Kaderníctvo Košice">
+    <meta property="twitter:description" content="Objavte Papi Hair Design® v Košiciach. Prémiové strihy, farbenie, AI virtuálne vyskúšanie účesu, e-shop s exkluzívnymi produktmi a VIP klub.">
     <meta property="twitter:image" content="https://papi-hair-design.sk/assets/og-image.jpg">
     
     <script src="https://cdn.tailwindcss.com"></script>
@@ -176,6 +186,28 @@
         border-bottom: 1px solid var(--color-border-primary);
         padding-bottom: 1rem;
         margin-bottom: 2rem;
+      }
+
+      .liquid-gold-text {
+        color: transparent;
+        background-image: linear-gradient(
+          100deg, 
+          #e0e0e0 10%,
+          var(--color-accent) 40%,
+          #b87333 50%,
+          var(--color-accent) 60%,
+          #e0e0e0 90%
+        );
+        background-size: 300% auto;
+        -webkit-background-clip: text;
+        background-clip: text;
+        animation: liquid-sheen 6s linear infinite;
+      }
+
+      @keyframes liquid-sheen {
+        to {
+          background-position: -300% center;
+        }
       }
 
       /* Golden Sheen effect for Hero Title */
@@ -498,192 +530,172 @@
       .lang-switcher {
         display: flex;
         align-items: center;
-        background-color: var(--color-input-bg);
-        border: 1px solid var(--color-border-primary);
+        background-color: var(--color-card-bg);
+        border: 1px solid var(--color-card-border);
         border-radius: 9999px;
         padding: 2px;
       }
       .lang-switcher-btn {
         padding: 0.25rem 0.75rem;
+        border: none;
+        background-color: transparent;
+        color: var(--color-text-secondary);
         border-radius: 9999px;
         font-weight: 600;
         font-size: 0.875rem;
-        transition: color 0.2s, background-color 0.2s;
-        border: none;
         cursor: pointer;
+        transition: background-color 0.2s ease, color 0.2s ease;
       }
       .lang-switcher-btn.active {
         background-color: var(--color-accent);
         color: var(--color-accent-text);
       }
-      .lang-switcher-btn:not(.active) {
-        background-color: transparent;
-        color: var(--color-text-tertiary);
-      }
-      
       .cart-badge {
-          position: absolute;
-          top: -4px;
-          right: -8px;
-          background-color: var(--color-accent);
-          color: var(--color-accent-text);
-          border-radius: 9999px;
-          font-size: 0.7rem;
-          font-weight: bold;
-          width: 1.1rem;
-          height: 1.1rem;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-      }
-      
-      /* Card Component Styles */
-        .card-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            perspective: 1000px;
-        }
-        .card {
-            position: relative;
-            background: var(--color-card-bg);
-            border: 1px solid var(--color-card-border);
-            border-radius: 0.75rem;
-            padding: 2rem;
-            backdrop-filter: blur(var(--backdrop-blur-amount));
-            transition: transform 0.3s ease-out, box-shadow 0.3s ease-out;
-            transform-style: preserve-3d;
-            will-change: transform;
-            transform: rotateX(var(--rotate-x, 0deg)) rotateY(var(--rotate-y, 0deg));
-        }
-
-        .card::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: inherit;
-            background: radial-gradient(circle at var(--glow-x, 50%) var(--glow-y, 50%), rgba(255, 255, 255, 0.1), transparent 40%);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            pointer-events: none;
-        }
-        .card:hover::after {
-            opacity: 1;
-        }
-       
-        .card-content {
-            position: relative;
-            z-index: 1;
-            display: flex;
-            align-items: center;
-            gap: 1.5rem;
-        }
-        .card-icon {
-            flex-shrink: 0;
-            color: var(--color-accent);
-            width: 3rem;
-            height: 3rem;
-            transform: translateZ(50px);
-            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.5));
-        }
-        .card-text-content {
-             transform: translateZ(20px);
-        }
-        .card-title {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--color-text-primary);
-        }
-        .card-subtitle {
-            font-size: 1rem;
-            color: var(--color-text-secondary);
-        }
-        .card-canvas {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
-            border-radius: inherit;
-            pointer-events: none;
-        }
-      
-      .ig-grid {
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-          gap: 1.5rem;
-      }
-      .ig-post-wrapper {
-          overflow: hidden;
-          border-radius: 0.5rem;
-          box-shadow: var(--color-shadow-md);
+        position: absolute;
+        top: -4px;
+        right: -8px;
+        background-color: red;
+        color: white;
+        border-radius: 50%;
+        width: 18px;
+        height: 18px;
+        font-size: 11px;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid black;
       }
 
+      /* Content Pane */
       .content-pane {
-        background: var(--color-card-bg);
+        background-color: var(--color-card-bg);
         border: 1px solid var(--color-card-border);
-        border-radius: 1rem;
+        border-radius: 0.75rem;
         padding: 2rem;
-        backdrop-filter: blur(var(--backdrop-blur-amount));
+        backdrop-filter: var(--backdrop-blur-amount);
         box-shadow: var(--color-shadow-lg);
       }
 
+      /* Form elements */
       .form-input {
-          width: 100%;
-          background-color: var(--color-input-bg);
-          border: 1px solid var(--color-input-border);
-          color: var(--color-text-primary);
-          padding: 0.75rem 1rem;
-          border-radius: 9999px;
-          transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        width: 100%;
+        padding: 0.75rem 1rem;
+        background-color: var(--color-input-bg);
+        border: 1px solid var(--color-input-border);
+        border-radius: 9999px;
+        color: var(--color-text-primary);
+        transition: border-color 0.2s, box-shadow 0.2s;
       }
       .form-input:focus {
-          outline: none;
-          border-color: var(--color-accent);
-          box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.3);
+        outline: none;
+        border-color: var(--color-accent);
+        box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.3);
       }
-      .form-input::placeholder {
-          color: var(--color-text-tertiary);
-      }
-
       .form-step-title {
-          font-size: 1.5rem;
-          font-family: inherit;
+          font-size: 1.25rem;
           font-weight: 700;
           color: var(--color-text-primary);
           margin-bottom: 1rem;
       }
 
-      .booking-option-btn {
-          padding: 1rem;
-          border-radius: 0.5rem;
-          border: 2px solid var(--color-border-primary);
-          transition: all 0.2s ease;
-          font-size: 1.125rem;
-          font-weight: 600;
+      /* Skeleton loading */
+      .skeleton-shimmer {
+        position: relative;
+        overflow: hidden;
+        background-color: rgba(255, 255, 255, 0.05);
       }
-      .booking-option-btn.active, .booking-option-btn:hover {
-          background-color: var(--color-accent);
-          color: var(--color-accent-text);
-          border-color: var(--color-accent);
-          transform: scale(1.02);
+      .skeleton-shimmer::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -150%;
+        width: 150%;
+        height: 100%;
+        background-image: linear-gradient(90deg, rgba(255,255,255,0) 0, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0) 100%);
+        animation: shimmer 1.5s infinite;
+      }
+      @keyframes shimmer {
+        from { left: -150%; }
+        to { left: 150%; }
       }
 
-      .team-member-card {
+      /* Cart Panel */
+      .cart-overlay {
+        position: fixed;
+        inset: 0;
+        background-color: rgba(0,0,0,0.6);
+        z-index: 100;
+        transition: opacity 0.3s ease-in-out, visibility 0.3s;
+      }
+      .cart-panel {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        max-width: 400px;
+        background-color: #0a0a0a;
+        z-index: 101;
+        border-left: 1px solid var(--color-border-primary);
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.3s ease-in-out;
+      }
+
+      /* What We Do Cards */
+      .card-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+      .card {
+        position: relative;
+        padding: 2rem;
         background: var(--color-card-bg);
         border: 1px solid var(--color-card-border);
         border-radius: 0.75rem;
+        backdrop-filter: var(--backdrop-blur-amount);
+        transition: transform 0.1s linear, box-shadow 0.3s ease;
+        transform-style: preserve-3d;
+        will-change: transform;
+        transform: perspective(1000px) rotateX(var(--rotate-x, 0)) rotateY(var(--rotate-y, 0));
+      }
+      .card:hover {
+        box-shadow: 0 0 30px rgba(212, 175, 55, 0.2);
+      }
+      .card-content {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+      }
+      .card-icon {
+        width: 4rem; height: 4rem;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: radial-gradient(circle, var(--color-accent) 0%, transparent 70%);
+        color: white;
+      }
+      .card-icon svg { width: 2rem; height: 2rem; }
+      .card-title { font-size: 1.5rem; font-weight: 700; color: var(--color-text-primary); }
+      .card-subtitle { font-size: 1rem; color: var(--color-text-secondary); }
+
+      /* Team Cards */
+      .team-member-card {
+        background-color: var(--color-card-bg);
+        border: 1px solid var(--color-card-border);
+        border-radius: 0.75rem;
         overflow: hidden;
-        backdrop-filter: blur(var(--backdrop-blur-amount));
-        box-shadow: var(--color-shadow-lg);
         transition: transform 0.3s ease, box-shadow 0.3s ease;
       }
       .team-member-card:hover {
-        transform: translateY(-8px);
-        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        transform: translateY(-5px);
+        box-shadow: var(--color-shadow-lg);
       }
       .team-member-image-wrapper {
-        aspect-ratio: 1 / 1;
+        aspect-ratio: 4 / 5;
         overflow: hidden;
       }
       .team-member-image {
@@ -698,61 +710,69 @@
       .team-member-content {
         padding: 1.5rem;
       }
-
+      
+      /* Product Card */
       .product-card {
-        display: flex;
-        flex-direction: column;
-        background: var(--color-card-bg);
-        border: 1px solid var(--color-card-border);
-        border-radius: 0.75rem;
-        overflow: hidden;
-        backdrop-filter: blur(var(--backdrop-blur-amount));
-        box-shadow: var(--color-shadow-lg);
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
+          background-color: var(--color-card-bg);
+          border: 1px solid var(--color-card-border);
+          border-radius: 0.75rem;
+          overflow: hidden;
+          display: flex;
+          flex-direction: column;
+          transition: transform 0.3s ease, box-shadow 0.3s ease;
       }
       .product-card:hover {
-        transform: translateY(-8px);
-        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+          transform: translateY(-5px);
+          box-shadow: 0 0 25px rgba(212, 175, 55, 0.2);
       }
       .product-image-wrapper {
-        aspect-ratio: 1 / 1;
-        overflow: hidden;
-        background-color: #fff; /* Ensure transparent PNGs have a background */
+          aspect-ratio: 1 / 1;
+          overflow: hidden;
+          background-color: white;
       }
       .product-image {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        transition: transform 0.3s ease;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          transition: transform 0.3s ease;
       }
       .product-card:hover .product-image {
-        transform: scale(1.05);
+          transform: scale(1.05);
       }
       .add-to-cart-button {
-        background-color: var(--color-accent);
-        color: var(--color-accent-text);
-        padding: 0.5rem 1.25rem;
-        border-radius: 9999px;
-        font-weight: 600;
-        transition: transform 0.2s ease, background-color 0.2s ease;
-        opacity: 0;
-        transform: scale(0.9);
+          padding: 0.5rem 1rem;
+          background-color: transparent;
+          border: 1px solid var(--color-accent);
+          color: var(--color-accent);
+          border-radius: 9999px;
+          font-weight: 600;
+          transition: background-color 0.2s, color 0.2s;
       }
-      .product-card:hover .add-to-cart-button {
-          opacity: 1;
-          transform: scale(1);
-      }
-
-      .skeleton-shimmer {
-        background: linear-gradient(-90deg, #1f2937 0%, #374151 50%, #1f2937 100%);
-        background-size: 400% 400%;
-        animation: pulse 2s infinite ease-in-out;
-      }
-      @keyframes pulse {
-        0% { background-position: 0% 0%; }
-        100% { background-position: -135% 0%; }
+      .add-to-cart-button:hover {
+          background-color: var(--color-accent);
+          color: var(--color-accent-text);
       }
 
+      /* Booking */
+      .booking-option-btn {
+        padding: 1rem;
+        border: 2px solid var(--color-border-primary);
+        border-radius: 0.5rem;
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--color-text-primary);
+        transition: all 0.2s ease;
+      }
+      .booking-option-btn:hover {
+        border-color: var(--color-accent);
+      }
+      .booking-option-btn.active {
+        border-color: var(--color-accent);
+        background-color: rgba(212, 175, 55, 0.1);
+        box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+      }
+      
+      /* VIP Club */
       .vip-benefit {
         display: flex;
         align-items: center;
@@ -760,89 +780,71 @@
       }
       .vip-benefit-icon-wrapper {
         flex-shrink: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 4rem;
-        height: 4rem;
-        border-radius: 9999px;
+        width: 4rem; height: 4rem;
+        display: grid;
+        place-items: center;
         background-color: rgba(212, 175, 55, 0.1);
+        border: 1px solid var(--color-accent);
+        border-radius: 50%;
         color: var(--color-accent);
       }
-      .vip-benefit-title {
-        font-size: 1.25rem;
-        font-weight: 700;
-        color: var(--color-text-primary);
-      }
-      .vip-benefit-description {
-        color: var(--color-text-secondary);
-      }
-
+      .vip-benefit-title { font-weight: 700; font-size: 1.25rem; color: var(--color-text-primary); }
+      .vip-benefit-description { color: var(--color-text-secondary); }
       .vip-form {
         background: var(--color-card-bg);
         border: 1px solid var(--color-card-border);
-        border-radius: 1rem;
-        padding: 2rem;
-        backdrop-filter: blur(var(--backdrop-blur-amount));
-        box-shadow: var(--color-shadow-lg);
+        border-radius: 0.75rem;
+        padding: 2.5rem;
+        backdrop-filter: var(--backdrop-blur-amount);
       }
       .vip-form-input {
         width: 100%;
-        text-align: center;
-        background-color: var(--color-input-bg);
+        background: var(--color-input-bg);
         border: 1px solid var(--color-input-border);
         color: var(--color-text-primary);
         padding: 1rem;
-        border-radius: 9999px;
+        border-radius: 0.5rem;
+        font-size: 1rem;
         margin-bottom: 1.5rem;
-        font-size: 1.125rem;
-      }
-      .vip-form-input:focus {
-          outline: none;
-          border-color: var(--color-accent);
-          box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.3);
       }
       .vip-form-button {
-        display: flex;
-        align-items: center;
-        justify-content: center;
         width: 100%;
+        padding: 1rem;
         background-color: var(--color-accent);
         color: var(--color-accent-text);
-        padding: 1rem;
-        border-radius: 9999px;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        transition: transform 0.2s ease, background-color 0.2s ease;
+        font-weight: 700;
+        font-size: 1.125rem;
+        border: none;
+        border-radius: 0.5rem;
+        cursor: pointer;
+        transition: background-color 0.2s;
+        display: flex;
+        justify-content: center;
+        align-items: center;
       }
       .vip-form-button:hover {
         background-color: var(--color-accent-dark);
-        transform: translateY(-2px);
       }
       
-      .cart-overlay {
-        position: fixed;
-        inset: 0;
-        background-color: rgba(0, 0, 0, 0.6);
-        z-index: 60;
-        transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+      /* Instagram */
+      .ig-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1rem;
       }
-      .cart-panel {
-        position: fixed;
-        top: 0;
-        right: 0;
-        bottom: 0;
-        width: 100%;
-        max-width: 400px;
-        background-color: #0a0a0a;
-        z-index: 70;
-        display: flex;
-        flex-direction: column;
-        box-shadow: -10px 0 30px rgba(0, 0, 0, 0.3);
-        transition: transform 0.3s ease-in-out;
+      .ig-post-wrapper {
+        border-radius: 0.75rem;
+        overflow: hidden;
+        min-height: 400px;
       }
-      
+      .instagram-media {
+        min-width: 326px !important;
+        width: 100% !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+      }
+
+      /* Profile */
       .profile-tabs {
         display: flex;
         overflow-x: auto;
@@ -852,26 +854,28 @@
       .profile-tab {
         padding: 1rem 1.5rem;
         font-weight: 600;
+        color: var(--color-text-secondary);
+        border: none;
+        background: none;
+        cursor: pointer;
+        transition: color 0.2s;
+        position: relative;
         white-space: nowrap;
-        color: var(--color-text-tertiary);
-        border-bottom: 2px solid transparent;
-        transition: color 0.2s, border-color 0.2s;
       }
-      .profile-tab:hover {
-        color: var(--color-text-primary);
+      .profile-tab:hover { color: var(--color-text-primary); }
+      .profile-tab.active { color: var(--color-accent); }
+      .profile-tab.active::after {
+        content: '';
+        position: absolute;
+        bottom: -1px; left: 0;
+        width: 100%; height: 2px;
+        background-color: var(--color-accent);
       }
-      .profile-tab.active {
-        color: var(--color-accent);
-        border-color: var(--color-accent);
-      }
-
       .history-item, .notification-item {
         border: 1px solid var(--color-border-primary);
         border-radius: 0.5rem;
         padding: 1.5rem;
-        background-color: rgba(255, 255, 255, 0.02);
       }
-
       .saved-looks-grid {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
@@ -883,411 +887,321 @@
         border-radius: 0.5rem;
         overflow: hidden;
       }
-      .saved-look-card img {
-        width: 100%; height: 100%; object-fit: cover;
-      }
+      .saved-look-card img { width: 100%; height: 100%; object-fit: cover; }
       .saved-look-overlay {
-        position: absolute;
-        inset: 0;
+        position: absolute; inset: 0;
+        background: rgba(0,0,0,0);
         display: flex;
         align-items: center;
         justify-content: center;
-        background-color: rgba(0, 0, 0, 0.7);
         opacity: 0;
-        transition: opacity 0.2s ease;
+        transition: all 0.3s ease;
       }
       .saved-look-card:hover .saved-look-overlay {
+        background: rgba(0,0,0,0.6);
         opacity: 1;
       }
       
+      /* Chat Assistant */
       .chat-bubble {
         position: fixed;
-        bottom: 2rem;
-        right: 2rem;
-        z-index: 50;
+        bottom: calc(env(safe-area-inset-bottom, 0) + 1.5rem);
+        right: 1.5rem;
+        width: 4rem; height: 4rem;
+        border-radius: 50%;
         background-color: var(--color-accent);
-        color: var(--color-accent-text);
-        width: 4rem;
-        height: 4rem;
-        border-radius: 9999px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        color: black;
+        display: grid;
+        place-items: center;
         box-shadow: var(--color-shadow-lg);
+        border: none;
+        cursor: pointer;
+        z-index: 100;
         transition: transform 0.2s ease;
       }
-      .chat-bubble:hover {
-        transform: scale(1.1);
-      }
+      .chat-bubble:hover { transform: scale(1.1); }
       .chat-window {
         position: fixed;
-        bottom: 7rem;
-        right: 2rem;
-        width: 90%;
+        bottom: calc(env(safe-area-inset-bottom, 0) + 6.5rem);
+        right: 1.5rem;
+        width: calc(100% - 3rem);
         max-width: 400px;
         height: 70vh;
         max-height: 600px;
-        background-color: #0a0a0a;
+        background: #0a0a0a;
         border: 1px solid var(--color-border-primary);
-        border-radius: 1rem;
+        border-radius: 0.75rem;
         box-shadow: var(--color-shadow-lg);
-        z-index: 50;
         display: flex;
         flex-direction: column;
+        z-index: 100;
         overflow: hidden;
+        transform-origin: bottom right;
         animation: fade-in-up 0.3s ease-out;
       }
-      .chat-messages {
-        flex-grow: 1;
-        overflow-y: auto;
-        padding: 1rem;
-        display: flex;
-        flex-direction: column;
-        gap: 1rem;
-      }
-      .chat-message {
-        display: flex;
-        max-width: 80%;
-      }
+      .chat-messages { flex-grow: 1; overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: 0.75rem; }
+      .chat-message { display: flex; max-width: 80%; }
       .chat-message.user { align-self: flex-end; }
       .chat-message.ai { align-self: flex-start; }
-      .chat-message .bubble {
-        padding: 0.75rem 1rem;
-        border-radius: 1.25rem;
-        line-height: 1.5;
-      }
-      .chat-message.user .bubble {
-        background-color: var(--color-accent);
-        color: var(--color-accent-text);
-        border-bottom-right-radius: 0.25rem;
-      }
-       .chat-message.ai .bubble {
-        background-color: #27272a; /* gray-800 */
-        color: var(--color-text-secondary);
-        border-bottom-left-radius: 0.25rem;
-      }
-      .chat-message-actions {
-        margin-top: 0.75rem;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-      }
-      .chat-message-action-btn {
-        background-color: rgba(255, 255, 255, 0.1);
-        border: 1px solid var(--color-border-primary);
-        color: var(--color-text-primary);
-        padding: 0.5rem 1rem;
-        border-radius: 9999px;
-        font-size: 0.875rem;
-        font-weight: 500;
-        transition: background-color 0.2s ease;
-      }
-      .chat-message-action-btn:hover {
-        background-color: rgba(255, 255, 255, 0.2);
-      }
-
-      .chat-input-area {
-        border-top: 1px solid var(--color-border-primary);
-        padding: 0.5rem;
-        background-color: #000;
-      }
-      .chat-input-wrapper {
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        background-color: var(--color-input-bg);
-        border-radius: 9999px;
-        padding: 0.25rem;
-        border: 1px solid var(--color-input-border);
-      }
-      .chat-input {
-        flex-grow: 1;
-        background: transparent;
-        border: none;
-        outline: none;
-        color: var(--color-text-primary);
-        padding: 0.5rem;
-      }
-      .chat-input-btn {
-        padding: 0.5rem;
-        color: var(--color-text-tertiary);
-      }
-      .chat-input-btn:not(:disabled):hover {
-        color: var(--color-accent);
-      }
-      .chat-drop-overlay {
-        position: absolute;
-        inset: 0;
-        background: rgba(0,0,0,0.8);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        z-index: 10;
-      }
-      .chat-drop-indicator {
-        border: 2px dashed var(--color-accent);
-        padding: 2rem;
-        border-radius: 1rem;
-        text-align: center;
-      }
+      .chat-message .bubble { padding: 0.75rem 1rem; border-radius: 1.25rem; }
+      .chat-message.user .bubble { background-color: var(--color-accent); color: var(--color-accent-text); border-bottom-right-radius: 0.25rem; }
+      .chat-message.ai .bubble { background-color: #27272a; color: var(--color-text-secondary); border-bottom-left-radius: 0.25rem; }
+      .chat-message-actions { margin-top: 0.75rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+      .chat-message-action-btn { background: rgba(255,255,255,0.1); border: 1px solid var(--color-border-primary); color: white; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.875rem; cursor: pointer; }
+      .chat-input-area { border-top: 1px solid var(--color-border-primary); }
+      .chat-input-wrapper { display: flex; padding: 0.5rem; gap: 0.5rem; }
+      .chat-input { flex-grow: 1; background: transparent; border: none; color: white; padding: 0.5rem; }
+      .chat-input:focus { outline: none; }
+      .chat-input-btn { flex-shrink: 0; background: none; border: none; color: var(--color-text-secondary); cursor: pointer; }
+      .chat-drop-overlay { position: absolute; inset: 0; background-color: rgba(0,0,0,0.8); z-index: 5; display: grid; place-items: center; }
+      .chat-drop-indicator { text-align: center; border: 2px dashed var(--color-accent); padding: 2rem; border-radius: 1rem; }
       
+      /* Virtual Try On */
       .vto-container-redesigned {
         background: var(--color-card-bg);
         border: 1px solid var(--color-card-border);
-        border-radius: 1rem;
-        backdrop-filter: blur(var(--backdrop-blur-amount));
-        box-shadow: var(--color-shadow-lg);
-        display: flex;
-        flex-direction: column;
-        overflow: hidden;
+        border-radius: 0.75rem;
+        padding: 1rem;
+        backdrop-filter: var(--backdrop-blur-amount);
       }
       .vto-mode-switcher {
         display: flex;
-        border-bottom: 1px solid var(--color-border-primary);
+        justify-content: center;
+        margin-bottom: 1.5rem;
+        background: var(--color-input-bg);
+        border-radius: 9999px;
+        padding: 4px;
       }
       .vto-mode-btn {
         flex: 1;
-        padding: 1rem;
+        padding: 0.5rem 1rem;
+        border: none;
+        border-radius: 9999px;
+        background: transparent;
+        color: var(--color-text-secondary);
         font-weight: 600;
-        color: var(--color-text-tertiary);
-        transition: color 0.2s, background-color 0.2s;
-        border-bottom: 2px solid transparent;
+        cursor: pointer;
+        transition: all 0.2s;
       }
       .vto-mode-btn.active {
-        color: var(--color-accent);
-        border-color: var(--color-accent);
+        background: var(--color-accent);
+        color: var(--color-accent-text);
       }
-      .vto-mode-btn:hover:not(.active) {
-        color: var(--color-text-primary);
+      .vto-upload-placeholder {
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        cursor: pointer; text-align: center; padding: 2rem;
+        transition: all 0.2s;
       }
-      
       .vto-wrapper {
         display: grid;
         grid-template-columns: 1fr;
         gap: 1.5rem;
-        padding: 1.5rem;
       }
       @media (min-width: 1024px) {
         .vto-wrapper { grid-template-columns: 1fr 320px; }
       }
       .vto-main-panel {
         display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 1.5rem;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      @media (min-width: 768px) {
+        .vto-main-panel { grid-template-columns: 1fr 1fr; }
       }
       .vto-controls-panel {
-        background-color: rgba(0,0,0,0.2);
-        border-radius: 0.75rem;
+        background: var(--color-input-bg);
+        border-radius: 0.5rem;
         padding: 1rem;
-        max-height: 80vh;
-        overflow-y: auto;
       }
-      .vto-image-container {
-        display: flex;
-        flex-direction: column;
-        gap: 0.5rem;
-      }
-      .vto-image-header {
-        text-align: center;
-        font-weight: 600;
-        color: var(--color-text-secondary);
-      }
+      .vto-image-container { text-align: center; }
+      .vto-image-header { font-weight: 700; color: white; margin-bottom: 0.5rem; }
       .vto-image-box {
         aspect-ratio: 4 / 5;
-        background-color: var(--color-input-bg);
         border-radius: 0.5rem;
+        background: var(--color-input-bg);
         display: flex;
         align-items: center;
         justify-content: center;
+        position: relative;
         overflow: hidden;
-        border: 1px solid var(--color-border-primary);
       }
       .vto-image-box img { width: 100%; height: 100%; object-fit: cover; }
-      .vto-loader { position: relative; }
+      .vto-loader {
+        position: absolute; inset: 0;
+        background: rgba(0,0,0,0.7);
+        display: grid; place-items: center;
+      }
       .spinner {
-        border: 4px solid rgba(255, 255, 255, 0.2);
-        border-left-color: var(--color-accent);
+        width: 48px; height: 48px;
+        border: 4px solid #444;
+        border-top-color: var(--color-accent);
         border-radius: 50%;
-        width: 50px;
-        height: 50px;
         animation: spin 1s linear infinite;
       }
       @keyframes spin { to { transform: rotate(360deg); } }
-      .vto-image-box.loading {
-        animation: pulse-bg 2s infinite ease-in-out;
-      }
-      @keyframes pulse-bg {
-        0%, 100% {
-          background-color: var(--color-input-bg);
-        }
-        50% { background-color: #2a2a33; } /* A slightly lighter, more visible shade */
-      }
-
-      .vto-upload-placeholder {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        padding: 2rem;
-        cursor: pointer;
-        transition: background-color 0.2s ease, border-color 0.2s ease;
-      }
       .vto-actions {
         display: flex;
+        flex-wrap: wrap;
         justify-content: center;
-        gap: 1rem;
-        margin-top: 1rem;
+        gap: 0.75rem;
+        grid-column: 1 / -1;
       }
       .vto-action-btn {
+        padding: 0.5rem 1rem;
+        background: var(--color-input-bg);
+        border: 1px solid var(--color-input-border);
+        color: white;
+        border-radius: 9999px;
+        cursor: pointer;
         display: inline-flex;
         align-items: center;
         gap: 0.5rem;
-        padding: 0.5rem 1rem;
-        border: 1px solid var(--color-border-primary);
-        border-radius: 9999px;
-        background-color: var(--color-input-bg);
-        color: var(--color-text-secondary);
-        font-weight: 500;
-        transition: all 0.2s ease;
+        transition: all 0.2s;
       }
-      .vto-action-btn:hover:not(:disabled) {
-        background-color: var(--color-accent);
-        color: var(--color-accent-text);
-        border-color: var(--color-accent);
-      }
-      .vto-action-btn:disabled {
-        opacity: 0.5;
-        cursor: not-allowed;
-      }
+      .vto-action-btn:hover { background: #333; }
       .vto-grid {
         display: grid;
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
         gap: 0.5rem;
-      }
-      .vto-grid-item-sos {
-        background-color: var(--color-input-bg);
-        padding: 1rem;
-        border-radius: 0.5rem;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 0.5rem;
-        color: var(--color-text-secondary);
-        text-align: center;
-        transition: all 0.2s ease;
-      }
-      .vto-grid-item-sos:hover:not(:disabled) {
-        background-color: var(--color-accent);
-        color: var(--color-accent-text);
       }
       .vto-grid-item--animated {
         position: relative;
-        padding: 1rem;
-        aspect-ratio: 16/9;
-        border-radius: 0.5rem;
+        aspect-ratio: 4 / 5;
+        border-radius: 0.375rem;
         overflow: hidden;
-        display: flex;
-        align-items: flex-end;
-        color: white;
-        text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+        border: 1px solid transparent;
+        transition: border-color 0.2s;
       }
+      .vto-grid-item--animated:hover, .vto-grid-item--animated:focus { border-color: var(--color-accent); }
       .vto-animated-bg {
-        position: absolute;
-        inset: 0;
+        position: absolute; inset: 0;
         background-size: cover;
         background-position: center;
-        transition: transform 0.3s ease;
+        transition: transform 0.3s;
       }
-      .vto-grid-item--animated:hover:not(:disabled) .vto-animated-bg {
-        transform: scale(1.05);
-      }
+      .vto-grid-item--animated:hover .vto-animated-bg { transform: scale(1.1); }
       .vto-animated-content {
-        position: relative;
-        z-index: 1;
+        position: absolute; inset: 0;
         display: flex;
+        flex-direction: column;
         align-items: center;
-        gap: 0.5rem;
-        font-weight: 600;
-        width: 100%;
-        background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+        justify-content: flex-end;
         padding: 0.5rem;
-        margin: -1rem;
+        text-align: center;
+        background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 70%);
+        color: white;
+        font-weight: 600;
+        font-size: 0.875rem;
+      }
+      .vto-grid-item-sos {
+        aspect-ratio: 1 / 1;
+        background: var(--color-input-bg);
+        border-radius: 0.5rem;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 0.5rem;
+        text-align: center;
+        font-weight: 600;
+        color: white;
+        border: 1px solid var(--color-input-border);
       }
       .vto-input {
-        width: 100%;
-        background-color: var(--color-input-bg);
+        flex-grow: 1;
+        background: var(--color-card-bg);
         border: 1px solid var(--color-input-border);
-        color: var(--color-text-primary);
+        color: white;
         padding: 0.5rem 1rem;
         border-radius: 9999px;
       }
-      
+      .ar-color-swatch {
+        width: 2.5rem; height: 2.5rem;
+        border-radius: 50%;
+        cursor: pointer;
+        border: 2px solid transparent;
+        transition: all 0.2s;
+      }
+      .ar-color-swatch.active { border-color: var(--color-accent); transform: scale(1.1); }
+
+      /* Accordion */
       .accordion-header {
+        width: 100%;
         display: flex;
         justify-content: space-between;
         align-items: center;
-        width: 100%;
-        padding: 1rem 0;
-        text-align: left;
-        font-weight: 600;
-        color: var(--color-text-primary);
+        padding: 0.75rem 0.5rem;
+        font-weight: 700;
+        font-size: 1.125rem;
+        color: white;
+        cursor: pointer;
       }
+      .accordion-header svg { transition: transform 0.3s ease; }
+      .accordion-header[aria-expanded="true"] svg { transform: rotate(180deg); }
       .accordion-content {
         overflow: hidden;
         transition: max-height 0.3s ease-out;
       }
       .accordion-content-inner {
-        padding-bottom: 1rem;
+        padding: 0 0.5rem 1rem;
       }
       
-      /* AR Try-On Color Swatch */
-      .ar-color-swatch {
-        width: 2.5rem; /* 40px */
-        height: 2.5rem; /* 40px */
-        border-radius: 9999px;
-        border-width: 2px;
-        transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.2s ease-in-out;
-      }
-      .ar-color-swatch:hover {
-          transform: scale(1.1);
-      }
-      .ar-color-swatch.active {
-          border-color: var(--color-accent);
-          transform: scale(1.15);
-      }
-      .ar-color-swatch.inactive {
-          border-color: #4b5563; /* gray-600 */
-      }
+      /* Prose for blog posts */
+      .prose p { margin-bottom: 1.5em; }
+      .prose ul, .prose ol { margin-left: 1.5em; margin-bottom: 1.5em; }
+      .prose li { margin-bottom: 0.5em; }
 
+      /* NEW GALLERY STYLES */
+      .gallery-grid {
+        -moz-column-count: 3;
+        column-count: 3;
+        -moz-column-gap: 1rem;
+        column-gap: 1rem;
+      }
+      @media (max-width: 1024px) {
+        .gallery-grid {
+          -moz-column-count: 2;
+          column-count: 2;
+        }
+      }
+      @media (max-width: 640px) {
+        .gallery-grid {
+          -moz-column-count: 1;
+          column-count: 1;
+        }
+      }
+      .gallery-item {
+        margin-bottom: 1rem;
+        break-inside: avoid;
+        position: relative;
+        overflow: hidden;
+        border-radius: 0.75rem;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      }
+      .gallery-item img {
+        width: 100%;
+        height: auto;
+        display: block;
+        transition: transform 0.4s ease, filter 0.4s ease;
+      }
+      .gallery-item:hover img {
+        transform: scale(1.05);
+        filter: brightness(0.8);
+      }
+      .gallery-item::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 40%);
+        opacity: 0;
+        transition: opacity 0.4s ease;
+        pointer-events: none;
+      }
+      .gallery-item:hover::after {
+        opacity: 1;
+      }
     </style>
-  <script type="importmap">
-{
-  "imports": {
-    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.24.0",
-    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
-    "react/": "https://aistudiocdn.com/react@^19.2.0/",
-    "react": "https://aistudiocdn.com/react@^19.2.0"
-  }
-}
-</script>
-</head>
-  <body class="dark">
-    <noscript>You need to enable JavaScript to run this app.</noscript>
+  </head>
+  <body>
     <div id="root"></div>
     <script type="module" src="/index.tsx"></script>
     <script async src="https://www.instagram.com/embed.js"></script>
-    <script type="module">
-      import { initInstallBanner } from './install-banner.js';
-      
-      // Initialize the install banner after the main app has had a chance to load.
-      window.addEventListener('load', () => {
-        initInstallBanner({
-          onInstall: (outcome) => console.log('PWA install outcome:', outcome),
-          onShow: () => console.log('Install banner shown.'),
-          onDismiss: () => console.log('Install banner dismissed.'),
-        });
-      });
-    </script>
   </body>
 </html>
