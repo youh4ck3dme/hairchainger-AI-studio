@@ -196,7 +196,7 @@ const ARHairTryOn: React.FC = () => {
                         <h3 className="text-2xl font-bold text-white mb-2">{t('vto_ar_idle_title')}</h3>
                         <p className="text-gray-400 mb-6 max-w-sm">{t('vto_ar_idle_description')}</p>
                         <button onClick={startCamera} className="btn-primary">
-                            {t('vto_ar_start_camera_button')}
+                            <span>{t('vto_ar_start_camera_button')}</span>
                         </button>
                     </div>
                 );

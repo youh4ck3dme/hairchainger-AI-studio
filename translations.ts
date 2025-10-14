@@ -368,6 +368,7 @@ export const translations: { [lang: string]: TranslationKeys } = {
     profile_tab_purchases: 'Nákupy',
     profile_tab_vip: 'VIP Status',
     profile_tab_notifications: 'Notifikácie',
+    profile_tab_settings: 'Nastavenia',
     profile_history_stylist: 'Stylista',
     profile_looks_savedLook: 'Uložený vzhľad',
     profile_looks_remove: 'Odstrániť vzhľad',
@@ -384,6 +385,9 @@ export const translations: { [lang: string]: TranslationKeys } = {
     profile_notification_cta: 'Kliknite pre akciu',
     profile_no_notifications: 'Nemáte žiadne nové notifikácie.',
     profile_notification_dismiss: 'Zavrieť notifikáciu',
+    profile_settings_onboarding_title: 'Sprievodca Aplikáciou',
+    profile_settings_onboarding_desc: 'Zobrazte si úvodného sprievodcu, ktorý vám predstaví hlavné funkcie aplikácie.',
+    profile_settings_onboarding_cta: 'Spustiť Sprievodcu',
     
     // Chat Assistant
     chat_open: 'Otvoriť chat asistenta',
@@ -446,6 +450,17 @@ export const translations: { [lang: string]: TranslationKeys } = {
     admin_panel_api_note_title: 'Poznámka k API chybe (429)',
     admin_panel_api_note_text: 'Ak vidíte chybu `429 Quota Exceeded` pri používaní funkcií s umelou inteligenciou, znamená to, že bol prekročený limit bezplatných požiadaviek na API kľúč od Google Gemini. Pre plnú funkčnosť je potrebné skontrolovať nastavenia vášho Google Cloud projektu, aktivovať fakturáciu a prípadne navýšiť kvóty pre "Generative Language API".',
   
+    // Onboarding
+    onboarding_skip: 'Preskočiť',
+    onboarding_next: 'Ďalej',
+    onboarding_finish: 'Dokončiť',
+    onboarding_step1_title: 'Virtuálne Zrkadlo',
+    onboarding_step1_text: 'Nahrajte svoju fotku a experimentujte s novými účesmi a farbami pomocou našej umelej inteligencie.',
+    onboarding_step2_title: 'Exkluzívne Produkty',
+    onboarding_step2_text: 'Objavte náš e-shop s prémiovými produktmi, ktoré používame aj my v salóne, a doprajte si profesionálnu starostlivosť doma.',
+    onboarding_step3_title: 'VIP Klub',
+    onboarding_step3_text: 'Pridajte sa k nášmu vernostnému programu a získajte prístup k exkluzívnym zľavám, odmenám a špeciálnym akciám.',
+
     // SEO Meta Tags
     meta_description_default: 'Objavte Papi Hair Design v Košiciach. Prémiové strihy, farbenie, AI virtuálne vyskúšanie účesu, e-shop s exkluzívnymi produktmi a VIP klub.',
     meta_keywords_default: 'kaderníctvo Košice, pánsky strih, dámsky strih, farbenie vlasov, Papi Hair Design, virtuálny účes, AI kaderník, luxusný salón',
@@ -816,6 +831,7 @@ export const translations: { [lang: string]: TranslationKeys } = {
     profile_tab_purchases: 'Purchases',
     profile_tab_vip: 'VIP Status',
     profile_tab_notifications: 'Notifications',
+    profile_tab_settings: 'Settings',
     profile_history_stylist: 'Stylist',
     profile_looks_savedLook: 'Saved look',
     profile_looks_remove: 'Remove look',
@@ -832,6 +848,9 @@ export const translations: { [lang: string]: TranslationKeys } = {
     profile_notification_cta: 'Click for action',
     profile_no_notifications: 'You have no new notifications.',
     profile_notification_dismiss: 'Dismiss notification',
+    profile_settings_onboarding_title: 'Application Guide',
+    profile_settings_onboarding_desc: 'View the introductory guide that introduces the main features of the application.',
+    profile_settings_onboarding_cta: 'Start Guide',
     
     // Chat Assistant
     chat_open: 'Open chat assistant',
@@ -894,6 +913,17 @@ export const translations: { [lang: string]: TranslationKeys } = {
     admin_panel_api_note_title: 'Note on API Error (429)',
     admin_panel_api_note_text: 'If you see a `429 Quota Exceeded` error when using AI features, it means the free request limit on your Google Gemini API key has been exceeded. For full functionality, you need to check your Google Cloud project settings, enable billing, and possibly increase the quotas for the "Generative Language API".',
   
+    // Onboarding
+    onboarding_skip: 'Skip',
+    onboarding_next: 'Next',
+    onboarding_finish: 'Finish',
+    onboarding_step1_title: 'Virtual Mirror',
+    onboarding_step1_text: 'Upload your photo and experiment with new hairstyles and colors using our artificial intelligence.',
+    onboarding_step2_title: 'Exclusive Products',
+    onboarding_step2_text: 'Discover our e-shop with premium products that we also use in the salon, and treat yourself to professional care at home.',
+    onboarding_step3_title: 'VIP Club',
+    onboarding_step3_text: 'Join our loyalty program and get access to exclusive discounts, rewards, and special promotions.',
+
     // SEO Meta Tags
     meta_description_default: 'Discover Papi Hair Design in Košice. Premium cuts, coloring, AI virtual hair try-on, an e-shop with exclusive products, and a VIP club.',
     meta_keywords_default: 'hair salon Košice, men\'s cut, women\'s cut, hair coloring, Papi Hair Design, virtual hairstyle, AI hairdresser, luxury salon',

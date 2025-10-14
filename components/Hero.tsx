@@ -59,15 +59,15 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
                         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                             <button
                                 onClick={() => onNavigate({ view: 'booking' })}
-                                className="btn-primary text-base w-full sm:w-auto"
+                                className="btn-primary w-full sm:w-auto"
                             >
-                                {t('heroButton')}
+                                <span className="text-base">{t('heroButton')}</span>
                             </button>
                             <button
                                 onClick={() => onNavigate({ view: 'shop' })}
-                                className="btn-secondary text-base w-full sm:w-auto"
+                                className="btn-secondary w-full sm:w-auto"
                             >
-                                {t('heroButtonSecondary')}
+                                <span className="text-base">{t('heroButtonSecondary')}</span>
                             </button>
                         </div>
                     </div>

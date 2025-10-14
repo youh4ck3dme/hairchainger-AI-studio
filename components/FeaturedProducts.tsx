@@ -40,9 +40,9 @@ const FeaturedProducts: React.FC<FeaturedProductsProps> = ({ onNavigate }) => {
                 <div className="text-center mt-20">
                     <button
                         onClick={() => onNavigate({ view: 'shop' })}
-                        className="btn-primary text-base"
+                        className="btn-primary"
                     >
-                        {t('featuredProducts_button')}
+                        <span className="text-base">{t('featuredProducts_button')}</span>
                     </button>
                 </div>
             </div>

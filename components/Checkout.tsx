@@ -53,7 +53,7 @@ const Checkout: React.FC<CheckoutProps> = ({ onNavigate }) => {
                     <div className="text-center py-16 content-pane">
                         <h2 className="text-2xl font-bold text-white mb-4">{t('cart_empty')}</h2>
                         <button onClick={() => onNavigate({ view: 'shop' })} className="btn-primary">
-                            {t('checkout_return_to_shop')}
+                            <span>{t('checkout_return_to_shop')}</span>
                         </button>
                     </div>
                 ) : (
@@ -111,12 +111,14 @@ const Checkout: React.FC<CheckoutProps> = ({ onNavigate }) => {
                                         <span>{cartTotal.toFixed(2)} €</span>
                                     </div>
                                     <button type="submit" className="btn-primary w-full mt-6" disabled={isProcessing}>
+                                        <span>
                                         {isProcessing ? (
                                             <div className="flex justify-center items-center">
                                                 <Icon id="loader" className="w-5 h-5 animate-spin mr-2"/>
                                                 {t('checkout_processing')}
                                             </div>
                                         ) : t('checkout_place_order')}
+                                        </span>
                                     </button>
                                 </div>
                             </div>

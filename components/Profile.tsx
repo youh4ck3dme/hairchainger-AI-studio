@@ -9,7 +9,7 @@ import { NavigationIntent } from '../App';
 import { Visit, Purchase } from '../types';
 import { useProfileNotifications, ProfileNotification } from '../context/ProfileNotificationContext';
 
-type ProfileTab = 'history' | 'looks' | 'purchases' | 'vip' | 'notifications';
+type ProfileTab = 'history' | 'looks' | 'purchases' | 'vip' | 'notifications' | 'settings';
 
 const TabButton: React.FC<{
     label: string;
@@ -186,6 +186,29 @@ const ProactiveNotifications: React.FC<{onNavigate: (intent: NavigationIntent) =
     );
 };
 
+const SettingsTab: React.FC<{onNavigate: (intent: NavigationIntent) => void}> = ({onNavigate}) => {
+    const { t } = useTranslation();
+    
+    const handleStartOnboarding = () => {
+        // Use sessionStorage to signal the app to start the guide
+        sessionStorage.setItem('start_onboarding', 'true');
+        // Navigate home, which will trigger the guide logic in App.tsx
+        onNavigate({ view: 'main' });
+    };
+
+    return (
+        <div className="space-y-6">
+            <div className="history-item">
+                <h3 className="text-xl font-bold text-white mb-2">{t('profile_settings_onboarding_title')}</h3>
+                <p className="text-gray-400 mb-4">{t('profile_settings_onboarding_desc')}</p>
+                <button onClick={handleStartOnboarding} className="btn-secondary">
+                    <span className="!rounded-md">{t('profile_settings_onboarding_cta')}</span>
+                </button>
+            </div>
+        </div>
+    );
+};
+
 
 const Profile: React.FC<{onNavigate: (intent: NavigationIntent) => void}> = ({ onNavigate }) => {
     const { t } = useTranslation();
@@ -204,6 +227,7 @@ const Profile: React.FC<{onNavigate: (intent: NavigationIntent) => void}> = ({ o
             case 'purchases': return <PurchaseHistory />;
             case 'vip': return <VipStatus />;
             case 'notifications': return <ProactiveNotifications onNavigate={onNavigate} />;
+            case 'settings': return <SettingsTab onNavigate={onNavigate} />;
             default: return null;
         }
     };
@@ -214,6 +238,7 @@ const Profile: React.FC<{onNavigate: (intent: NavigationIntent) => void}> = ({ o
         { id: 'purchases', label: t('profile_tab_purchases') },
         { id: 'vip', label: t('profile_tab_vip') },
         { id: 'notifications', label: t('profile_tab_notifications') },
+        { id: 'settings', label: t('profile_tab_settings') },
     ];
 
     return (
@@ -225,10 +250,12 @@ const Profile: React.FC<{onNavigate: (intent: NavigationIntent) => void}> = ({ o
                     </h1>
                     <button
                         onClick={handleLogout}
-                        className="btn-secondary !rounded-md mt-4 sm:mt-0 flex items-center gap-2"
+                        className="btn-secondary mt-4 sm:mt-0"
                     >
-                        <Icon id="log-out" className="w-5 h-5" />
-                        {t('profile_logout')}
+                        <span className="!rounded-md flex items-center gap-2">
+                            <Icon id="log-out" className="w-5 h-5" />
+                            {t('profile_logout')}
+                        </span>
                     </button>
                 </div>
                 

@@ -96,11 +96,13 @@ const VtoControlPanel: React.FC<VtoControlPanelProps> = ({ onGenerate, isLoading
                 />
                 <button
                     onClick={() => onGenerate(prompt)}
-                    className="btn-primary !px-4"
+                    className="btn-primary"
                     disabled={!sourceImageExists || isLoading || !prompt}
                     aria-label={t('vto_freeform_button')}
                 >
-                    <Icon id="send" className="w-5 h-5"/>
+                    <span className="!px-4">
+                        <Icon id="send" className="w-5 h-5"/>
+                    </span>
                 </button>
             </div>
         </Accordion>

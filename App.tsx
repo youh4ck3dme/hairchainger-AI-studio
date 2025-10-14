@@ -28,6 +28,7 @@ import AdminLogin from './components/AdminLogin';
 import MetaUpdater from './components/MetaUpdater';
 import ElegantLinesEntry from './components/ElegantLinesEntry';
 import FlowingParticlesBackground from './components/FlowingParticlesBackground';
+import OnboardingGuide from './components/OnboardingGuide'; // Import the new component
 
 
 // Import contexts and providers
@@ -236,6 +237,7 @@ const AppContent: React.FC = () => {
             <Cart />
             <NotificationContainer />
             <ChatAssistant onNavigate={handleNavigate} />
+            <OnboardingGuide onNavigate={handleNavigate} />
         </div>
     );
 

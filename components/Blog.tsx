@@ -92,11 +92,11 @@ const Blog: React.FC<BlogProps> = ({ onNavigate }) => {
                 </div>
                 <div className="text-center mt-20">
                      <button 
-                        className="btn-primary text-base disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none"
+                        className="btn-primary"
                         disabled
                         title={t('blogComingSoon')}
                      >
-                        {t('blogViewAll')}
+                        <span className="text-base">{t('blogViewAll')}</span>
                     </button>
                 </div>
             </div>

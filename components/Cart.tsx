@@ -143,8 +143,8 @@ const Cart: React.FC = () => {
                             <span className="text-lg font-semibold text-white">{t('cart_subtotal')}</span>
                             <span className="text-xl font-bold text-white">{cartTotal.toFixed(2)} €</span>
                         </div>
-                        <button onClick={handleCheckout} className="w-full btn-primary text-base">
-                            {t('cart_checkout')}
+                        <button onClick={handleCheckout} className="w-full btn-primary">
+                            <span className="text-base">{t('cart_checkout')}</span>
                         </button>
                     </div>
                 )}

@@ -22,7 +22,7 @@ const About: React.FC<AboutProps> = ({ onNavigate }) => {
                     onClick={() => onNavigate({ view: 'main', sectionId: 'footer'})}
                     className="btn-primary"
                 >
-                    {t('about_button')}
+                    <span>{t('about_button')}</span>
                 </button>
             </div>
         </div>

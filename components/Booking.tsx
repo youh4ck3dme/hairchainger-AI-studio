@@ -166,7 +166,7 @@ const Booking: React.FC<BookingProps> = ({ onNavigate }) => {
                             className="btn-primary w-full"
                             disabled={!serviceType || selectedServices.length === 0}
                         >
-                            {t('booking_button_proceed')}
+                            <span>{t('booking_button_proceed')}</span>
                         </button>
                         {(!serviceType || selectedServices.length === 0) && <p className="text-center text-sm text-yellow-400 mt-4">{t('booking_select_service_first')}</p>}
                     </div>
