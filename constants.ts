@@ -160,67 +160,67 @@ export const teamMembers: TeamMember[] = [
 
 export const products: Product[] = [
     {
-        id: 'milkshake_integrity_shampoo',
-        nameId: 'product_milkshake_integrity_shampoo_name',
-        descriptionId: 'product_milkshake_integrity_shampoo_desc',
-        price: 15.80,
-        image: '/assets/product-milkshake-integrity-shampoo.jpg'
+        id: 'gold_hydration_shampoo',
+        nameId: 'product_gold_hydration_shampoo_name',
+        descriptionId: 'product_gold_hydration_shampoo_desc',
+        price: 25.90,
+        image: '/assets/product-gold-hydration-shampoo.jpg'
     },
     {
-        id: 'kerastase_resistance_architecte_shampoo',
-        nameId: 'product_kerastase_resistance_architecte_shampoo_name',
-        descriptionId: 'product_kerastase_resistance_architecte_shampoo_desc',
-        price: 24.50,
-        image: '/assets/product-kerastase-resistance-shampoo.jpg'
+        id: 'kerastase_genesis_bain_hydra_fortifiant',
+        nameId: 'product_kerastase_genesis_bain_hydra_fortifiant_name',
+        descriptionId: 'product_kerastase_genesis_bain_hydra_fortifiant_desc',
+        price: 26.50,
+        image: '/assets/product-kerastase-genesis-shampoo.jpg'
     },
     {
-        id: 'olaplex_no4c_clarifying_shampoo',
-        nameId: 'product_olaplex_no4c_clarifying_shampoo_name',
-        descriptionId: 'product_olaplex_no4c_clarifying_shampoo_desc',
-        price: 28.90,
-        image: '/assets/product-olaplex-4c.jpg'
+        id: 'milkshake_color_maintainer_shampoo',
+        nameId: 'product_milkshake_color_maintainer_shampoo_name',
+        descriptionId: 'product_milkshake_color_maintainer_shampoo_desc',
+        price: 16.20,
+        image: '/assets/product-milkshake-color-shampoo.jpg'
     },
     {
-        id: 'kerastase_nutritive_masquintense_riche',
-        nameId: 'product_kerastase_nutritive_masquintense_riche_name',
-        descriptionId: 'product_kerastase_nutritive_masquintense_riche_desc',
-        price: 45.00,
-        image: '/assets/product-kerastase-nutritive-mask.jpg'
+        id: 'gold_hydration_conditioner',
+        nameId: 'product_gold_hydration_conditioner_name',
+        descriptionId: 'product_gold_hydration_conditioner_desc',
+        price: 27.90,
+        image: '/assets/product-gold-hydration-conditioner.jpg'
     },
     {
-        id: 'olaplex_no8_moisture_mask',
-        nameId: 'product_olaplex_no8_moisture_mask_name',
-        descriptionId: 'product_olaplex_no8_moisture_mask_desc',
-        price: 28.90,
-        image: '/assets/product-olaplex-8-mask.jpg'
+        id: 'olaplex_no5_conditioner',
+        nameId: 'product_olaplex_no5_conditioner_name',
+        descriptionId: 'product_olaplex_no5_conditioner_desc',
+        price: 29.50,
+        image: '/assets/product-olaplex-no5.jpg'
     },
     {
-        id: 'gold_argan_oil',
-        nameId: 'product_gold_argan_oil_name',
-        descriptionId: 'product_gold_argan_oil_desc',
-        price: 31.00,
-        image: '/assets/product-gold-argan-oil.jpg'
+        id: 'kerastase_elixir_ultime_oil',
+        nameId: 'product_kerastase_elixir_ultime_oil_name',
+        descriptionId: 'product_kerastase_elixir_ultime_oil_desc',
+        price: 42.00,
+        image: '/assets/product-kerastase-elixir-oil.jpg'
     },
     {
-        id: 'milkshake_thermo_protector',
-        nameId: 'product_milkshake_thermo_protector_name',
-        descriptionId: 'product_milkshake_thermo_protector_desc',
-        price: 14.50,
-        image: '/assets/product-milkshake-thermo-protector.jpg'
+        id: 'gold_ten_in_one',
+        nameId: 'product_gold_ten_in_one_name',
+        descriptionId: 'product_gold_ten_in_one_desc',
+        price: 24.90,
+        image: '/assets/product-gold-ten-in-one.jpg'
     },
     {
-        id: 'olaplex_no9_serum',
-        nameId: 'product_olaplex_no9_serum_name',
-        descriptionId: 'product_olaplex_no9_serum_desc',
-        price: 28.90,
-        image: '/assets/product-olaplex-9-serum.jpg'
+        id: 'olaplex_no6_bond_smoother',
+        nameId: 'product_olaplex_no6_bond_smoother_name',
+        descriptionId: 'product_olaplex_no6_bond_smoother_desc',
+        price: 29.50,
+        image: '/assets/product-olaplex-no6.jpg'
     },
     {
-        id: 'milkshake_lifestyling_amazing',
-        nameId: 'product_milkshake_lifestyling_amazing_name',
-        descriptionId: 'product_milkshake_lifestyling_amazing_desc',
-        price: 21.80,
-        image: '/assets/product-milkshake-amazing.jpg'
+        id: 'olaplex_no3_hair_perfector',
+        nameId: 'product_olaplex_no3_hair_perfector_name',
+        descriptionId: 'product_olaplex_no3_hair_perfector_desc',
+        price: 29.50,
+        image: '/assets/product-olaplex-no3.jpg'
     }
 ];
 

@@ -19,10 +19,8 @@ const FeaturedProducts: React.FC<FeaturedProductsProps> = ({ onNavigate }) => {
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [selectedProductId, setSelectedProductId] = useState<string | null>(null);
 
-    // Exclude the 'milkshake_lifestyling_amazing' product from the featured list
-    const featuredProducts = products
-        .filter(p => p.id !== 'milkshake_lifestyling_amazing')
-        .slice(0, 9);
+    // Use all 9 products for the 3x3 grid
+    const featuredProducts = products.slice(0, 9);
         
     const handleShowDetails = (productId: string) => {
         setSelectedProductId(productId);

@@ -263,77 +263,86 @@ export const translations: { [lang: string]: TranslationKeys } = {
     notification_productAdded_message: '{productName} bol pridaný do vášho košíka.',
     notification_productRecommended_message: 'Odporúčaný produkt {productName} bol pridaný do vášho košíka.',
     
-    // Products
-    product_milkshake_integrity_shampoo_name: 'Milk_Shake Integrity Nourishing Shampoo',
-    product_milkshake_integrity_shampoo_desc: 'Vyživujúci šampón pre všetky typy vlasov. Jemne čistí a vďaka organickému maslu Muru Muru hĺbkovo hydratuje.',
-    product_kerastase_resistance_architecte_shampoo_name: 'Kérastase Résistance Bain Force Architecte',
-    product_kerastase_resistance_architecte_shampoo_desc: 'Obnovujúci šampón pre oslabené a poškodené vlasy. Posilňuje vlasové vlákno zvnútra a chráni pred lámaním.',
-    product_olaplex_no4c_clarifying_shampoo_name: 'Olaplex No.4C Clarifying Shampoo',
-    product_olaplex_no4c_clarifying_shampoo_desc: 'Hĺbkovo čistiaci šampón, ktorý odstraňuje nánosy produktov a nečistoty bez vysušenia vlasov.',
-    product_kerastase_nutritive_masquintense_riche_name: 'Kérastase Nutritive Masquintense Riche',
-    product_kerastase_nutritive_masquintense_riche_desc: 'Bohatá maska pre intenzívnu výživu veľmi suchých a silných vlasov. Zanecháva ich jemné a lesklé.',
-    product_olaplex_no8_moisture_mask_name: 'Olaplex No.8 Bond Intense Moisture Mask',
-    product_olaplex_no8_moisture_mask_desc: 'Vysoko koncentrovaná maska, ktorá dodáva objem, lesk a intenzívnu hydratáciu poškodeným vlasom.',
-    product_gold_argan_oil_name: 'Gold Argan Oil',
-    product_gold_argan_oil_desc: 'Luxusný arganový olej pre lesk, hydratáciu a ochranu pred krepatením. Rýchlo sa vstrebáva a nezanecháva vlasy mastné.',
-    product_milkshake_thermo_protector_name: 'Milk_shake Lifestyling Thermo-Protector',
-    product_milkshake_thermo_protector_desc: 'Sprej s ultra ľahkou formulou, ktorý chráni vlasy pred poškodením teplom zo stylingu.',
-    product_olaplex_no9_serum_name: 'Olaplex No.9 Bond Protector Serum',
-    product_olaplex_no9_serum_desc: 'Bezoplachové antioxidačné sérum, ktoré chráni vlasy pred znečistením a teplom až do 232°C.',
-    product_milkshake_lifestyling_amazing_name: 'Milk_shake Lifestyling Amazing',
-    product_milkshake_lifestyling_amazing_desc: 'Sprej proti vlhkosti a krepovateniu, ktorý zanecháva vlasy hladké a lesklé s efektom zrkadlového lesku.',
+    // NEW PRODUCTS START
+    // --- Products ---
+    // 1. Gold Hydration Shampoo
+    product_gold_hydration_shampoo_name: 'Gold Hydration Shampoo',
+    product_gold_hydration_shampoo_desc: 'Hĺbkovo hydratačný šampón s čistým arganovým olejom pre suché a poškodené vlasy. Obnovuje vitalitu a lesk.',
+    gold_hydration_shampoo_long_desc: 'Luxusný šampón obohatený o arganový olej a provitamín B5, ktorý poskytuje intenzívnu hydratáciu, obnovuje prirodzenú rovnováhu vlhkosti vlasov a zanecháva ich hodvábne jemné, lesklé a plné života.',
+    gold_hydration_shampoo_benefits: '<ul><li>Intenzívne hydratuje bez zaťaženia</li><li>Posilňuje vlasové vlákno a zvyšuje elasticitu</li><li>Dodáva vlasom oslnivý lesk</li><li>Chráni pred UV žiarením a vonkajšími vplyvmi</li></ul>',
+    gold_hydration_shampoo_usage: '<p>Naneste na mokré vlasy, jemne vmasírujte do pokožky hlavy a vlasov, aby sa vytvorila bohatá pena. Dôkladne opláchnite. Pre optimálny výsledok pokračujte s Gold Hydration Conditioner.</p>',
+    gold_hydration_shampoo_suitable_for: 'Suché, poškodené, farbené a normálne vlasy, ktoré potrebujú extra dávku hydratácie.',
     
+    // 2. Kérastase Genesis Bain Hydra-Fortifiant
+    product_kerastase_genesis_bain_hydra_fortifiant_name: 'Kérastase Genesis Bain Hydra-Fortifiant',
+    product_kerastase_genesis_bain_hydra_fortifiant_desc: 'Posilňujúci šampón proti padaniu vlasov pre jemné až normálne, mastnejšie vlasy. Jemne čistí a posilňuje vlákno.',
+    kerastase_genesis_bain_hydra_fortifiant_long_desc: 'Tento šampónový kúpeľ od Kérastase je navrhnutý pre oslabené vlasy so sklonom k padaniu. Jeho zloženie s kmeňovými bunkami Plesnivca a zázvorom posilňuje vlasové vlákno, znižuje riziko lámania a zanecháva vlasy odolnejšie a zdravšie.',
+    kerastase_genesis_bain_hydra_fortifiant_benefits: '<ul><li>Znižuje padanie vlasov spôsobené lámaním</li><li>Posilňuje vlasové vlákno od korienkov</li><li>Jemne čistí pokožku hlavy a odstraňuje maz</li><li>Dodáva vlasom ľahkosť a objem</li></ul>',
+    kerastase_genesis_bain_hydra_fortifiant_usage: '<p>Aplikujte na mokré vlasy, vytvorte penu a jemne masírujte pokožku hlavy. Dôkladne opláchnite. V prípade potreby zopakujte a nechajte druhýkrát pôsobiť 3 minúty.</p>',
+    kerastase_genesis_bain_hydra_fortifiant_suitable_for: 'Jemné až normálne vlasy so sklonom k padaniu a masteniu.',
+
+    // 3. Milk_shake Color Maintainer Shampoo
+    product_milkshake_color_maintainer_shampoo_name: 'Milk_shake Color Maintainer Shampoo',
+    product_milkshake_color_maintainer_shampoo_desc: 'Hydratačný a ochranný šampón pre farbené vlasy. Udržuje intenzitu a žiarivosť farby vďaka mliečnym proteínom.',
+    milkshake_color_maintainer_shampoo_long_desc: 'Špeciálne vyvinutý na ochranu a udržanie krásy farbených vlasov. Obsahuje mliečne proteíny pre hĺbkovú reštrukturalizáciu a exkluzívny komplex Integrity 41®, ktorý chráni farbu pred vyblednutím.',
+    milkshake_color_maintainer_shampoo_benefits: '<ul><li>Predlžuje životnosť a žiarivosť farby</li><li>Hĺbkovo hydratuje a vyživuje vlasy</li><li>Zanecháva vlasy jemné, lesklé a plné života</li><li>Chráni pred škodlivými vonkajšími vplyvmi</li></ul>',
+    milkshake_color_maintainer_shampoo_usage: '<p>Naneste na mokré vlasy, napeňte a dôkladne opláchnite. Pre najlepšie výsledky kombinujte s kondicionérom z rovnakého radu Milk_shake Color Maintainer.</p>',
+    milkshake_color_maintainer_shampoo_suitable_for: 'Všetky typy farbených vlasov.',
+
+    // 4. Gold Hydration Conditioner
+    product_gold_hydration_conditioner_name: 'Gold Hydration Conditioner',
+    product_gold_hydration_conditioner_desc: 'Krémový kondicionér s arganovým olejom pre maximálnu hydratáciu a ľahké rozčesávanie. Zanecháva vlasy jemné a lesklé.',
+    gold_hydration_conditioner_long_desc: 'Tento bohatý kondicionér dopĺňa účinky šampónu Gold Hydration. Intenzívne vyživuje, uzamyká vlhkosť vo vnútri vlasu, uľahčuje rozčesávanie a zanecháva vlasy neuveriteľne hebké a poddajné.',
+    gold_hydration_conditioner_benefits: '<ul><li>Poskytuje hĺbkovú výživu a hydratáciu</li><li>Eliminuje krepovatenie a uľahčuje úpravu</li><li>Obnovuje elasticitu a lesk vlasov</li><li>Chráni farbu a posilňuje vlasové vlákno</li></ul>',
+    gold_hydration_conditioner_usage: '<p>Po umytí šampónom naneste do dĺžok a končekov vlasov. Nechajte pôsobiť 1-3 minúty a potom dôkladne opláchnite.</p>',
+    gold_hydration_conditioner_suitable_for: 'Suché, poškodené a farbené vlasy, ktoré potrebujú intenzívnu starostlivosť.',
+
+    // 5. Olaplex N°5 Bond Maintenance Conditioner
+    product_olaplex_no5_conditioner_name: 'Olaplex N°5 Bond Maintenance Conditioner',
+    product_olaplex_no5_conditioner_desc: 'Obnovujúci kondicionér, ktorý opravuje poškodené vlasy, eliminuje krepovatenie a posilňuje vlasové väzby pri každom umytí.',
+    olaplex_no5_conditioner_long_desc: 'Vysoko hydratačný kondicionér pre všetky typy vlasov. Opravuje, posilňuje a chráni vlasy poškodené chemickým ošetrením, teplom alebo mechanickým namáhaním. Zanecháva vlasy silnejšie, zdravšie a lesklejšie.',
+    olaplex_no5_conditioner_benefits: '<ul><li>Opravuje a posilňuje disulfidové väzby vo vlasoch</li><li>Intenzívne hydratuje bez zaťaženia</li><li>Redukuje krepovatenie a uľahčuje styling</li><li>Vhodný pre každodenné použitie</li></ul>',
+    olaplex_no5_conditioner_usage: '<p>Po použití šampónu Olaplex N°4 naneste dostatočné množstvo od korienkov po končeky. Nechajte pôsobiť 3 minúty a dôkladne opláchnite.</p>',
+    olaplex_no5_conditioner_suitable_for: 'Všetky typy vlasov, obzvlášť pre poškodené, farbené a chemicky ošetrené vlasy.',
+
+    // 6. Kérastase Elixir Ultime L\'Huile Originale
+    product_kerastase_elixir_ultime_oil_name: 'Kérastase Elixir Ultime L\'Huile Originale',
+    product_kerastase_elixir_ultime_oil_desc: 'Ikonický multifunkčný olej na vlasy, ktorý poskytuje hĺbkovú výživu, lesk a tepelnú ochranu až do 230°C.',
+    kerastase_elixir_ultime_oil_long_desc: 'Táto luxusná zmes vzácnych olejov (marulový, kaméliový, arganový) intenzívne vyživuje vlasové vlákno, chráni ho pred teplom a vonkajšími vplyvmi a dodáva mu oslnivý lesk bez zaťaženia. Vlasy sú okamžite hebkejšie a hladšie.',
+    kerastase_elixir_ultime_oil_benefits: '<ul><li>Poskytuje 48-hodinovú ochranu proti vlhkosti</li><li>Tepelná ochrana až do 230°C</li><li>Zaceľuje rozštiepené končeky a vyhladzuje vlasové vlákno</li><li>Dodáva intenzívny lesk a hebkosť</li></ul>',
+    kerastase_elixir_ultime_oil_usage: '<p>Aplikujte 1-2 dávky do vlhkých alebo suchých vlasov ako bezoplachovú starostlivosť. Sústreďte sa na dĺžky a končeky. Neoplachujte.</p>',
+    kerastase_elixir_ultime_oil_suitable_for: 'Všetky typy vlasov, ktoré hľadajú lesk, výživu a ochranu.',
+
+    // 7. Gold Ten in One
+    product_gold_ten_in_one_name: 'Gold Ten in One',
+    product_gold_ten_in_one_desc: 'Bezoplachová kúra v spreji s desiatimi úžasnými benefitmi. Poskytuje hydratáciu, ochranu a uľahčuje styling.',
+    gold_ten_in_one_long_desc: 'Multifunkčný produkt, ktorý je nevyhnutnosťou pre každodennú starostlivosť. Opravuje suché vlasy, chráni pred teplom, uľahčuje rozčesávanie, dodáva lesk a objem, a oveľa viac. Všetko v jednom jednoduchom kroku.',
+    gold_ten_in_one_benefits: '<ul><li>Opravuje poškodené vlasy</li><li>Tepelná a farebná ochrana</li><li>Uľahčuje rozčesávanie a žehlenie</li><li>Dodáva objem a lesk</li><li>Pôsobí proti krepateniu</li></ul>',
+    gold_ten_in_one_usage: '<p>Nastriekajte na vlhké alebo suché vlasy zo vzdialenosti asi 20 cm. Neoplachujte. Rozčešte a pokračujte v stylingu ako zvyčajne.</p>',
+    gold_ten_in_one_suitable_for: 'Všetky typy vlasov, ideálny pre rýchlu a efektívnu starostlivosť.',
+
+    // 8. Olaplex N°6 Bond Smoother
+    product_olaplex_no6_bond_smoother_name: 'Olaplex N°6 Bond Smoother',
+    product_olaplex_no6_bond_smoother_desc: 'Koncentrovaný bezoplachový stylingový krém, ktorý opravuje, hydratuje a eliminuje krepovatenie až na 72 hodín.',
+    olaplex_no6_bond_smoother_long_desc: 'Tento vyhladzujúci krém s patentovanou technológiou Olaplex posilňuje, hydratuje a urýchľuje fúkanie vlasov. Skracuje čas sušenia a zároveň chráni vlasy pred poškodením. Vhodný pre všetky typy vlasov, vrátane farbených a chemicky ošetrených.',
+    olaplex_no6_bond_smoother_benefits: '<ul><li>Eliminuje krepovatenie a poletovanie vlasov až na 72 hodín</li><li>Opravuje a posilňuje vlasové väzby</li><li>Skracuje dobu fúkania</li><li>Nezanecháva produkt vo vlasoch, nezaťažuje</li></ul>',
+    olaplex_no6_bond_smoother_usage: '<p>Aplikujte veľmi malé množstvo do vlhkých alebo suchých vlasov, od stredu dĺžok ku končekom. Rozčešte a upravte podľa potreby.</p>',
+    olaplex_no6_bond_smoother_suitable_for: 'Všetky typy vlasov, vrátane kučeravých, farbených a chemicky ošetrených.',
+
+    // 9. Olaplex N°3 Hair Perfector
+    product_olaplex_no3_hair_perfector_name: 'Olaplex N°3 Hair Perfector',
+    product_olaplex_no3_hair_perfector_desc: 'Domáca kúra, ktorá dramaticky posilňuje a opravuje poškodené vlasy, obnovuje ich zdravú štruktúru a vzhľad.',
+    olaplex_no3_hair_perfector_long_desc: 'Svetový bestseller, ktorý nie je kondicionér, ale ošetrenie pred umývaním. Viditeľne posilňuje vlasy, znižuje lámanie a zlepšuje ich vzhľad a pocit na dotyk. Je to kľúčový krok pre udržanie zdravých vlasov medzi návštevami salónu.',
+    olaplex_no3_hair_perfector_benefits: '<ul><li>Viditeľne opravuje a posilňuje vlasy zvnútra</li><li>Znižuje lámanie a obnovuje zdravý vzhľad</li><li>Pripravuje vlasy na chemické ošetrenie</li><li>Udržuje integritu vlasov medzi službami v salóne</li></ul>',
+    olaplex_no3_hair_perfector_usage: '<p>Aplikujte na vlhké, uterákom presušené vlasy (nie umyté). Nechajte pôsobiť minimálne 10 minút. Potom dôkladne opláchnite a pokračujte šampónom a kondicionérom.</p>',
+    olaplex_no3_hair_perfector_suitable_for: 'Všetky typy vlasov, najmä pre viditeľne poškodené vlasy.',
+    // NEW PRODUCTS END
+
     // Product Detail Modal
     modal_product_details: 'Detaily produktu',
     modal_key_benefits: 'Kľúčové výhody',
     modal_how_to_use: 'Návod na použitie',
     modal_suitable_for: 'Vhodné pre',
-    
-    milkshake_integrity_shampoo_long_desc: 'Tento šampón je navrhnutý tak, aby jemne čistil a zároveň poskytoval hĺbkovú výživu. Jeho zloženie bez sulfátov a parabénov je ideálne pre zachovanie farby a zdravia vlasov.',
-    milkshake_integrity_shampoo_benefits: '<ul><li>Intenzívne hydratuje a vyživuje</li><li>Chráni farbu vlasov pred vyblednutím</li><li>Zanecháva vlasy jemné a lesklé</li><li>Bez sulfátov a parabénov</li></ul>',
-    milkshake_integrity_shampoo_usage: '<p>Naneste na mokré vlasy, jemne vmasírujte a potom dôkladne opláchnite. V prípade potreby proces zopakujte.</p>',
-    milkshake_integrity_shampoo_suitable_for: 'Všetky typy vlasov, obzvlášť suché a poškodené.',
-    
-    kerastase_resistance_architecte_shampoo_long_desc: 'Šampónový kúpeľ pre rekonštrukciu oslabených a poškodených vlasov na úrovni erózie 1-2. Pomáha obnoviť vlasové vlákno a posilňuje ho zvnútra.',
-    kerastase_resistance_architecte_shampoo_benefits: '<ul><li>Opravuje vlasové vlákno do hĺbky</li><li>Zvyšuje odolnosť vlasov proti lámaniu</li><li>Vlasy sú na dotyk pevnejšie a hladšie</li><li>Dodáva vlasom lesk a vitalitu</li></ul>',
-    kerastase_resistance_architecte_shampoo_usage: '<p>Aplikujte na mokré vlasy, vytvorte penu a dôkladne opláchnite. Pre optimálny výsledok pokračujte s kondicionérom alebo maskou z rovnakého radu.</p>',
-    kerastase_resistance_architecte_shampoo_suitable_for: 'Oslabené, poškodené a lámavé vlasy.',
-    
-    olaplex_no4c_clarifying_shampoo_long_desc: 'Inovatívny čistiaci šampón, ktorý odstraňuje nánosy produktov, nečistoty, chlór a ťažké kovy z vody, a to všetko bez narušenia hydratácie vlasov.',
-    olaplex_no4c_clarifying_shampoo_benefits: '<ul><li>Hĺbkovo čistí a detoxikuje vlasy a pokožku hlavy</li><li>Obnovuje objem a lesk</li><li>Pripravuje vlasy na ďalšiu starostlivosť (napr. Olaplex No.3)</li><li>Nevysušuje a je šetrný k farbe</li></ul>',
-    olaplex_no4c_clarifying_shampoo_usage: '<p>Používajte raz týždenne namiesto bežného šampónu. Naneste na mokré vlasy, sústreďte sa na pokožku hlavy a postupujte ku končekom. Nechajte pôsobiť až 5 minút a dôkladne opláchnite.</p>',
-    olaplex_no4c_clarifying_shampoo_suitable_for: 'Všetky typy vlasov, najmä pre tých, ktorí používajú veľa stylingových produktov alebo žijú v oblasti s tvrdou vodou.',
-    
-    kerastase_nutritive_masquintense_riche_long_desc: 'Vysoko koncentrovaná a bohatá maska, ktorá poskytuje intenzívnu výživu pre veľmi suché, stredne silné až silné vlasy. Dodáva im hebkosť, lesk a uľahčuje rozčesávanie.',
-    kerastase_nutritive_masquintense_riche_benefits: '<ul><li>Poskytuje dlhotrvajúcu hydratáciu a výživu</li><li>Zlepšuje elasticitu vlasov</li><li>Zanecháva vlasy neuveriteľne jemné a poddajné</li><li>Chráni pred vysušením</li></ul>',
-    kerastase_nutritive_masquintense_riche_usage: '<p>Po umytí šampónom naneste do uterákom vysušených vlasov. Vmasírujte do dĺžok a končekov, nechajte pôsobiť 5-10 minút a dôkladne opláchnite.</p>',
-    kerastase_nutritive_masquintense_riche_suitable_for: 'Veľmi suché, silné a nepoddajné vlasy.',
-    
-    olaplex_no8_moisture_mask_long_desc: 'Intenzívna hydratačná maska s patentovanou technológiou Olaplex, ktorá opravuje poškodené vlasy, dodáva im lesk, objem a potrebnú vlhkosť.',
-    olaplex_no8_moisture_mask_benefits: '<ul><li>2x viac lesku, 4x viac hydratácie</li><li>Posilňuje a opravuje poškodené vlasové väzby</li><li>Zvyšuje objem a plnosť</li><li>Rýchle pôsobenie za 10 minút</li></ul>',
-    olaplex_no8_moisture_mask_usage: '<p>Aplikujte na čisté, vlhké vlasy od stredu dĺžok ku končekom. Nechajte pôsobiť 10 minút a dôkladne opláchnite. Používajte raz týždenne.</p>',
-    olaplex_no8_moisture_mask_suitable_for: 'Všetky typy vlasov, najmä tie, ktoré sú poškodené, farbené alebo suché.',
-    
-    gold_argan_oil_long_desc: 'Tento luxusný vlasový olej je obohatený o čistý arganový olej, ktorý sa okamžite vstrebáva, dodáva vlasom brilantný lesk, hydratáciu a chráni ich pred vonkajšími vplyvmi.',
-    gold_argan_oil_benefits: '<ul><li>Okamžite dodáva lesk a hebkosť</li><li>Bojuje proti krepateniu a statickej elektrine</li><li>Poskytuje tepelnú ochranu</li><li>Nezanecháva mastný pocit</li></ul>',
-    gold_argan_oil_usage: '<p>Naneste malé množstvo do vlhkých alebo suchých vlasov od stredu dĺžok ku končekom. Neoplachujte. Upravte ako zvyčajne.</p>',
-    gold_argan_oil_suitable_for: 'Všetky typy vlasov, ideálny pre suché a krepaté vlasy.',
-    
-    milkshake_thermo_protector_long_desc: 'Nevyhnutný pomocník pri každom tepelnom stylingu. Vytvára na vlasoch neviditeľný ochranný film, ktorý ich chráni pred poškodením z fénov, žehličiek a kuliem.',
-    milkshake_thermo_protector_benefits: '<ul><li>Efektívna ochrana pred vysokými teplotami</li><li>Ultra ľahká formula, ktorá nezaťažuje vlasy</li><li>Pomáha predchádzať lámaniu a štiepeniu končekov</li><li>Uľahčuje styling</li></ul>',
-    milkshake_thermo_protector_usage: '<p>Nastriekajte rovnomerne na vlhké alebo suché vlasy zo vzdialenosti 20-30 cm pred použitím tepelných stylingových nástrojov.</p>',
-    milkshake_thermo_protector_suitable_for: 'Všetky typy vlasov pri použití tepelného stylingu.',
-    
-    olaplex_no9_serum_long_desc: 'Prvé svojho druhu, toto antioxidačné sérum chráni vlasy pred znečistením z ovzdušia po dobu 48 hodín a poskytuje tepelnú ochranu. Vlasy sú lesklejšie, ľahšie sa upravujú a majú pamäťový efekt stylingu.',
-    olaplex_no9_serum_benefits: '<ul><li>Antioxidačná ochrana pred voľnými radikálmi</li><li>Tepelná ochrana až do 232°C</li><li>Zvyšuje lesk a eliminuje statickú elektrinu</li><li>Bez silikónov a s ľahkou textúrou</li></ul>',
-    olaplex_no9_serum_usage: '<p>Aplikujte malé množstvo na vlhké, uterákom vysušené vlasy, od končekov smerom ku korienkom. Použite pred ďalšími stylingovými produktmi.</p>',
-    olaplex_no9_serum_suitable_for: 'Všetky typy vlasov, najmä pre obyvateľov miest a pre matné, nepoddajné vlasy.',
-    
-    milkshake_lifestyling_amazing_long_desc: 'Revolučný sprej, ktorý využíva tepelnú aktiváciu na vytvorenie vodeodolného filmu okolo vlasu. Výsledkom sú dokonale hladké, lesklé vlasy, chránené pred vlhkosťou a krepatením.',
-    milkshake_lifestyling_amazing_benefits: '<ul><li>Eliminuje krepovatenie a odpudzuje vlhkosť</li><li>Vytvára zrkadlový lesk</li><li>Predlžuje trvácnosť stylingu</li><li>Tepelne aktivovaný pre maximálny účinok</li></ul>',
-    milkshake_lifestyling_amazing_usage: '<p>Nastriekajte hojne na čisté, vlhké vlasy a rozdeľte do sekcií. Neaplikujte žiadne ďalšie produkty. Upravte pomocou fénu a kefy pre aktiváciu produktu.</p>',
-    milkshake_lifestyling_amazing_suitable_for: 'Všetky typy vlasov, najmä pre tých, ktorí bojujú s krepatením a vlhkosťou.',
-
 
     // Instagram
     instagram_title: 'Sledujte Nás',
@@ -770,25 +779,80 @@ export const translations: { [lang: string]: TranslationKeys } = {
     notification_productAdded_message: '{productName} has been added to your cart.',
     notification_productRecommended_message: 'Recommended product {productName} has been added to your cart.',
     
-    // Products
-    product_milkshake_integrity_shampoo_name: 'Milk_Shake Integrity Nourishing Shampoo',
-    product_milkshake_integrity_shampoo_desc: 'Nourishing shampoo for all hair types. Gently cleanses and deeply hydrates thanks to organic Muru Muru butter.',
-    product_kerastase_resistance_architecte_shampoo_name: 'Kérastase Résistance Bain Force Architecte',
-    product_kerastase_resistance_architecte_shampoo_desc: 'Reconstructing shampoo for weakened and damaged hair. Strengthens the hair fiber from within and protects against breakage.',
-    product_olaplex_no4c_clarifying_shampoo_name: 'Olaplex No.4C Clarifying Shampoo',
-    product_olaplex_no4c_clarifying_shampoo_desc: 'A deep cleansing shampoo that removes product buildup and impurities without drying out the hair.',
-    product_kerastase_nutritive_masquintense_riche_name: 'Kérastase Nutritive Masquintense Riche',
-    product_kerastase_nutritive_masquintense_riche_desc: 'A rich mask for intense nourishment of very dry, medium to thick hair. Leaves it soft and shiny.',
-    product_olaplex_no8_moisture_mask_name: 'Olaplex No.8 Bond Intense Moisture Mask',
-    product_olaplex_no8_moisture_mask_desc: 'A highly concentrated mask that adds volume, shine, and intense moisture to damaged hair.',
-    product_gold_argan_oil_name: 'Gold Argan Oil',
-    product_gold_argan_oil_desc: 'Luxurious argan oil for shine, hydration, and protection against frizz. Absorbs quickly and does not leave hair greasy.',
-    product_milkshake_thermo_protector_name: 'Milk_shake Lifestyling Thermo-Protector',
-    product_milkshake_thermo_protector_desc: 'An ultra-light formula spray that protects hair from heat damage during styling.',
-    product_olaplex_no9_serum_name: 'Olaplex No.9 Bond Protector Serum',
-    product_olaplex_no9_serum_desc: 'A leave-in antioxidant serum that protects hair from pollution and heat up to 232°C.',
-    product_milkshake_lifestyling_amazing_name: 'Milk_shake Lifestyling Amazing',
-    product_milkshake_lifestyling_amazing_desc: 'Anti-humidity and anti-frizz spray that leaves hair smooth and shiny with a mirror-like effect.',
+    // NEW PRODUCTS START (EN)
+    // --- Products ---
+    // 1. Gold Hydration Shampoo
+    product_gold_hydration_shampoo_name: 'Gold Hydration Shampoo',
+    product_gold_hydration_shampoo_desc: 'Deeply hydrating shampoo with pure argan oil for dry and damaged hair. Restores vitality and shine.',
+    gold_hydration_shampoo_long_desc: 'A luxurious shampoo enriched with argan oil and pro-vitamin B5 that provides intense hydration, restores the hair\'s natural moisture balance, and leaves it silky soft, shiny, and full of life.',
+    gold_hydration_shampoo_benefits: '<ul><li>Intensively hydrates without weighing hair down</li><li>Strengthens the hair fiber and increases elasticity</li><li>Gives hair a dazzling shine</li><li>Protects against UV radiation and external influences</li></ul>',
+    gold_hydration_shampoo_usage: '<p>Apply to wet hair, gently massage into the scalp and hair to create a rich lather. Rinse thoroughly. For optimal results, follow with Gold Hydration Conditioner.</p>',
+    gold_hydration_shampoo_suitable_for: 'Dry, damaged, colored, and normal hair that needs an extra dose of hydration.',
+
+    // 2. Kérastase Genesis Bain Hydra-Fortifiant
+    product_kerastase_genesis_bain_hydra_fortifiant_name: 'Kérastase Genesis Bain Hydra-Fortifiant',
+    product_kerastase_genesis_bain_hydra_fortifiant_desc: 'Anti hair-fall fortifying shampoo for fine to normal, oily hair. Gently cleanses and reinforces the fiber.',
+    kerastase_genesis_bain_hydra_fortifiant_long_desc: 'This shampoo bath from Kérastase is designed for weakened hair prone to falling. Its formula with Edelweiss native cells and Ginger Root strengthens the hair fiber, reduces the risk of breakage, and leaves hair more resilient and healthier.',
+    kerastase_genesis_bain_hydra_fortifiant_benefits: '<ul><li>Reduces hair fall due to breakage</li><li>Strengthens the hair fiber from the roots</li><li>Gently cleanses the scalp and removes sebum</li><li>Adds lightness and volume to the hair</li></ul>',
+    kerastase_genesis_bain_hydra_fortifiant_usage: '<p>Apply to wet hair, create a lather, and gently massage the scalp. Rinse thoroughly. Repeat if necessary and leave the second application on for 3 minutes.</p>',
+    kerastase_genesis_bain_hydra_fortifiant_suitable_for: 'Fine to normal hair prone to falling and oiliness.',
+
+    // 3. Milk_shake Color Maintainer Shampoo
+    product_milkshake_color_maintainer_shampoo_name: 'Milk_shake Color Maintainer Shampoo',
+    product_milkshake_color_maintainer_shampoo_desc: 'A hydrating and protective shampoo for color-treated hair. Maintains color intensity and vibrancy with milk proteins.',
+    milkshake_color_maintainer_shampoo_long_desc: 'Specifically developed to protect and maintain the beauty of colored hair. It contains milk proteins for deep restructuring and the exclusive Integrity 41® complex, which protects color from fading.',
+    milkshake_color_maintainer_shampoo_benefits: '<ul><li>Extends the life and vibrancy of hair color</li><li>Deeply hydrates and nourishes the hair</li><li>Leaves hair soft, shiny, and full of life</li><li>Protects against harmful external influences</li></ul>',
+    milkshake_color_maintainer_shampoo_usage: '<p>Apply to wet hair, lather, and rinse thoroughly. For best results, combine with the conditioner from the same Milk_shake Color Maintainer range.</p>',
+    milkshake_color_maintainer_shampoo_suitable_for: 'All types of color-treated hair.',
+
+    // 4. Gold Hydration Conditioner
+    product_gold_hydration_conditioner_name: 'Gold Hydration Conditioner',
+    product_gold_hydration_conditioner_desc: 'A creamy conditioner with argan oil for maximum hydration and easy detangling. Leaves hair soft and shiny.',
+    gold_hydration_conditioner_long_desc: 'This rich conditioner complements the effects of the Gold Hydration shampoo. It intensely nourishes, locks moisture inside the hair, facilitates detangling, and leaves hair incredibly soft and manageable.',
+    gold_hydration_conditioner_benefits: '<ul><li>Provides deep nourishment and hydration</li><li>Eliminates frizz and makes styling easier</li><li>Restores elasticity and shine</li><li>Protects color and strengthens the hair fiber</li></ul>',
+    gold_hydration_conditioner_usage: '<p>After shampooing, apply to the lengths and ends of the hair. Leave on for 1-3 minutes and then rinse thoroughly.</p>',
+    gold_hydration_conditioner_suitable_for: 'Dry, damaged, and colored hair in need of intensive care.',
+
+    // 5. Olaplex N°5 Bond Maintenance Conditioner
+    product_olaplex_no5_conditioner_name: 'Olaplex N°5 Bond Maintenance Conditioner',
+    product_olaplex_no5_conditioner_desc: 'A reparative conditioner that repairs damaged hair, eliminates frizz, and strengthens hair bonds with every wash.',
+    olaplex_no5_conditioner_long_desc: 'A highly moisturizing conditioner for all hair types. It repairs, strengthens, and protects hair damaged by chemical treatments, heat, or mechanical stress. It leaves hair stronger, healthier, and shinier.',
+    olaplex_no5_conditioner_benefits: '<ul><li>Repairs and strengthens disulfide bonds in the hair</li><li>Intensely hydrates without weighing hair down</li><li>Reduces frizz and makes styling easier</li><li>Suitable for daily use</li></ul>',
+    olaplex_no5_conditioner_usage: '<p>After using Olaplex N°4 shampoo, apply a generous amount from roots to ends. Leave on for 3 minutes and rinse thoroughly.</p>',
+    olaplex_no5_conditioner_suitable_for: 'All hair types, especially for damaged, colored, and chemically treated hair.',
+
+    // 6. Kérastase Elixir Ultime L\'Huile Originale
+    product_kerastase_elixir_ultime_oil_name: 'Kérastase Elixir Ultime L\'Huile Originale',
+    product_kerastase_elixir_ultime_oil_desc: 'An iconic multi-use hair oil that provides deep nourishment, shine, and heat protection up to 230°C.',
+    kerastase_elixir_ultime_oil_long_desc: 'This luxurious blend of precious oils (Marula, Camellia, Argan) intensely nourishes the hair fiber, protects it from heat and external aggressors, and provides a dazzling shine without weighing it down. Hair is instantly softer and smoother.',
+    kerastase_elixir_ultime_oil_benefits: '<ul><li>Provides 48-hour frizz protection</li><li>Heat protection up to 230°C</li><li>Seals split ends and smooths the hair fiber</li><li>Delivers intense shine and softness</li></ul>',
+    kerastase_elixir_ultime_oil_usage: '<p>Apply 1-2 pumps to damp or dry hair as a leave-in treatment. Focus on lengths and ends. Do not rinse.</p>',
+    kerastase_elixir_ultime_oil_suitable_for: 'All hair types seeking shine, nourishment, and protection.',
+
+    // 7. Gold Ten in One
+    product_gold_ten_in_one_name: 'Gold Ten in One',
+    product_gold_ten_in_one_desc: 'A leave-in spray treatment with ten amazing benefits. Provides hydration, protection, and eases styling.',
+    gold_ten_in_one_long_desc: 'A multi-functional product that is a must-have for daily care. It repairs dry hair, protects from heat, detangles, adds shine and body, and much more. All in one simple step.',
+    gold_ten_in_one_benefits: '<ul><li>Repairs damaged hair</li><li>Heat and color protection</li><li>Eases detangling and ironing</li><li>Adds body and shine</li><li>Anti-frizz action</li></ul>',
+    gold_ten_in_one_usage: '<p>Spray on damp or dry hair from a distance of about 20 cm. Do not rinse. Comb through and style as usual.</p>',
+    gold_ten_in_one_suitable_for: 'All hair types, ideal for quick and effective care.',
+
+    // 8. Olaplex N°6 Bond Smoother
+    product_olaplex_no6_bond_smoother_name: 'Olaplex N°6 Bond Smoother',
+    product_olaplex_no6_bond_smoother_desc: 'A concentrated leave-in styling cream that repairs, hydrates, and eliminates frizz for up to 72 hours.',
+    olaplex_no6_bond_smoother_long_desc: 'This smoothing cream with patented Olaplex technology strengthens, hydrates, and speeds up blow-drying. It shortens drying time while protecting hair from damage. Suitable for all hair types, including colored and chemically treated hair.',
+    olaplex_no6_bond_smoother_benefits: '<ul><li>Eliminates frizz and flyaways for up to 72 hours</li><li>Repairs and strengthens hair bonds</li><li>Shortens blow-dry time</li><li>Doesn\'t leave product buildup, weightless</li></ul>',
+    olaplex_no6_bond_smoother_usage: '<p>Apply a very small amount to damp or dry hair, from mid-lengths to ends. Comb through and style as desired.</p>',
+    olaplex_no6_bond_smoother_suitable_for: 'All hair types, including curly, colored, and chemically treated hair.',
+
+    // 9. Olaplex N°3 Hair Perfector
+    product_olaplex_no3_hair_perfector_name: 'Olaplex N°3 Hair Perfector',
+    product_olaplex_no3_hair_perfector_desc: 'An at-home treatment that dramatically strengthens and repairs damaged hair, restoring its healthy structure and appearance.',
+    olaplex_no3_hair_perfector_long_desc: 'A global bestseller that is not a conditioner, but a pre-shampoo treatment. It visibly strengthens hair, reduces breakage, and improves its look and feel. It is a key step to maintaining healthy hair between salon visits.',
+    olaplex_no3_hair_perfector_benefits: '<ul><li>Visibly repairs and strengthens hair from within</li><li>Reduces breakage and restores a healthy appearance</li><li>Prepares hair for chemical treatments</li><li>Maintains hair integrity between salon services</li></ul>',
+    olaplex_no3_hair_perfector_usage: '<p>Apply to damp, towel-dried hair (not shampooed). Leave on for a minimum of 10 minutes. Then, rinse thoroughly and follow with shampoo and conditioner.</p>',
+    olaplex_no3_hair_perfector_suitable_for: 'All hair types, especially for visibly damaged hair.',
+    // NEW PRODUCTS END (EN)
 
     // Product Detail Modal
     modal_product_details: 'Product Details',
@@ -796,51 +860,6 @@ export const translations: { [lang: string]: TranslationKeys } = {
     modal_how_to_use: 'How to Use',
     modal_suitable_for: 'Suitable For',
     
-    milkshake_integrity_shampoo_long_desc: 'This shampoo is designed to gently cleanse while providing deep nourishment. Its sulfate and paraben-free formula is ideal for maintaining color and hair health.',
-    milkshake_integrity_shampoo_benefits: '<ul><li>Intensively hydrates and nourishes</li><li>Protects hair color from fading</li><li>Leaves hair soft and shiny</li><li>Sulfate and paraben-free</li></ul>',
-    milkshake_integrity_shampoo_usage: '<p>Apply to wet hair, massage gently, and then rinse thoroughly. Repeat the process if necessary.</p>',
-    milkshake_integrity_shampoo_suitable_for: 'All hair types, especially dry and damaged.',
-
-    kerastase_resistance_architecte_shampoo_long_desc: 'A rebuilding shampoo bath for weakened and damaged hair at erosion level 1-2. It helps to restore the hair fiber and strengthens it from within.',
-    kerastase_resistance_architecte_shampoo_benefits: '<ul><li>Repairs the hair fiber deeply</li><li>Increases hair\'s resistance to breakage</li><li>Hair feels firmer and smoother to the touch</li><li>Adds shine and vitality to hair</li></ul>',
-    kerastase_resistance_architecte_shampoo_usage: '<p>Apply to wet hair, create a lather, and rinse thoroughly. For optimal results, follow with a conditioner or mask from the same range.</p>',
-    kerastase_resistance_architecte_shampoo_suitable_for: 'Weakened, damaged, and brittle hair.',
-
-    olaplex_no4c_clarifying_shampoo_long_desc: 'An innovative clarifying shampoo that removes product buildup, impurities, chlorine, and heavy metals from water, all without stripping hair of its moisture.',
-    olaplex_no4c_clarifying_shampoo_benefits: '<ul><li>Deeply cleanses and detoxifies hair and scalp</li><li>Restores volume and shine</li><li>Prepares hair for further treatment (e.g., Olaplex No.3)</li><li>Non-drying and color-safe</li></ul>',
-    olaplex_no4c_clarifying_shampoo_usage: '<p>Use once a week in place of your regular shampoo. Apply to wet hair, focusing on the scalp and working through to the ends. Leave on for up to 5 minutes and rinse thoroughly.</p>',
-    olaplex_no4c_clarifying_shampoo_suitable_for: 'All hair types, especially for those who use a lot of styling products or live in an area with hard water.',
-
-    kerastase_nutritive_masquintense_riche_long_desc: 'A highly concentrated and rich mask that provides intense nourishment for very dry, medium to thick hair. It adds softness, shine, and makes detangling easier.',
-    kerastase_nutritive_masquintense_riche_benefits: '<ul><li>Provides long-lasting hydration and nutrition</li><li>Improves hair elasticity</li><li>Leaves hair incredibly soft and manageable</li><li>Protects against dryness</li></ul>',
-    kerastase_nutritive_masquintense_riche_usage: '<p>After shampooing, apply to towel-dried hair. Massage into lengths and ends, leave on for 5-10 minutes, and rinse thoroughly.</p>',
-    kerastase_nutritive_masquintense_riche_suitable_for: 'Very dry, thick, and unruly hair.',
-
-    olaplex_no8_moisture_mask_long_desc: 'An intensive moisturizing mask with patented Olaplex technology that repairs damaged hair, adding shine, body, and necessary moisture.',
-    olaplex_no8_moisture_mask_benefits: '<ul><li>2x more shine, 4x more hydration</li><li>Strengthens and repairs damaged hair bonds</li><li>Increases volume and fullness</li><li>Fast-acting in 10 minutes</li></ul>',
-    olaplex_no8_moisture_mask_usage: '<p>Apply to clean, damp hair from mid-lengths to ends. Leave on for 10 minutes and rinse thoroughly. Use once a week.</p>',
-    olaplex_no8_moisture_mask_suitable_for: 'All hair types, especially those that are damaged, colored, or dry.',
-
-    gold_argan_oil_long_desc: 'This luxurious hair oil is enriched with pure argan oil that absorbs instantly, giving hair brilliant shine, hydration, and protecting it from external aggressors.',
-    gold_argan_oil_benefits: '<ul><li>Instantly adds shine and softness</li><li>Fights frizz and static</li><li>Provides thermal protection</li><li>Does not leave a greasy feeling</li></ul>',
-    gold_argan_oil_usage: '<p>Apply a small amount to damp or dry hair from mid-lengths to ends. Do not rinse. Style as usual.</p>',
-    gold_argan_oil_suitable_for: 'All hair types, ideal for dry and frizzy hair.',
-
-    milkshake_thermo_protector_long_desc: 'An essential assistant for any heat styling. It creates an invisible protective film on the hair, shielding it from damage from blow dryers, flat irons, and curling wands.',
-    milkshake_thermo_protector_benefits: '<ul><li>Effective protection against high temperatures</li><li>Ultra-light formula that does not weigh down the hair</li><li>Helps prevent breakage and split ends</li><li>Makes styling easier</li></ul>',
-    milkshake_thermo_protector_usage: '<p>Spray evenly onto damp or dry hair from a distance of 20-30 cm before using heat styling tools.</p>',
-    milkshake_thermo_protector_suitable_for: 'All hair types when using heat styling.',
-
-    olaplex_no9_serum_long_desc: 'The first of its kind, this antioxidant serum protects hair from air pollution for 48 hours and provides heat protection. Hair is shinier, easier to manage, and has style memory.',
-    olaplex_no9_serum_benefits: '<ul><li>Antioxidant protection against free radicals</li><li>Heat protection up to 232°C</li><li>Increases shine and eliminates static</li><li>Silicone-free with a lightweight texture</li></ul>',
-    olaplex_no9_serum_usage: '<p>Apply a small amount to damp, towel-dried hair, from ends towards the roots. Use before other styling products.</p>',
-    olaplex_no9_serum_suitable_for: 'All hair types, especially for city dwellers and for dull, unmanageable hair.',
-
-    milkshake_lifestyling_amazing_long_desc: 'A revolutionary spray that uses heat activation to create a waterproof film around the hair. The result is perfectly smooth, shiny hair, protected from humidity and frizz.',
-    milkshake_lifestyling_amazing_benefits: '<ul><li>Eliminates frizz and repels humidity</li><li>Creates a mirror-like shine</li><li>Extends the life of your style</li><li>Heat-activated for maximum effect</li></ul>',
-    milkshake_lifestyling_amazing_usage: '<p>Spray generously on clean, damp hair, dividing it into sections. Do not apply any other products. Style with a blow dryer and brush to activate the product.</p>',
-    milkshake_lifestyling_amazing_suitable_for: 'All hair types, especially for those struggling with frizz and humidity.',
-
     // Instagram
     instagram_title: 'Follow Us',
     instagram_handle: '@papi_hair_design',
