@@ -158,7 +158,7 @@ export const editImageWithGemini = async (
                 parts: [imagePart, textPart],
             },
             config: {
-                responseModalities: [Modality.IMAGE, Modality.TEXT],
+                responseModalities: [Modality.IMAGE],
             },
         });
 

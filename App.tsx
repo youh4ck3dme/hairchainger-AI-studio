@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect, useRef } from 'react';
 
 // Import all components
@@ -141,6 +140,28 @@ const AppContent: React.FC = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [metadata, setMetadata] = useState(getPageMetadata(navigationIntent, t));
     
+    // Service Worker Registration
+    useEffect(() => {
+        if ('serviceWorker' in navigator) {
+            const registerServiceWorker = () => {
+                const swUrl = new URL('/service-worker.js', window.location.origin).href;
+                navigator.serviceWorker.register(swUrl)
+                    .then(registration => {
+                        console.log('ServiceWorker registration successful with scope: ', registration.scope);
+                    })
+                    .catch(error => {
+                        console.log('ServiceWorker registration failed: ', error);
+                    });
+            };
+            if (document.readyState === 'complete') {
+                registerServiceWorker();
+            } else {
+                window.addEventListener('load', registerServiceWorker);
+                return () => window.removeEventListener('load', registerServiceWorker);
+            }
+        }
+    }, []);
+    
     const scrollToSection = (sectionId: string) => {
          setTimeout(() => {
             const section = document.getElementById(sectionId);
@@ -153,14 +174,16 @@ const AppContent: React.FC = () => {
         }, 100);
     };
 
-    // Handles popstate event for browser back/forward buttons
+    // Handles history changes (back/forward buttons, hash changes)
     useEffect(() => {
-        const handlePopState = () => {
+        const handleHistoryChange = () => {
             setNavigationIntent(getIntentFromHash());
         };
-        window.addEventListener('popstate', handlePopState);
+        window.addEventListener('popstate', handleHistoryChange);
+        window.addEventListener('hashchange', handleHistoryChange);
         return () => {
-            window.removeEventListener('popstate', handlePopState);
+            window.removeEventListener('popstate', handleHistoryChange);
+            window.removeEventListener('hashchange', handleHistoryChange);
         };
     }, []); // Empty dependency array means this runs once on mount
 
@@ -181,10 +204,10 @@ const AppContent: React.FC = () => {
                  window.scrollTo({ top: 0, behavior: 'smooth' });
             }
         } else {
-            // Update state and push to history, letting the effect handle the scroll
+            // Update hash and let the event listener handle the state update.
+            // Show loading bar for visual transition.
             setIsLoading(true);
-            history.pushState(null, '', `#${newHash}`);
-            setNavigationIntent(intent);
+            window.location.hash = newHash;
             setTimeout(() => {
                 setIsLoading(false);
             }, 300);

@@ -20,8 +20,7 @@ A high-end, innovative web & mobile platform for the Papi Hair Design salon in K
 - **Frontend:** React 18, TypeScript, Tailwind CSS
 - **AI & Machine Learning:** Google Gemini API for image editing and chat.
 - **State Management:** React Context API
-- **Tooling:** Vite (assumed from modern setup)
-- **Deployment:** Vercel (inferred from `vercel.json`)
+- **Deployment:** Firebase Hosting
 
 ## 🚀 Getting Started
 
@@ -57,6 +56,46 @@ To get a local copy up and running, follow these simple steps.
     ```
     Open [http://localhost:5173](http://localhost:5173) (or your configured port) to view it in the browser.
 
+## 🔥 Deployment to Firebase
+
+This project is configured for easy deployment to Firebase Hosting.
+
+### Prerequisites
+
+- A [Firebase Project](https://console.firebase.google.com/) created.
+- Firebase CLI installed globally:
+  ```bash
+  npm install -g firebase-tools
+  ```
+
+### Deployment Steps
+
+1.  **Login to Firebase:**
+    If you haven't already, log in to your Google account.
+    ```bash
+    firebase login
+    ```
+
+2.  **Configure Project ID:**
+    - Open the `.firebaserc` file in the project root.
+    - Replace the placeholder `"papi-hair-design-prod"` with your actual Firebase Project ID. You can find this in your Firebase project settings.
+    ```json
+    {
+      "projects": {
+        "default": "YOUR-FIREBASE-PROJECT-ID"
+      }
+    }
+    ```
+
+3.  **Deploy:**
+    Run the deploy command from the project root.
+    ```bash
+    firebase deploy --only hosting
+    ```
+
+That's it! The Firebase CLI will provide you with the URL of your live site.
+
+
 ## 📁 Project Structure
 
 The project is organized into a modular and maintainable structure:
@@ -67,7 +106,6 @@ The project is organized into a modular and maintainable structure:
 - **/context:** Global state management using React Context.
 - **/hooks:** Custom React hooks for shared logic.
 - **/services:** API clients and service logic (e.g., `geminiService.ts`).
-- **/lib:** Utility functions and third-party libraries.
 - `App.tsx`: The main application component with routing logic.
 - `index.tsx`: The entry point of the React application.
 - `translations.ts`: Contains all localization strings.

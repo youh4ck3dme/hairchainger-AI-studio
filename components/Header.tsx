@@ -6,7 +6,6 @@ import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
 import { Icon } from './Icons';
 import LiveWidget from './LiveWidget';
-import Logo from './Logo';
 
 interface NavLinkProps {
     intent: NavigationIntent;
@@ -45,22 +44,6 @@ const Header: React.FC<HeaderProps> = ({ onNavigate, isMenuOpen, setIsMenuOpen }
     const { cartCount, setIsCartOpen } = useCart();
     const { isAuthenticated } = useAuth();
     const headerRef = useRef<HTMLElement>(null);
-    const [currentTime, setCurrentTime] = useState('');
-
-    useEffect(() => {
-        const updateClock = () => {
-             const now = new Date();
-             setCurrentTime(now.toLocaleTimeString('sk-SK', {
-                hour: '2-digit',
-                minute: '2-digit',
-                second: '2-digit',
-                hour12: false
-            }));
-        };
-        updateClock();
-        const timerId = setInterval(updateClock, 1000);
-        return () => clearInterval(timerId);
-    }, []);
 
     // FIX: Add an explicit type annotation to `navLinks` to prevent TypeScript from widening the `view` property to `string`.
     const navLinks: { intent: NavigationIntent; labelKey: string }[] = [
@@ -74,13 +57,7 @@ const Header: React.FC<HeaderProps> = ({ onNavigate, isMenuOpen, setIsMenuOpen }
     
     const MobileMenu = () => (
          <div className={`mobile-menu ${isMenuOpen ? 'open' : ''}`}>
-             <div className="flex justify-between items-center p-4 h-20 border-b border-gray-800">
-                <button onClick={() => { onNavigate({ view: 'main' }); setIsMenuOpen(false); }} className="flex items-center gap-2" aria-label="Home">
-                    <Logo className="h-12 w-auto" />
-                     <span className="text-2xl font-mono text-white tracking-widest mt-1">
-                        {currentTime}
-                    </span>
-                </button>
+             <div className="flex justify-end items-center p-4 h-20 border-b border-gray-800">
                  <button onClick={() => setIsMenuOpen(false)} aria-label="Close menu" className="icon-btn">
                     <Icon id="close" className="w-8 h-8 text-gray-300" />
                  </button>
@@ -106,13 +83,9 @@ const Header: React.FC<HeaderProps> = ({ onNavigate, isMenuOpen, setIsMenuOpen }
         >
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex items-center justify-between h-20">
-                    {/* Logo */}
-                    <button onClick={() => onNavigate({ view: 'main' })} className="flex items-center gap-2" aria-label="Home">
-                        <Logo className="h-12 w-auto" />
-                        <span className="hidden sm:block text-2xl font-mono text-white tracking-widest mt-1">
-                            {currentTime}
-                        </span>
-                    </button>
+                    
+                    {/* Empty div as a placeholder to keep nav centered after removing clock */}
+                    <div></div>
 
                     {/* Desktop Navigation */}
                     <nav className="hidden lg:flex items-center gap-6">
