@@ -14,16 +14,13 @@ import ARHairTryOn from './ARHairTryOn';
 
 declare const faceapi: any;
 
-// Fix: Define an interface for the aistudio object to resolve the TypeScript error
-// regarding subsequent property declarations having different types.
-interface AIStudio {
-  hasSelectedApiKey: () => Promise<boolean>;
-  openSelectKey: () => Promise<void>;
-}
-
+// Fix: Fixes a TypeScript error "Subsequent property declarations must have the same type" by defining the `window.aistudio` type inline within the `declare global` block. This avoids potential naming conflicts.
 declare global {
   interface Window {
-    aistudio?: AIStudio;
+    aistudio?: {
+      hasSelectedApiKey: () => Promise<boolean>;
+      openSelectKey: () => Promise<void>;
+    };
   }
 }
 

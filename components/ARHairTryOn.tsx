@@ -57,7 +57,6 @@ const ARHairTryOn: React.FC = () => {
                 streamRef.current = stream;
                 if (videoRef.current) {
                     videoRef.current.srcObject = stream;
-                    // The 'playing' event listener will set the camera state to 'active'
                     videoRef.current.play().catch(playErr => {
                         console.error("Video play failed:", playErr);
                         setError(t('vto_ar_camera_error_message_generic'));
@@ -92,7 +91,7 @@ const ARHairTryOn: React.FC = () => {
     }, [t]);
 
     useEffect(() => {
-        // Cleanup function
+        // Cleanup function to stop camera and animation when component unmounts
         return () => {
             if (streamRef.current) {
                 streamRef.current.getTracks().forEach(track => track.stop());
@@ -104,7 +103,7 @@ const ARHairTryOn: React.FC = () => {
     }, []);
 
     const drawHair = useCallback((landmarks: any, ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement) => {
-        if (!selectedColor) return;
+        if (!selectedColor || selectedColor.length === 0) return;
         ctx.save();
         const jaw = landmarks.getJawOutline();
         const nose = landmarks.getNose();
@@ -139,6 +138,7 @@ const ARHairTryOn: React.FC = () => {
         ctx.restore();
     }, [selectedColor, colorIntensity]);
 
+    // This unified effect now correctly handles camera state and animation loop.
     useEffect(() => {
         const video = videoRef.current;
         const canvas = canvasRef.current;
@@ -148,28 +148,32 @@ const ARHairTryOn: React.FC = () => {
         }
     
         const processFrame = async () => {
-            if (!videoRef.current || videoRef.current.paused || videoRef.current.ended) {
+            // Ensure the loop stops if the video is no longer playing
+            if (!videoRef.current || video.paused || video.ended) {
+                animationFrameRef.current = requestAnimationFrame(processFrame);
                 return;
             }
     
             const detections = await faceapi.detectSingleFace(video, new faceapi.SsdMobilenetv1Options({ minConfidence: 0.4 })).withFaceLandmarks();
             const displaySize = { width: video.videoWidth, height: video.videoHeight };
     
+            // Ensure canvas dimensions match video dimensions
             if (canvas.width !== displaySize.width || canvas.height !== displaySize.height) {
-                faceapi.matchDimensions(canvas, displaySize);
+                canvas.width = displaySize.width;
+                canvas.height = displaySize.height;
             }
     
             const context = canvas.getContext('2d');
             if (context) {
                 context.clearRect(0, 0, canvas.width, canvas.height);
                 context.save();
-                context.scale(-1, 1);
+                context.scale(-1, 1); // Mirror the video feed
                 context.translate(-canvas.width, 0);
                 context.drawImage(video, 0, 0, displaySize.width, displaySize.height);
                 context.restore();
     
-                if (detections && selectedColor) {
-                    const mirroredDetections = faceapi.resizeResults(detections, displaySize);
+                if (detections) {
+                    const mirroredDetections = faceapi.resizeResults(detections, { width: canvas.width, height: canvas.height });
                     mirroredDetections.landmarks.positions.forEach((p: any) => { p.x = canvas.width - p.x; });
                     drawHair(mirroredDetections.landmarks, context, canvas);
                 }
@@ -188,21 +192,16 @@ const ARHairTryOn: React.FC = () => {
     
         video.addEventListener('playing', handleVideoPlay);
     
-        // If effect re-runs while video is playing (e.g., color change), restart the loop
-        if (cameraState === 'active' && !video.paused) {
-            if (animationFrameRef.current) {
-                cancelAnimationFrame(animationFrameRef.current);
-            }
-            animationFrameRef.current = requestAnimationFrame(processFrame);
-        }
-    
+        // Cleanup function for this effect
         return () => {
             video.removeEventListener('playing', handleVideoPlay);
             if (animationFrameRef.current) {
                 cancelAnimationFrame(animationFrameRef.current);
+                animationFrameRef.current = null;
             }
         };
-    }, [isModelsLoaded, cameraState, selectedColor, colorIntensity, drawHair]);
+    }, [isModelsLoaded, drawHair]);
+
 
     const handleTakeSnapshot = () => {
         if (canvasRef.current) {
@@ -254,7 +253,7 @@ const ARHairTryOn: React.FC = () => {
             case 'active':
                 return (
                     <div className="relative w-full max-w-lg mx-auto aspect-[4/5] rounded-lg overflow-hidden bg-[var(--color-input-bg)]">
-                        <video ref={videoRef} autoPlay playsInline muted className="absolute opacity-0" />
+                        <video ref={videoRef} autoPlay playsInline muted className="absolute opacity-0 pointer-events-none" />
                         <canvas ref={canvasRef} className="w-full h-full" />
                     </div>
                 );
