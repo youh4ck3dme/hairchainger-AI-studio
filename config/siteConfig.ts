@@ -15,7 +15,7 @@ export const siteConfig = {
     }
   },
   company: {
-    name: 'Papi Hair Design PRO',
+    name: 'PAPI HAIR DESIGN',
     descriptionId: 'footer_companyDescription',
     phone: '+421949459624',
     email: 'papihairdesign@gmail.com',

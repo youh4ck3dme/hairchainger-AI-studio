@@ -907,7 +907,7 @@
         position: fixed;
         bottom: calc(env(safe-area-inset-bottom, 0) + 1.5rem);
         right: 1.5rem;
-        width: 4.5rem; height: 4.5rem; /* Slightly larger */
+        width: 2.7rem; height: 2.7rem; /* 40% smaller */
         border-radius: 50%;
         background-color: var(--color-accent);
         color: black;
@@ -940,15 +940,14 @@
       }
       
       .chat-bubble svg {
-        width: 2.25rem;
-        height: 2.25rem;
-        transform: translateZ(25px); /* Lift icon off the surface */
+        width: 1.35rem; height: 1.35rem; /* 40% smaller */
+        transform: translateZ(15px); /* Adjusted */
         transition: transform 0.3s ease;
         filter: drop-shadow(0 4px 4px rgba(0,0,0,0.4));
       }
       
       .chat-bubble:hover svg {
-        transform: translateZ(35px) scale(1.05);
+        transform: translateZ(21px) scale(1.05); /* Adjusted */
       }
       
       /* Glare effect */

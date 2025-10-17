@@ -1,4 +1,4 @@
-# Papi Hair Design PRO - Web & Mobile Platform
+# PAPI HAIR DESIGN - Web & Mobile Platform
 
 ![Papi Hair Design Logo](/assets/logo.webp)
 
@@ -35,8 +35,8 @@ To get a local copy up and running, follow these simple steps.
 
 1.  **Clone the repository:**
     ```bash
-    git clone https://github.com/your-username/papi-hair-design-pro.git
-    cd papi-hair-design-pro
+    git clone https://github.com/your-username/papi-hair-design.git
+    cd papi-hair-design
     ```
 
 2.  **Install dependencies:**

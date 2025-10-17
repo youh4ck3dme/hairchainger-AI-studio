@@ -1,4 +1,4 @@
-const CACHE_NAME = 'papi-hair-design-pro-v1.1';
+const CACHE_NAME = 'papi-hair-design-v1.1';
 const URLS_TO_CACHE = [
   '/',
   '/index.html',

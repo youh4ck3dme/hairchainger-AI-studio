@@ -64,7 +64,7 @@ const InstagramFeed: React.FC = () => {
                         <div className="ig-post-wrapper">
                             <blockquote 
                                 className="instagram-media"
-                                data-instgrm-permalink="https://www.instagram.com/p/DN-ld-yCICu/"
+                                data-instgrm-permalink="https://www.instagram.com/p/DN-ld-yCICu/?utm_source=ig_embed"
                                 data-instgrm-version="14">
                             </blockquote>
                         </div>
