@@ -31,6 +31,7 @@ const ChatAssistant: React.FC<ChatAssistantProps> = ({ onNavigate }) => {
     const messagesEndRef = useRef<HTMLDivElement>(null);
     const inputRef = useRef<HTMLInputElement>(null);
     const fileInputRef = useRef<HTMLInputElement>(null);
+    const bubbleRef = useRef<HTMLButtonElement>(null);
 
     useEffect(() => {
         messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -153,6 +154,31 @@ const ChatAssistant: React.FC<ChatAssistantProps> = ({ onNavigate }) => {
         }
     };
 
+    const handleMouseMove = (e: React.MouseEvent<HTMLButtonElement>) => {
+        const bubble = bubbleRef.current;
+        if (!bubble) return;
+        const rect = bubble.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        
+        const maxRotate = 15; // Max rotation in degrees
+        const rotateX = (y - centerY) / centerY * -maxRotate;
+        const rotateY = (x - centerX) / centerX * maxRotate;
+
+        bubble.style.setProperty('--rotate-x', `${rotateX}deg`);
+        bubble.style.setProperty('--rotate-y', `${rotateY}deg`);
+    };
+
+    const handleMouseLeave = () => {
+        const bubble = bubbleRef.current;
+        if (!bubble) return;
+        // Smoothly transition back by setting variables
+        bubble.style.setProperty('--rotate-x', '0deg');
+        bubble.style.setProperty('--rotate-y', '0deg');
+    };
+
     const ChatWindow = () => (
          <div 
             className={`chat-window ${!isOpen ? 'hidden' : ''}`} 
@@ -249,9 +275,12 @@ const ChatAssistant: React.FC<ChatAssistantProps> = ({ onNavigate }) => {
     return (
         <>
             <button
+                ref={bubbleRef}
                 onClick={() => setIsOpen(true)}
                 className="chat-bubble"
                 aria-label={t('chat_open')}
+                onMouseMove={handleMouseMove}
+                onMouseLeave={handleMouseLeave}
             >
                 <Icon id="message-circle" className="w-8 h-8 text-black" />
             </button>

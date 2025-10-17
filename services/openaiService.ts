@@ -81,6 +81,10 @@ export const editImageWithDallE = async (
 
     } catch (error: any) {
         console.error('Error editing image with OpenAI API:', error);
+        // This specifically catches network errors like CORS failures.
+        if (error instanceof TypeError && error.message === 'Failed to fetch') {
+            return { data: null, error: "vto_error_openai_network" };
+        }
         return { data: null, error: "api_unexpectedError" };
     }
 };

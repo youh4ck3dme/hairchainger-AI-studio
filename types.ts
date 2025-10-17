@@ -53,3 +53,17 @@ export interface ChatMessage {
   actions?: ChatAction[];
   isLoading?: boolean;
 }
+// Fix: The AIStudio interface and global Window augmentation are now centralized here.
+// By declaring AIStudio inside `declare global`, it becomes a globally available type,
+// preventing "Subsequent property declarations must have the same type" errors that can
+// occur when multiple modules declare globals.
+declare global {
+  interface AIStudio {
+    hasSelectedApiKey: () => Promise<boolean>;
+    openSelectKey: () => Promise<void>;
+  }
+
+  interface Window {
+    aistudio?: AIStudio;
+  }
+}

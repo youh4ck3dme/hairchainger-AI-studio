@@ -907,19 +907,69 @@
         position: fixed;
         bottom: calc(env(safe-area-inset-bottom, 0) + 1.5rem);
         right: 1.5rem;
-        width: 4rem; height: 4rem;
+        width: 4.5rem; height: 4.5rem; /* Slightly larger */
         border-radius: 50%;
         background-color: var(--color-accent);
         color: black;
         display: grid;
         place-items: center;
-        box-shadow: var(--color-shadow-lg);
-        border: none;
+        border: 2px solid #b89b31;
         cursor: pointer;
         z-index: 100;
-        transition: transform 0.2s ease;
+        /* 3D & Parallax styles */
+        perspective: 800px;
+        transform-style: preserve-3d;
+        transition: transform 0.2s ease, box-shadow 0.3s ease;
+        animation: pulse-glow 3.5s infinite ease-in-out;
+        overflow: hidden; /* For glare effect */
       }
-      .chat-bubble:hover { transform: scale(1.1); }
+      
+      @keyframes pulse-glow {
+        0%, 100% {
+          box-shadow: 0 0 10px rgba(212, 175, 55, 0.4), 0 0 20px rgba(212, 175, 55, 0.2);
+        }
+        50% {
+          box-shadow: 0 0 25px rgba(212, 175, 55, 0.7), 0 0 50px rgba(212, 175, 55, 0.4);
+        }
+      }
+
+      .chat-bubble:hover {
+        transform: scale(1.15) rotateX(var(--rotate-x, 0deg)) rotateY(var(--rotate-y, 0deg));
+        animation-play-state: paused;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.5), 0 0 40px rgba(212, 175, 55, 0.8);
+      }
+      
+      .chat-bubble svg {
+        width: 2.25rem;
+        height: 2.25rem;
+        transform: translateZ(25px); /* Lift icon off the surface */
+        transition: transform 0.3s ease;
+        filter: drop-shadow(0 4px 4px rgba(0,0,0,0.4));
+      }
+      
+      .chat-bubble:hover svg {
+        transform: translateZ(35px) scale(1.05);
+      }
+      
+      /* Glare effect */
+      .chat-bubble::after {
+        content: '';
+        position: absolute;
+        top: -20%;
+        left: -20%;
+        width: 60%;
+        height: 150%;
+        background: linear-gradient(to right, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 100%);
+        transform: rotate(25deg);
+        transition: transform 0.4s ease-out;
+        opacity: 0;
+        pointer-events: none;
+      }
+      
+      .chat-bubble:hover::after {
+        opacity: 1;
+      }
+
       .chat-window {
         position: fixed;
         bottom: calc(env(safe-area-inset-bottom, 0) + 6.5rem);

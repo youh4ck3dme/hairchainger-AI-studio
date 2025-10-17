@@ -17,18 +17,10 @@ import ApiKeyModal from './ApiKeyModal';
 
 declare const faceapi: any;
 
-// Fix: Define an interface for the aistudio object to resolve global type conflicts.
-// This ensures type consistency for window.aistudio across the application.
-interface AIStudio {
-  hasSelectedApiKey: () => Promise<boolean>;
-  openSelectKey: () => Promise<void>;
-}
-
-declare global {
-  interface Window {
-    aistudio?: AIStudio;
-  }
-}
+// Fix: The AIStudio interface and global Window augmentation were moved to `types.ts`
+// to create a single source of truth for this global type. This resolves the
+// "Subsequent property declarations must have the same type" error which occurs
+// when a global type is declared in multiple module scopes.
 
 interface VirtualTryOnProps {
     onNavigate: (intent: NavigationIntent) => void;
