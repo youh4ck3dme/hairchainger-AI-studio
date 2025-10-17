@@ -159,6 +159,8 @@ export const translations: { [lang: string]: TranslationKeys } = {
     vto_error_no_api_key: 'Služba je dočasne nedostupná. Skúste to prosím neskôr.',
     vto_error_safety: 'Obsah bol z bezpečnostných dôvodov zablokovaný. Skúste prosím inú fotku alebo popis.',
     vto_error_invalid_file_type: 'Nahrajte prosím obrázkový súbor (JPEG, PNG).',
+    vto_error_quota: 'Prekročili ste limit požiadaviek na AI. Prosím, vyberte iný API kľúč alebo to skúste neskôr. Viac informácií o fakturácii nájdete v dokumentácii.',
+    vto_error_bad_key: 'Vybraný API kľúč je neplatný alebo nemá prístup k tomuto modelu. Prosím, vyberte iný kľúč.',
     vto_success_title: 'Hotovo!',
     vto_success_message: 'Váš nový vzhľad bol úspešne vygenerovaný.',
     api_unexpectedError: 'Vyskytla sa neočakávaná chyba. Skúste to prosím neskôr.',
@@ -194,6 +196,10 @@ export const translations: { [lang: string]: TranslationKeys } = {
     vto_ar_color_sunset_orange: 'Oranžová Západu Slnka',
     vto_my_looks_title: 'Moje Uložené Vzhľady',
     vto_view_look: 'Zobraziť tento vzhľad',
+    vto_api_key_required_title: 'Vyžaduje sa API Kľúč',
+    vto_api_key_required_desc: 'Táto AI funkcia vyžaduje osobný API kľúč z dôvodu limitov používania. Vyberte si prosím svoj kľúč, aby ste mohli pokračovať. Používanie podlieha fakturačným pravidlám spoločnosti Google.',
+    vto_api_key_select_button: 'Vybrať API Kľúč',
+    vto_api_key_billing_link: 'Informácie o fakturácii',
     
     // Inspiration Prompts
     inspiration_gatsby_title: 'Gatsby Glamour',
@@ -675,6 +681,8 @@ export const translations: { [lang: string]: TranslationKeys } = {
     vto_error_no_api_key: 'This service is temporarily unavailable. Please try again later.',
     vto_error_safety: 'The content was blocked for safety reasons. Please try a different photo or description.',
     vto_error_invalid_file_type: 'Please upload an image file (JPEG, PNG).',
+    vto_error_quota: 'You have exceeded the request limit for the AI. Please select a different API key or try again later. For more billing information, see the documentation.',
+    vto_error_bad_key: 'The selected API key is invalid or does not have access to this model. Please select a different key.',
     vto_success_title: 'Done!',
     vto_success_message: 'Your new look has been successfully generated.',
     api_unexpectedError: 'An unexpected error occurred. Please try again later.',
@@ -710,6 +718,10 @@ export const translations: { [lang: string]: TranslationKeys } = {
     vto_ar_color_sunset_orange: 'Sunset Orange',
     vto_my_looks_title: 'My Saved Looks',
     vto_view_look: 'View this look',
+    vto_api_key_required_title: 'API Key Required',
+    vto_api_key_required_desc: 'This AI feature requires a personal API key due to usage limits. Please select your key to proceed. Usage is subject to Google\'s billing policies.',
+    vto_api_key_select_button: 'Select API Key',
+    vto_api_key_billing_link: 'Billing Information',
     
     // Inspiration Prompts
     inspiration_gatsby_title: 'Gatsby Glamour',
@@ -1027,7 +1039,7 @@ export const translations: { [lang: string]: TranslationKeys } = {
     onboarding_step1_text: 'Upload your photo and experiment with new hairstyles and colors using our artificial intelligence.',
     onboarding_step2_title: 'Exclusive Products',
     onboarding_step2_text: 'Discover our e-shop with premium products that we also use in the salon, and treat yourself to professional care at home.',
-    onboarding_step3_title: 'VIP Club',
+    onboarding_step3_title: 'VIP Klub',
     onboarding_step3_text: 'Join our loyalty program and get access to exclusive discounts, rewards, and special promotions.',
 
     // SEO Meta Tags

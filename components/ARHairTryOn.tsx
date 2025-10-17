@@ -57,9 +57,8 @@ const ARHairTryOn: React.FC = () => {
                 streamRef.current = stream;
                 if (videoRef.current) {
                     videoRef.current.srcObject = stream;
-                    videoRef.current.play().then(() => {
-                         setCameraState('active');
-                    }).catch(playErr => {
+                    // The 'playing' event listener will set the camera state to 'active'
+                    videoRef.current.play().catch(playErr => {
                         console.error("Video play failed:", playErr);
                         setError(t('vto_ar_camera_error_message_generic'));
                         setCameraState('error');
@@ -143,38 +142,66 @@ const ARHairTryOn: React.FC = () => {
     useEffect(() => {
         const video = videoRef.current;
         const canvas = canvasRef.current;
-        if (isModelsLoaded && cameraState === 'active' && video && canvas) {
+    
+        if (!isModelsLoaded || !video || !canvas) {
+            return;
+        }
+    
+        const processFrame = async () => {
+            if (!videoRef.current || videoRef.current.paused || videoRef.current.ended) {
+                return;
+            }
+    
+            const detections = await faceapi.detectSingleFace(video, new faceapi.SsdMobilenetv1Options({ minConfidence: 0.4 })).withFaceLandmarks();
             const displaySize = { width: video.videoWidth, height: video.videoHeight };
-            faceapi.matchDimensions(canvas, displaySize);
+    
+            if (canvas.width !== displaySize.width || canvas.height !== displaySize.height) {
+                faceapi.matchDimensions(canvas, displaySize);
+            }
+    
             const context = canvas.getContext('2d');
-            if (!context) return;
-
-            const processFrame = async () => {
-                if (video.paused || video.ended || cameraState !== 'active') return;
-                const detections = await faceapi.detectSingleFace(video, new faceapi.SsdMobilenetv1Options({minConfidence: 0.4})).withFaceLandmarks();
-                
+            if (context) {
                 context.clearRect(0, 0, canvas.width, canvas.height);
                 context.save();
                 context.scale(-1, 1);
                 context.translate(-canvas.width, 0);
                 context.drawImage(video, 0, 0, displaySize.width, displaySize.height);
                 context.restore();
-
+    
                 if (detections && selectedColor) {
                     const mirroredDetections = faceapi.resizeResults(detections, displaySize);
                     mirroredDetections.landmarks.positions.forEach((p: any) => { p.x = canvas.width - p.x; });
                     drawHair(mirroredDetections.landmarks, context, canvas);
                 }
-                animationFrameRef.current = requestAnimationFrame(processFrame);
-            };
-            processFrame();
-
-            return () => {
-                if (animationFrameRef.current) {
-                    cancelAnimationFrame(animationFrameRef.current);
-                }
-            };
+            }
+    
+            animationFrameRef.current = requestAnimationFrame(processFrame);
+        };
+    
+        const handleVideoPlay = () => {
+            setCameraState('active');
+            if (animationFrameRef.current) {
+                cancelAnimationFrame(animationFrameRef.current);
+            }
+            animationFrameRef.current = requestAnimationFrame(processFrame);
+        };
+    
+        video.addEventListener('playing', handleVideoPlay);
+    
+        // If effect re-runs while video is playing (e.g., color change), restart the loop
+        if (cameraState === 'active' && !video.paused) {
+            if (animationFrameRef.current) {
+                cancelAnimationFrame(animationFrameRef.current);
+            }
+            animationFrameRef.current = requestAnimationFrame(processFrame);
         }
+    
+        return () => {
+            video.removeEventListener('playing', handleVideoPlay);
+            if (animationFrameRef.current) {
+                cancelAnimationFrame(animationFrameRef.current);
+            }
+        };
     }, [isModelsLoaded, cameraState, selectedColor, colorIntensity, drawHair]);
 
     const handleTakeSnapshot = () => {

@@ -14,12 +14,26 @@ import ARHairTryOn from './ARHairTryOn';
 
 declare const faceapi: any;
 
+// Fix: Define an interface for the aistudio object to resolve the TypeScript error
+// regarding subsequent property declarations having different types.
+interface AIStudio {
+  hasSelectedApiKey: () => Promise<boolean>;
+  openSelectKey: () => Promise<void>;
+}
+
+declare global {
+  interface Window {
+    aistudio?: AIStudio;
+  }
+}
+
 interface VirtualTryOnProps {
     onNavigate: (intent: NavigationIntent) => void;
 }
 
 type FaceDetectorStatus = 'loading' | 'ready' | 'checking' | 'error';
 type VtoMode = 'aiEdit' | 'arColor';
+type ApiKeyStatus = 'unknown' | 'checking' | 'selected' | 'required';
 
 const VirtualTryOn: React.FC<VirtualTryOnProps> = ({ onNavigate }) => {
     const { t } = useTranslation();
@@ -30,6 +44,7 @@ const VirtualTryOn: React.FC<VirtualTryOnProps> = ({ onNavigate }) => {
     const { userImageForTryOn, setUserImageForTryOn, userImageMimeType, setUserImageMimeType, stylePromptForTryOn, setStylePromptForTryOn } = useChat();
 
     const [vtoMode, setVtoMode] = useState<VtoMode>('aiEdit');
+    const [apiKeyStatus, setApiKeyStatus] = useState<ApiKeyStatus>('checking');
     const [sourceImage, setSourceImage] = useState<string | null>(null);
     const [sourceImageType, setSourceImageType] = useState<string | null>(null);
     const [generatedImage, setGeneratedImage] = useState<string | null>(null);
@@ -38,6 +53,20 @@ const VirtualTryOn: React.FC<VirtualTryOnProps> = ({ onNavigate }) => {
     const fileInputRef = useRef<HTMLInputElement>(null);
     const [faceDetectorStatus, setFaceDetectorStatus] = useState<FaceDetectorStatus>('loading');
     const [lastPrompt, setLastPrompt] = useState<string | null>(null); // State for 'Try Again'
+
+    useEffect(() => {
+        if (vtoMode === 'aiEdit') {
+            const checkApiKey = async () => {
+                setApiKeyStatus('checking');
+                if (window.aistudio && (await window.aistudio.hasSelectedApiKey())) {
+                    setApiKeyStatus('selected');
+                } else {
+                    setApiKeyStatus('required');
+                }
+            };
+            checkApiKey();
+        }
+    }, [vtoMode]);
 
     const handleGenerate = useCallback(async (finalPrompt: string) => {
         if (!sourceImage || !finalPrompt) {
@@ -57,6 +86,9 @@ const VirtualTryOn: React.FC<VirtualTryOnProps> = ({ onNavigate }) => {
             addNotification({ type: 'success', title: t('vto_success_title'), message: t('vto_success_message') });
         } else {
             addNotification({ type: 'error', title: t('vto_error_title'), message: t(result.error || 'api_unexpectedError') });
+            if (result.error === 'vto_error_quota' || result.error === 'vto_error_bad_key') {
+                setApiKeyStatus('required');
+            }
         }
 
         setIsLoading(false);
@@ -81,13 +113,15 @@ const VirtualTryOn: React.FC<VirtualTryOnProps> = ({ onNavigate }) => {
 
     useEffect(() => {
         if (userImageForTryOn && stylePromptForTryOn && userImageMimeType) {
-            setVtoMode('aiEdit'); // Switch to edit mode if coming from chat
+            setVtoMode('aiEdit');
             setSourceImage(userImageForTryOn);
             setSourceImageType(userImageMimeType);
-            handleGenerate(stylePromptForTryOn);
+            if (apiKeyStatus === 'selected') {
+                handleGenerate(stylePromptForTryOn);
+            }
             setUserImageForTryOn(null); setUserImageMimeType(null); setStylePromptForTryOn(null);
         }
-    }, [userImageForTryOn, stylePromptForTryOn, userImageMimeType, handleGenerate, setUserImageForTryOn, setUserImageMimeType, setStylePromptForTryOn]);
+    }, [userImageForTryOn, stylePromptForTryOn, userImageMimeType, handleGenerate, setUserImageForTryOn, setUserImageMimeType, setStylePromptForTryOn, apiKeyStatus]);
 
     const processFile = useCallback(async (file: File) => {
         if (!file || !file.type.startsWith('image/')) {
@@ -158,7 +192,47 @@ const VirtualTryOn: React.FC<VirtualTryOnProps> = ({ onNavigate }) => {
 
     const uploaderStateText = faceDetectorStatus === 'loading' ? t('vto_face_api_loading_models') : t('vto_upload_cta');
     
-    const renderAiEdit = () => (
+    const handleSelectApiKey = async () => {
+        if (window.aistudio) {
+            await window.aistudio.openSelectKey();
+            // Optimistically assume key selection was successful
+            setApiKeyStatus('selected');
+        }
+    };
+
+    const renderAiEdit = () => {
+        if (apiKeyStatus === 'checking') {
+            return (
+                <div className="min-h-[400px] flex items-center justify-center">
+                    <Icon id="loader" className="w-12 h-12 text-gray-500 animate-spin" />
+                </div>
+            );
+        }
+
+        if (apiKeyStatus === 'required') {
+            return (
+                <div className="min-h-[400px] flex flex-col items-center justify-center text-center p-8">
+                    <Icon id="wand" className="w-16 h-16 text-[var(--color-accent)] mb-4" />
+                    <h3 className="text-2xl font-bold text-white mb-2">{t('vto_api_key_required_title')}</h3>
+                    <p className="text-gray-400 mb-6 max-w-sm">{t('vto_api_key_required_desc')}</p>
+                    <div className="flex flex-col items-center gap-4">
+                        <button onClick={handleSelectApiKey} className="btn-primary">
+                            <span>{t('vto_api_key_select_button')}</span>
+                        </button>
+                        <a 
+                            href="https://ai.google.dev/gemini-api/docs/billing" 
+                            target="_blank" 
+                            rel="noopener noreferrer" 
+                            className="text-sm text-gray-400 hover:text-[var(--color-accent)] underline"
+                        >
+                            {t('vto_api_key_billing_link')}
+                        </a>
+                    </div>
+                </div>
+            );
+        }
+
+        return (
          <>
             {!sourceImage ? (
                 <div className="min-h-[400px] flex items-center justify-center" onDrop={handleDrop} onDragOver={handleDragEvents} onDragEnter={() => setIsDraggingOver(true)} onDragLeave={() => setIsDraggingOver(false)}>
@@ -232,6 +306,7 @@ const VirtualTryOn: React.FC<VirtualTryOnProps> = ({ onNavigate }) => {
             )}
         </>
     );
+    }
 
     return (
         <section ref={ref} id="virtual-try-on" className={`min-h-screen flex flex-col items-center justify-center py-20 transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'}`}>

@@ -1,3 +1,5 @@
+
+
 import React, { useState, useEffect, useRef } from 'react';
 
 // Import all components
@@ -139,28 +141,6 @@ const AppContent: React.FC = () => {
     const [isLoading, setIsLoading] = useState(false);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [metadata, setMetadata] = useState(getPageMetadata(navigationIntent, t));
-    
-    // Service Worker Registration
-    useEffect(() => {
-        if ('serviceWorker' in navigator) {
-            const registerServiceWorker = () => {
-                const swUrl = new URL('/service-worker.js', window.location.origin).href;
-                navigator.serviceWorker.register(swUrl)
-                    .then(registration => {
-                        console.log('ServiceWorker registration successful with scope: ', registration.scope);
-                    })
-                    .catch(error => {
-                        console.log('ServiceWorker registration failed: ', error);
-                    });
-            };
-            if (document.readyState === 'complete') {
-                registerServiceWorker();
-            } else {
-                window.addEventListener('load', registerServiceWorker);
-                return () => window.removeEventListener('load', registerServiceWorker);
-            }
-        }
-    }, []);
     
     const scrollToSection = (sectionId: string) => {
          setTimeout(() => {

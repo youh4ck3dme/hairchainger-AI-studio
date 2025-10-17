@@ -116,13 +116,13 @@ const ElegantLinesEntry: React.FC<ElegantLinesEntryProps> = ({ onEnter }) => {
                     onMouseMove={handleMouseMove}
                     onMouseLeave={handleMouseLeave}
                     className={`entry-button ${isContentVisible ? 'visible' : ''} ${isExiting ? 'exiting' : ''}`}
-                    aria-label="Enter SALON H4CK3D DESIGN"
+                    aria-label="Enter Papi Hair Design"
                 >
                     <canvas ref={buttonCanvasRef} className="entry-button-canvas" />
-                    <span ref={textRef} className="entry-text-layer text-3d">SALON</span>
+                    <span ref={textRef} className="entry-text-layer text-3d">PAPI</span>
                 </button>
                 <h2 className={`entry-subtitle sheen-effect ${isContentVisible ? 'visible' : ''} ${isExiting ? 'exiting' : ''}`}>
-                    H4CK3D DESIGN
+                    Hair Design
                 </h2>
             </div>
         </div>

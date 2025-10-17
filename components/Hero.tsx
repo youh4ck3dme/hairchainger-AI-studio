@@ -43,7 +43,7 @@ const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
                             onMouseMove={handleMouseMove}
                         >
                            <h1 className="hero-title">
-                                SALON H4CK3D DESIGN
+                                PAPI HAIR DESIGN
                            </h1>
                         </div>
 

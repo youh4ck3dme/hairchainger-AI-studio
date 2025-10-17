@@ -164,63 +164,63 @@ export const products: Product[] = [
         nameId: 'product_gold_hydration_shampoo_name',
         descriptionId: 'product_gold_hydration_shampoo_desc',
         price: 25.90,
-        image: 'https://goldhair.sk/data/product/145/shampoo-hydration-250ml-1_j21.webp'
+        image: '/assets/product-gold-hydration-shampoo.jpg'
     },
     {
         id: 'kerastase_genesis_bain_hydra_fortifiant',
         nameId: 'product_kerastase_genesis_bain_hydra_fortifiant_name',
         descriptionId: 'product_kerastase_genesis_bain_hydra_fortifiant_desc',
         price: 26.50,
-        image: 'https://goldhair.sk/data/product/32/81530_3474636854128_j21.webp'
+        image: '/assets/product-kerastase-genesis-shampoo.jpg'
     },
     {
         id: 'milkshake_color_maintainer_shampoo',
         nameId: 'product_milkshake_color_maintainer_shampoo_name',
         descriptionId: 'product_milkshake_color_maintainer_shampoo_desc',
         price: 16.20,
-        image: 'https://goldhair.sk/data/product/198/color-maintainer-shampoo-300ml_j21.webp'
+        image: '/assets/product-milkshake-color-shampoo.jpg'
     },
     {
         id: 'gold_hydration_conditioner',
         nameId: 'product_gold_hydration_conditioner_name',
         descriptionId: 'product_gold_hydration_conditioner_desc',
         price: 27.90,
-        image: 'https://goldhair.sk/data/product/146/conditioner-hydration-250ml-1_j21.webp'
+        image: '/assets/product-gold-hydration-conditioner.jpg'
     },
     {
         id: 'olaplex_no5_conditioner',
         nameId: 'product_olaplex_no5_conditioner_name',
         descriptionId: 'product_olaplex_no5_conditioner_desc',
         price: 29.50,
-        image: 'https://goldhair.sk/data/product/231/olaplex-no-5_j21.webp'
+        image: '/assets/product-olaplex-no5.jpg'
     },
     {
         id: 'kerastase_elixir_ultime_oil',
         nameId: 'product_kerastase_elixir_ultime_oil_name',
         descriptionId: 'product_kerastase_elixir_ultime_oil_desc',
         price: 42.00,
-        image: 'https://goldhair.sk/data/product/25/elixir-ultime-le-huile-originale-100-ml_j21.webp'
+        image: '/assets/product-kerastase-elixir-oil.jpg'
     },
     {
         id: 'gold_ten_in_one',
         nameId: 'product_gold_ten_in_one_name',
         descriptionId: 'product_gold_ten_in_one_desc',
         price: 24.90,
-        image: 'https://goldhair.sk/data/product/156/gold-ten-in-one_j21.webp'
+        image: '/assets/product-gold-ten-in-one.jpg'
     },
     {
         id: 'olaplex_no6_bond_smoother',
         nameId: 'product_olaplex_no6_bond_smoother_name',
         descriptionId: 'product_olaplex_no6_bond_smoother_desc',
         price: 29.50,
-        image: 'https://goldhair.sk/data/product/232/olaplex-no-6-bond-smoother_j21.webp'
+        image: '/assets/product-olaplex-no6.jpg'
     },
     {
         id: 'olaplex_no3_hair_perfector',
         nameId: 'product_olaplex_no3_hair_perfector_name',
         descriptionId: 'product_olaplex_no3_hair_perfector_desc',
         price: 29.50,
-        image: 'https://goldhair.sk/data/product/230/olaplex-no-3-hair-perfector-100-ml_j21.webp'
+        image: '/assets/product-olaplex-no3.jpg'
     }
 ];
 
@@ -347,16 +347,16 @@ export const hairchangerStyles = [
 ];
 
 export const galleryImages: { src: string; alt: string }[] = [
-    { src: 'https://source.unsplash.com/800x1000?woman+hairstyle,portrait', alt: 'Elegantná modelka s retro vlnami v štýle 20. rokov.' },
-    { src: 'https://source.unsplash.com/800x1000?hair+fashion,model', alt: 'Modelka s extravagantným vysokým copom v platinovej blond farbe.' },
-    { src: 'https://source.unsplash.com/800x1000?beautiful+hair,wavy', alt: 'Modelka s dlhými, vlnitými a vrstvenými vlasmi.' },
-    { src: 'https://source.unsplash.com/800x1000?balayage+hair,closeup,style', alt: 'Detailný záber na vlasy s technikou balayage.' },
-    { src: 'https://source.unsplash.com/800x1000?fashion+hairstyle,woman,edgy', alt: 'Modelka s rebelským, strapatým rockovým účesom.' },
-    { src: 'https://source.unsplash.com/800x1000?modern+haircut,woman,style', alt: 'Žena s moderným účesom a ofinou typu "curtain bangs".' },
-    { src: 'https://source.unsplash.com/800x1000?blonde+hair+model,portrait', alt: 'Modelka s dokonalou blond farbou a jemnými vlnami.' },
-    { src: 'https://source.unsplash.com/800x1000?silver+hair,fantasy+portrait,woman', alt: 'Modelka s dlhými, dokonale rovnými striebornými vlasmi v štýle elfa.' },
-    { src: 'https://source.unsplash.com/800x1000?creative+hairstyle,neon,futuristic', alt: 'Futuristický cyberpunkový účes s neónovými farbami.' },
-    { src: 'https://source.unsplash.com/800x1000?elegant+updo,hairstyle,woman', alt: 'Žena s jemným, romantickým účesom s voľnými vlnami.' },
+    { src: '/assets/papi-inspiration-gatsby.jpg', alt: 'Elegantná modelka s retro vlnami v štýle 20. rokov.' },
+    { src: '/assets/papi-alterego-popdiva.jpg', alt: 'Modelka s extravagantným vysokým copom v platinovej blond farbe.' },
+    { src: '/assets/papi-style-w-longwavy.jpg', alt: 'Modelka s dlhými, vlnitými a vrstvenými vlasmi.' },
+    { src: '/assets/papi-ig-2.jpg', alt: 'Detailný záber na vlasy s technikou balayage.' },
+    { src: '/assets/papi-inspiration-rockstar.jpg', alt: 'Modelka s rebelským, strapatým rockovým účesom.' },
+    { src: '/assets/papi-style-w-curtainbangs.jpg', alt: 'Žena s moderným účesom a ofinou typu "curtain bangs".' },
+    { src: '/assets/papi-ig-4.jpg', alt: 'Modelka s dokonalou blond farbou a jemnými vlnami.' },
+    { src: '/assets/papi-alterego-elf.jpg', alt: 'Modelka s dlhými, dokonale rovnými striebornými vlasmi v štýle elfa.' },
+    { src: '/assets/papi-inspiration-cyberpunk.jpg', alt: 'Futuristický cyberpunkový účes s neónovými farbami.' },
+    { src: '/assets/papi-alterego-romantic.jpg', alt: 'Žena s jemným, romantickým účesom s voľnými vlnami.' },
 ];
 
 export const whatWeDoCards = [

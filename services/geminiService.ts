@@ -183,6 +183,13 @@ export const editImageWithGemini = async (
 
     } catch (error: any) {
         console.error('Error editing image with Gemini API:', error);
+        const errorMessage = error.toString();
+        if (errorMessage.includes('429') || errorMessage.includes('Quota')) {
+            return { data: null, error: "vto_error_quota" };
+        }
+        if (errorMessage.includes('Requested entity was not found')) {
+            return { data: null, error: "vto_error_bad_key" };
+        }
         return { data: null, error: "api_unexpectedError" };
     }
 };

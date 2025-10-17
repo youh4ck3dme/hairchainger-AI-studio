@@ -44,6 +44,21 @@ const Header: React.FC<HeaderProps> = ({ onNavigate, isMenuOpen, setIsMenuOpen }
     const { cartCount, setIsCartOpen } = useCart();
     const { isAuthenticated } = useAuth();
     const headerRef = useRef<HTMLElement>(null);
+    const [currentTime, setCurrentTime] = useState('');
+
+    useEffect(() => {
+        const updateClock = () => {
+             const now = new Date();
+             setCurrentTime(now.toLocaleTimeString('sk-SK', {
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: false
+            }));
+        };
+        updateClock();
+        const timerId = setInterval(updateClock, 1000);
+        return () => clearInterval(timerId);
+    }, []);
 
     // FIX: Add an explicit type annotation to `navLinks` to prevent TypeScript from widening the `view` property to `string`.
     const navLinks: { intent: NavigationIntent; labelKey: string }[] = [
@@ -57,7 +72,12 @@ const Header: React.FC<HeaderProps> = ({ onNavigate, isMenuOpen, setIsMenuOpen }
     
     const MobileMenu = () => (
          <div className={`mobile-menu ${isMenuOpen ? 'open' : ''}`}>
-             <div className="flex justify-end items-center p-4 h-20 border-b border-gray-800">
+             <div className="flex justify-between items-center p-4 h-20 border-b border-gray-800">
+                <div className="flex items-center">
+                     <span className="text-lg font-mono text-white tracking-widest">
+                        {currentTime}
+                    </span>
+                </div>
                  <button onClick={() => setIsMenuOpen(false)} aria-label="Close menu" className="icon-btn">
                     <Icon id="close" className="w-8 h-8 text-gray-300" />
                  </button>
@@ -83,50 +103,55 @@ const Header: React.FC<HeaderProps> = ({ onNavigate, isMenuOpen, setIsMenuOpen }
         >
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex items-center justify-between h-20">
-                    
-                    {/* Empty div as a placeholder to keep nav centered after removing clock */}
-                    <div></div>
+                    {/* Left side: Clock on mobile/tablet */}
+                    <div className="flex-1 flex justify-start">
+                        <span className="block lg:hidden text-lg font-mono text-white tracking-widest">
+                            {currentTime}
+                        </span>
+                    </div>
 
                     {/* Desktop Navigation */}
-                    <nav className="hidden lg:flex items-center gap-6">
+                    <nav className="hidden lg:flex items-center gap-6 flex-shrink-0">
                         {navLinks.map(link => (
                             <NavLink key={link.labelKey} {...link} onNavigate={onNavigate} />
                         ))}
                     </nav>
 
                     {/* Right-side controls */}
-                    <div className="flex items-center gap-3 sm:gap-4">
-                        <div className="hidden md:block">
-                            <LiveWidget />
-                        </div>
-                        <div className="lang-switcher">
-                            <button 
-                                onClick={() => setLanguage('sk')} 
-                                className={`lang-switcher-btn ${language === 'sk' ? 'active' : ''}`}
-                            >
-                                SK
+                    <div className="flex-1 flex justify-end">
+                        <div className="flex items-center gap-3 sm:gap-4">
+                            <div className="hidden md:block">
+                                <LiveWidget />
+                            </div>
+                            <div className="lang-switcher">
+                                <button 
+                                    onClick={() => setLanguage('sk')} 
+                                    className={`lang-switcher-btn ${language === 'sk' ? 'active' : ''}`}
+                                >
+                                    SK
+                                </button>
+                                <button 
+                                    onClick={() => setLanguage('en')} 
+                                    className={`lang-switcher-btn ${language === 'en' ? 'active' : ''}`}
+                                >
+                                    EN
+                                </button>
+                            </div>
+                            <button onClick={() => onNavigate({ view: isAuthenticated ? 'profile' : 'admin' })} className="icon-btn" aria-label={isAuthenticated ? t('profile_button_aria_view') : t('profile_button_aria_login')}>
+                                <Icon id="user" className="w-6 h-6" />
                             </button>
-                            <button 
-                                onClick={() => setLanguage('en')} 
-                                className={`lang-switcher-btn ${language === 'en' ? 'active' : ''}`}
-                            >
-                                EN
+                            <button onClick={() => setIsCartOpen(true)} className="icon-btn relative" aria-label="View shopping cart">
+                                <Icon id="shopping-cart" className="w-6 h-6" />
+                                {cartCount > 0 && (
+                                    <span className="cart-badge">{cartCount}</span>
+                                )}
+                            </button>
+                            
+                            {/* Mobile menu button */}
+                            <button onClick={() => setIsMenuOpen(true)} className="lg:hidden icon-btn" aria-label="Open menu">
+                               <Icon id="menu" className="w-6 h-6" />
                             </button>
                         </div>
-                        <button onClick={() => onNavigate({ view: isAuthenticated ? 'profile' : 'admin' })} className="icon-btn" aria-label={isAuthenticated ? t('profile_button_aria_view') : t('profile_button_aria_login')}>
-                            <Icon id="user" className="w-6 h-6" />
-                        </button>
-                        <button onClick={() => setIsCartOpen(true)} className="icon-btn relative" aria-label="View shopping cart">
-                            <Icon id="shopping-cart" className="w-6 h-6" />
-                            {cartCount > 0 && (
-                                <span className="cart-badge">{cartCount}</span>
-                            )}
-                        </button>
-                        
-                        {/* Mobile menu button */}
-                        <button onClick={() => setIsMenuOpen(true)} className="lg:hidden icon-btn" aria-label="Open menu">
-                           <Icon id="menu" className="w-6 h-6" />
-                        </button>
                     </div>
                 </div>
             </div>
