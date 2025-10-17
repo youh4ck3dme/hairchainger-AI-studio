@@ -8,19 +8,25 @@ import { useNotification } from '../hooks/useNotification';
 import { useAuth } from '../context/AuthContext';
 import { useSavedLooks } from '../context/SavedLooksContext';
 import { editImageWithGemini } from '../services/geminiService';
+import { editImageWithDallE } from '../services/openaiService';
 import { useChat } from '../context/ChatContext';
 import VtoControlPanel from './VtoControlPanel';
 import ARHairTryOn from './ARHairTryOn';
+import ApiKeyModal from './ApiKeyModal';
+
 
 declare const faceapi: any;
 
-// Fix: Fixes a TypeScript error "Subsequent property declarations must have the same type" by defining the `window.aistudio` type inline within the `declare global` block. This avoids potential naming conflicts.
+// Fix: Define an interface for the aistudio object to resolve global type conflicts.
+// This ensures type consistency for window.aistudio across the application.
+interface AIStudio {
+  hasSelectedApiKey: () => Promise<boolean>;
+  openSelectKey: () => Promise<void>;
+}
+
 declare global {
   interface Window {
-    aistudio?: {
-      hasSelectedApiKey: () => Promise<boolean>;
-      openSelectKey: () => Promise<void>;
-    };
+    aistudio?: AIStudio;
   }
 }
 
@@ -30,7 +36,10 @@ interface VirtualTryOnProps {
 
 type FaceDetectorStatus = 'loading' | 'ready' | 'checking' | 'error';
 type VtoMode = 'aiEdit' | 'arColor';
+type ApiProvider = 'gemini' | 'openai';
 type ApiKeyStatus = 'unknown' | 'checking' | 'selected' | 'required';
+
+const OPENAI_API_KEY_STORAGE = 'papi_openai_api_key';
 
 const VirtualTryOn: React.FC<VirtualTryOnProps> = ({ onNavigate }) => {
     const { t } = useTranslation();
@@ -41,7 +50,15 @@ const VirtualTryOn: React.FC<VirtualTryOnProps> = ({ onNavigate }) => {
     const { userImageForTryOn, setUserImageForTryOn, userImageMimeType, setUserImageMimeType, stylePromptForTryOn, setStylePromptForTryOn } = useChat();
 
     const [vtoMode, setVtoMode] = useState<VtoMode>('aiEdit');
-    const [apiKeyStatus, setApiKeyStatus] = useState<ApiKeyStatus>('checking');
+    const [selectedApi, setSelectedApi] = useState<ApiProvider>('gemini');
+    
+    // Gemini state
+    const [geminiApiKeyStatus, setGeminiApiKeyStatus] = useState<ApiKeyStatus>('checking');
+    
+    // OpenAI state
+    const [openaiApiKey, setOpenaiApiKey] = useState('');
+    const [isApiKeyModalOpen, setIsApiKeyModalOpen] = useState(false);
+
     const [sourceImage, setSourceImage] = useState<string | null>(null);
     const [sourceImageType, setSourceImageType] = useState<string | null>(null);
     const [generatedImage, setGeneratedImage] = useState<string | null>(null);
@@ -49,21 +66,30 @@ const VirtualTryOn: React.FC<VirtualTryOnProps> = ({ onNavigate }) => {
     const [isDraggingOver, setIsDraggingOver] = useState(false);
     const fileInputRef = useRef<HTMLInputElement>(null);
     const [faceDetectorStatus, setFaceDetectorStatus] = useState<FaceDetectorStatus>('loading');
-    const [lastPrompt, setLastPrompt] = useState<string | null>(null); // State for 'Try Again'
+    const [lastPrompt, setLastPrompt] = useState<string | null>(null);
+
+    // Load OpenAI API key from session storage on mount
+    useEffect(() => {
+        const storedKey = sessionStorage.getItem(OPENAI_API_KEY_STORAGE);
+        if (storedKey) {
+            setOpenaiApiKey(storedKey);
+        }
+    }, []);
+
+    const checkGeminiApiKey = useCallback(async () => {
+        setGeminiApiKeyStatus('checking');
+        if (window.aistudio && (await window.aistudio.hasSelectedApiKey())) {
+            setGeminiApiKeyStatus('selected');
+        } else {
+            setGeminiApiKeyStatus('required');
+        }
+    }, []);
 
     useEffect(() => {
-        if (vtoMode === 'aiEdit') {
-            const checkApiKey = async () => {
-                setApiKeyStatus('checking');
-                if (window.aistudio && (await window.aistudio.hasSelectedApiKey())) {
-                    setApiKeyStatus('selected');
-                } else {
-                    setApiKeyStatus('required');
-                }
-            };
-            checkApiKey();
+        if (vtoMode === 'aiEdit' && selectedApi === 'gemini') {
+            checkGeminiApiKey();
         }
-    }, [vtoMode]);
+    }, [vtoMode, selectedApi, checkGeminiApiKey]);
 
     const handleGenerate = useCallback(async (finalPrompt: string) => {
         if (!sourceImage || !finalPrompt) {
@@ -71,12 +97,23 @@ const VirtualTryOn: React.FC<VirtualTryOnProps> = ({ onNavigate }) => {
             return;
         }
 
-        setLastPrompt(finalPrompt); // Store the prompt for 'Try Again'
+        if (selectedApi === 'openai' && !openaiApiKey) {
+            setIsApiKeyModalOpen(true);
+            return;
+        }
+
+        setLastPrompt(finalPrompt);
         setIsLoading(true);
         setGeneratedImage(null);
 
         const base64Data = sourceImage.split(',')[1];
-        const result = await editImageWithGemini(base64Data, sourceImageType!, finalPrompt);
+        let result: { data: string | null; error: string | null };
+
+        if (selectedApi === 'gemini') {
+            result = await editImageWithGemini(base64Data, sourceImageType!, finalPrompt);
+        } else { // openai
+            result = await editImageWithDallE(sourceImage, finalPrompt, openaiApiKey);
+        }
         
         if (result.data) {
             setGeneratedImage(`data:image/jpeg;base64,${result.data}`);
@@ -84,12 +121,17 @@ const VirtualTryOn: React.FC<VirtualTryOnProps> = ({ onNavigate }) => {
         } else {
             addNotification({ type: 'error', title: t('vto_error_title'), message: t(result.error || 'api_unexpectedError') });
             if (result.error === 'vto_error_quota' || result.error === 'vto_error_bad_key') {
-                setApiKeyStatus('required');
+                setGeminiApiKeyStatus('required');
+            }
+            if (result.error === 'vto_error_bad_openai_key') {
+                setOpenaiApiKey('');
+                sessionStorage.removeItem(OPENAI_API_KEY_STORAGE);
+                setIsApiKeyModalOpen(true);
             }
         }
 
         setIsLoading(false);
-    }, [sourceImage, sourceImageType, addNotification, t]);
+    }, [sourceImage, sourceImageType, addNotification, t, selectedApi, openaiApiKey]);
     
     useEffect(() => {
         const loadModels = async () => {
@@ -109,16 +151,17 @@ const VirtualTryOn: React.FC<VirtualTryOnProps> = ({ onNavigate }) => {
     }, []);
 
     useEffect(() => {
+        const canGenerate = (selectedApi === 'gemini' && geminiApiKeyStatus === 'selected') || (selectedApi === 'openai' && !!openaiApiKey);
         if (userImageForTryOn && stylePromptForTryOn && userImageMimeType) {
             setVtoMode('aiEdit');
             setSourceImage(userImageForTryOn);
             setSourceImageType(userImageMimeType);
-            if (apiKeyStatus === 'selected') {
+            if (canGenerate) {
                 handleGenerate(stylePromptForTryOn);
             }
             setUserImageForTryOn(null); setUserImageMimeType(null); setStylePromptForTryOn(null);
         }
-    }, [userImageForTryOn, stylePromptForTryOn, userImageMimeType, handleGenerate, setUserImageForTryOn, setUserImageMimeType, setStylePromptForTryOn, apiKeyStatus]);
+    }, [userImageForTryOn, stylePromptForTryOn, userImageMimeType, handleGenerate, setUserImageForTryOn, setUserImageMimeType, setStylePromptForTryOn, geminiApiKeyStatus, selectedApi, openaiApiKey]);
 
     const processFile = useCallback(async (file: File) => {
         if (!file || !file.type.startsWith('image/')) {
@@ -181,53 +224,64 @@ const VirtualTryOn: React.FC<VirtualTryOnProps> = ({ onNavigate }) => {
         setSourceImage(null);
         setSourceImageType(null);
         setGeneratedImage(null);
-        setLastPrompt(null); // Clear the last prompt
+        setLastPrompt(null);
         if (fileInputRef.current) {
             fileInputRef.current.value = '';
         }
     };
 
-    const uploaderStateText = faceDetectorStatus === 'loading' ? t('vto_face_api_loading_models') : t('vto_upload_cta');
-    
-    const handleSelectApiKey = async () => {
+    const handleSelectGeminiApiKey = async () => {
         if (window.aistudio) {
             await window.aistudio.openSelectKey();
-            // Optimistically assume key selection was successful
-            setApiKeyStatus('selected');
+            setGeminiApiKeyStatus('selected');
         }
     };
 
-    const renderAiEdit = () => {
-        if (apiKeyStatus === 'checking') {
-            return (
-                <div className="min-h-[400px] flex items-center justify-center">
-                    <Icon id="loader" className="w-12 h-12 text-gray-500 animate-spin" />
-                </div>
-            );
-        }
+    const handleSaveOpenAiKey = (key: string) => {
+        setOpenaiApiKey(key);
+        sessionStorage.setItem(OPENAI_API_KEY_STORAGE, key);
+        setIsApiKeyModalOpen(false);
+    };
 
-        if (apiKeyStatus === 'required') {
-            return (
+    const renderApiKeyPrompt = () => {
+        if (selectedApi === 'gemini' && geminiApiKeyStatus === 'required') {
+             return (
                 <div className="min-h-[400px] flex flex-col items-center justify-center text-center p-8">
                     <Icon id="wand" className="w-16 h-16 text-[var(--color-accent)] mb-4" />
                     <h3 className="text-2xl font-bold text-white mb-2">{t('vto_api_key_required_title')}</h3>
                     <p className="text-gray-400 mb-6 max-w-sm">{t('vto_api_key_required_desc')}</p>
                     <div className="flex flex-col items-center gap-4">
-                        <button onClick={handleSelectApiKey} className="btn-primary">
+                        <button onClick={handleSelectGeminiApiKey} className="btn-primary">
                             <span>{t('vto_api_key_select_button')}</span>
                         </button>
-                        <a 
-                            href="https://ai.google.dev/gemini-api/docs/billing" 
-                            target="_blank" 
-                            rel="noopener noreferrer" 
-                            className="text-sm text-gray-400 hover:text-[var(--color-accent)] underline"
-                        >
+                        <a href="https://ai.google.dev/gemini-api/docs/billing" target="_blank" rel="noopener noreferrer" className="text-sm text-gray-400 hover:text-[var(--color-accent)] underline">
                             {t('vto_api_key_billing_link')}
                         </a>
                     </div>
                 </div>
             );
         }
+        if (selectedApi === 'openai' && !openaiApiKey) {
+            return (
+                 <div className="min-h-[400px] flex flex-col items-center justify-center text-center p-8">
+                    <Icon id="wand" className="w-16 h-16 text-[var(--color-accent)] mb-4" />
+                    {/* Fix: The `t` function does not support interpolation. Use string.replace() to insert dynamic values. */}
+<h3 className="text-2xl font-bold text-white mb-2">{t('vto_api_key_modal_title').replace('{provider}', 'OpenAI')}</h3>
+                    <p className="text-gray-400 mb-6 max-w-sm">{t('vto_api_key_required_openai_desc')}</p>
+                    <button onClick={() => setIsApiKeyModalOpen(true)} className="btn-primary">
+                        <span>{t('vto_api_key_enter_button')}</span>
+                    </button>
+                </div>
+            );
+        }
+        return null;
+    }
+
+    const renderAiEdit = () => {
+        const apiKeyPrompt = renderApiKeyPrompt();
+        if (apiKeyPrompt) return apiKeyPrompt;
+
+        const uploaderStateText = faceDetectorStatus === 'loading' ? t('vto_face_api_loading_models') : t('vto_upload_cta');
 
         return (
          <>
@@ -257,11 +311,7 @@ const VirtualTryOn: React.FC<VirtualTryOnProps> = ({ onNavigate }) => {
                         </div>
                         <div className="md:col-span-2 vto-actions">
                             <button onClick={() => fileInputRef.current?.click()} className="vto-action-btn" disabled={isLoading}><Icon id="refresh" className="w-5 h-5"/>{t('vto_button_changePhoto')}</button>
-                            {lastPrompt && (
-                                <button onClick={() => handleGenerate(lastPrompt)} className="vto-action-btn" disabled={isLoading}>
-                                    <Icon id="sparkles" className="w-5 h-5"/>{t('vto_button_tryAgain')}
-                                </button>
-                            )}
+                            {lastPrompt && <button onClick={() => handleGenerate(lastPrompt)} className="vto-action-btn" disabled={isLoading}><Icon id="sparkles" className="w-5 h-5"/>{t('vto_button_tryAgain')}</button>}
                             {isAuthenticated && generatedImage && <button onClick={handleSaveLook} className="vto-action-btn" disabled={isLoading}><Icon id="heart" className="w-5 h-5"/>{t('vto_button_saveLook')}</button>}
                             <button onClick={handleRemoveImage} className="vto-action-btn" disabled={isLoading}><Icon id="trash-2" className="w-5 h-5"/>{t('vto_button_removePhoto')}</button>
                         </div>
@@ -269,28 +319,13 @@ const VirtualTryOn: React.FC<VirtualTryOnProps> = ({ onNavigate }) => {
                         {isAuthenticated && savedLooks.length > 0 && (
                             <div className="md:col-span-2 mt-8 animate-fade-in-up">
                                 <h4 className="text-xl font-bold text-white mb-4 text-center">{t('vto_my_looks_title')}</h4>
-                                <div 
-                                    className="saved-looks-grid pr-2" 
-                                    style={{gridTemplateColumns: 'repeat(auto-fill, minmax(100px, 1fr))', maxHeight: '260px', overflowY: 'auto' }}
-                                >
+                                <div className="saved-looks-grid pr-2" style={{gridTemplateColumns: 'repeat(auto-fill, minmax(100px, 1fr))', maxHeight: '260px', overflowY: 'auto' }}>
                                     {savedLooks.map((look, index) => (
                                         <div key={index} className="saved-look-card group">
                                             <img src={look} alt={`${t('profile_looks_savedLook')} ${index + 1}`} loading="lazy" />
                                             <div className="saved-look-overlay !bg-black/60 flex items-center justify-center gap-4">
-                                                <button 
-                                                    onClick={() => setGeneratedImage(look)} 
-                                                    className="text-white hover:text-[var(--color-accent)] transition-colors p-2 bg-black/40 rounded-full backdrop-blur-sm" 
-                                                    aria-label={t('vto_view_look')}
-                                                >
-                                                    <Icon id="eye" className="w-6 h-6" />
-                                                </button>
-                                                <button 
-                                                    onClick={() => removeLook(look)} 
-                                                    className="text-white hover:text-red-500 transition-colors p-2 bg-black/40 rounded-full backdrop-blur-sm" 
-                                                    aria-label={t('profile_looks_remove')}
-                                                >
-                                                    <Icon id="trash-2" className="w-6 h-6" />
-                                                </button>
+                                                <button onClick={() => setGeneratedImage(look)} className="text-white hover:text-[var(--color-accent)] transition-colors p-2 bg-black/40 rounded-full backdrop-blur-sm" aria-label={t('vto_view_look')}><Icon id="eye" className="w-6 h-6" /></button>
+                                                <button onClick={() => removeLook(look)} className="text-white hover:text-red-500 transition-colors p-2 bg-black/40 rounded-full backdrop-blur-sm" aria-label={t('profile_looks_remove')}><Icon id="trash-2" className="w-6 h-6" /></button>
                                             </div>
                                         </div>
                                     ))}
@@ -306,30 +341,36 @@ const VirtualTryOn: React.FC<VirtualTryOnProps> = ({ onNavigate }) => {
     }
 
     return (
-        <section ref={ref} id="virtual-try-on" className={`min-h-screen flex flex-col items-center justify-center py-20 transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'}`}>
-            <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-                <SectionHeader title={t('vto_title')} subtitle={t('vto_subtitle')} />
-                <div className="vto-container-redesigned">
-                    <div className="vto-mode-switcher">
-                        <button
-                            onClick={() => setVtoMode('aiEdit')}
-                            className={`vto-mode-btn ${vtoMode === 'aiEdit' ? 'active' : ''}`}
-                            aria-current={vtoMode === 'aiEdit'}
-                        >
-                            {t('vto_tab_ai_edit')}
-                        </button>
-                        <button
-                            onClick={() => setVtoMode('arColor')}
-                            className={`vto-mode-btn ${vtoMode === 'arColor' ? 'active' : ''}`}
-                            aria-current={vtoMode === 'arColor'}
-                        >
-                            {t('vto_tab_ar_color')}
-                        </button>
+        <>
+            <section ref={ref} id="virtual-try-on" className={`min-h-screen flex flex-col items-center justify-center py-20 transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'}`}>
+                <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+                    <SectionHeader title={t('vto_title')} subtitle={t('vto_subtitle')} />
+                    <div className="vto-container-redesigned">
+                        <div className="vto-mode-switcher">
+                            <button onClick={() => setVtoMode('aiEdit')} className={`vto-mode-btn ${vtoMode === 'aiEdit' ? 'active' : ''}`} aria-current={vtoMode === 'aiEdit'}>{t('vto_tab_ai_edit')}</button>
+                            <button onClick={() => setVtoMode('arColor')} className={`vto-mode-btn ${vtoMode === 'arColor' ? 'active' : ''}`} aria-current={vtoMode === 'arColor'}>{t('vto_tab_ar_color')}</button>
+                        </div>
+                        
+                        {vtoMode === 'aiEdit' && (
+                            <div className="mb-6">
+                                <div className="vto-mode-switcher !max-w-xs mx-auto">
+                                    <button onClick={() => setSelectedApi('gemini')} className={`vto-mode-btn ${selectedApi === 'gemini' ? 'active' : ''}`}>Gemini</button>
+                                    <button onClick={() => setSelectedApi('openai')} className={`vto-mode-btn ${selectedApi === 'openai' ? 'active' : ''}`}>OpenAI</button>
+                                </div>
+                            </div>
+                        )}
+
+                        {vtoMode === 'aiEdit' ? renderAiEdit() : <ARHairTryOn />}
                     </div>
-                    {vtoMode === 'aiEdit' ? renderAiEdit() : <ARHairTryOn />}
                 </div>
-            </div>
-        </section>
+            </section>
+            <ApiKeyModal
+                isOpen={isApiKeyModalOpen}
+                onClose={() => setIsApiKeyModalOpen(false)}
+                onSave={handleSaveOpenAiKey}
+                provider="OpenAI"
+            />
+        </>
     );
 };
 
